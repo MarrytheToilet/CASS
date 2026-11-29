@@ -1,8 +1,11 @@
 # CASS rebuttal package
 
 Prepared from the four reviews supplied on 2026-09-27. Responses will be separate
-for cajh, BiuA, Bm1S, and DuwT. The response deadline and length limit have not yet
-been supplied. No review response has been posted and paper/main.tex is unchanged.
+for cajh, BiuA, Bm1S, and DuwT. The later conference notice sets a 2,500-character
+limit per response and an October 6 AoE deadline. Current compliant drafts and
+conversation records are in `rebuttal/kdd2027-cycle1/`. This directory preserves
+internal evidence and older long drafts, which should not be pasted into the
+review discussion. No review response has been posted and paper/main.tex is unchanged.
 
 ## Response priorities
 

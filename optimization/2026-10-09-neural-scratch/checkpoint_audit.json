@@ -1,0 +1,127 @@
+{
+  "device": "cpu",
+  "n_checks": 12,
+  "checks": [
+    {
+      "model": "linear_l12_s0",
+      "selected_step": 6000,
+      "selected_lr": 0.001,
+      "test_nmse_recomputed": 0.26081929728388786,
+      "test_nmse_reported": 0.26081928913481534,
+      "nonlinear_homogeneity_deviation": 0.0,
+      "checkpoint_sha256": "1dbf924e6eef1562e35db70addab2a1d98c83bc3df2122d07dad4f0b95599d5b",
+      "passed": true
+    },
+    {
+      "model": "linear_l16_s0",
+      "selected_step": 6000,
+      "selected_lr": 0.001,
+      "test_nmse_recomputed": 0.32060567615553737,
+      "test_nmse_reported": 0.3206056794151664,
+      "nonlinear_homogeneity_deviation": 0.0,
+      "checkpoint_sha256": "f39673195ce9e61ecc699cacd0d28f8aad4840e97076c648b1c2a78dbd16dcf0",
+      "passed": true
+    },
+    {
+      "model": "linear_l12_s1",
+      "selected_step": 5950,
+      "selected_lr": 0.001,
+      "test_nmse_recomputed": 0.26066363882273436,
+      "test_nmse_reported": 0.26066363556310534,
+      "nonlinear_homogeneity_deviation": 0.0,
+      "checkpoint_sha256": "534227952d6df703aa783846959c96283c324c4a8406aac9382d27bfa3deb019",
+      "passed": true
+    },
+    {
+      "model": "linear_l16_s1",
+      "selected_step": 6000,
+      "selected_lr": 0.001,
+      "test_nmse_recomputed": 0.32046087458729744,
+      "test_nmse_reported": 0.3204608759842813,
+      "nonlinear_homogeneity_deviation": 0.0,
+      "checkpoint_sha256": "de3bc1a43f3ab9905ba1ba72074d7f8ea9ea90b733d3cfda4e22ceaa2e35c87a",
+      "passed": true
+    },
+    {
+      "model": "linear_l12_s2",
+      "selected_step": 5850,
+      "selected_lr": 0.001,
+      "test_nmse_recomputed": 0.2605260773561895,
+      "test_nmse_reported": 0.26052607176825404,
+      "nonlinear_homogeneity_deviation": 0.0,
+      "checkpoint_sha256": "86943108b62eddcd82b87d003ff5fd31200ac6d46c0a4b903c6ab8ca4e684c96",
+      "passed": true
+    },
+    {
+      "model": "linear_l16_s2",
+      "selected_step": 6000,
+      "selected_lr": 0.001,
+      "test_nmse_recomputed": 0.32056493405252695,
+      "test_nmse_reported": 0.3205649317242205,
+      "nonlinear_homogeneity_deviation": 0.0,
+      "checkpoint_sha256": "6bd15d6f53f2844d7d337f870abd5d58267a3e6182cc1b6d9435f2eef3a5f212",
+      "passed": true
+    },
+    {
+      "model": "nonlinear_l12_s0",
+      "selected_step": 550,
+      "selected_lr": 0.0001,
+      "test_nmse_recomputed": 0.30233143200166523,
+      "test_nmse_reported": 0.30233142827637494,
+      "nonlinear_homogeneity_deviation": 0.010021926835179329,
+      "checkpoint_sha256": "0f5fb974b2e22a736f860022473fcbcf6c71b79b685fe2d9b9ad831e4c7bf3b4",
+      "passed": true
+    },
+    {
+      "model": "nonlinear_l16_s0",
+      "selected_step": 550,
+      "selected_lr": 0.0001,
+      "test_nmse_recomputed": 0.3670816901139915,
+      "test_nmse_reported": 0.3670816859230399,
+      "nonlinear_homogeneity_deviation": 0.00959105882793665,
+      "checkpoint_sha256": "96929fe43e6f1a6c331a8abdc9038bd85a0ff10dff8aa7cedcb12a61b470566f",
+      "passed": true
+    },
+    {
+      "model": "nonlinear_l12_s1",
+      "selected_step": 550,
+      "selected_lr": 0.0001,
+      "test_nmse_recomputed": 0.3029505433514714,
+      "test_nmse_reported": 0.30295053659938276,
+      "nonlinear_homogeneity_deviation": 0.010358239524066448,
+      "checkpoint_sha256": "6ab11c186642c05437aa97aa141d2cde08a08fd2af239ec041f4620046f76d87",
+      "passed": true
+    },
+    {
+      "model": "nonlinear_l16_s1",
+      "selected_step": 550,
+      "selected_lr": 0.0001,
+      "test_nmse_recomputed": 0.36628129286691546,
+      "test_nmse_reported": 0.36628129333257675,
+      "nonlinear_homogeneity_deviation": 0.009826015681028366,
+      "checkpoint_sha256": "394ccbfb7ac198079acc6ee78da3574498853775c2fb2cfe91b77476e756f16e",
+      "passed": true
+    },
+    {
+      "model": "nonlinear_l12_s2",
+      "selected_step": 550,
+      "selected_lr": 0.0001,
+      "test_nmse_recomputed": 0.30371294845826924,
+      "test_nmse_reported": 0.30371294589713216,
+      "nonlinear_homogeneity_deviation": 0.01006923895329237,
+      "checkpoint_sha256": "8cab0ee5859af0182fc0c7c1e62714f8d49b5a405423084d05417b60867e069c",
+      "passed": true
+    },
+    {
+      "model": "nonlinear_l16_s2",
+      "selected_step": 550,
+      "selected_lr": 0.0001,
+      "test_nmse_recomputed": 0.36786564672365785,
+      "test_nmse_reported": 0.36786564951762557,
+      "nonlinear_homogeneity_deviation": 0.009340544231235981,
+      "checkpoint_sha256": "a877e353c7b6871023313685fa7fbcb2f00626f33014b627506788b2c32fef35",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

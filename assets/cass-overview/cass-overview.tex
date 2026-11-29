@@ -1,0 +1,271 @@
+% Rebuild figure 1 from the repository root with python scripts/23_figs.py overview.
+\documentclass[tikz,border=1.5mm]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{graphicx}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\setsansfont[RawFeature=-calt]{Inter}
+% These are the display and equation faces in both sibling papers' overview PDFs.
+\IfFontExistsTF{Comic Sans MS}{\newfontfamily\diagramface{Comic Sans MS}}{
+  \newfontfamily\diagramface[Path=/mnt/c/Windows/Fonts/,BoldFont=comicbd.ttf,
+    ItalicFont=comici.ttf,BoldItalicFont=comicz.ttf]{comic.ttf}}
+\IfFontExistsTF{Cambria Math}{\setmathfont{Cambria Math}}{
+  \setmathfont[Path=/mnt/c/Windows/Fonts/,FontIndex=1]{cambria.ttc}}
+\input{values.tex}
+\input{palette.tex}
+\newcommand{\hdr}{\diagramface\bfseries\fontsize{12.6}{14.0}\selectfont}
+\newcommand{\labelbold}{\diagramface\bfseries\fontsize{8.35}{9.5}\selectfont}
+\newcommand{\txt}{\sffamily\fontsize{7.8}{9}\selectfont}
+\newcommand{\smalltxt}{\sffamily\fontsize{7.15}{8.3}\selectfont}
+\newcommand{\axisfont}{\sffamily\fontsize{6.65}{7.7}\selectfont}
+\newcommand{\mathfont}{\fontsize{9.2}{10.3}\selectfont}
+\tikzset{
+  flow/.style={draw=muted,line width=.77pt,line cap=round,
+    -{Triangle[length=1.85mm,width=1.50mm]}},
+  shortflow/.style={flow,-{Triangle[length=1.52mm,width=1.32mm]}},
+  picvector/.style={line width=.60pt,line cap=round,
+    -{Triangle[length=1.06mm,width=.93mm]}},
+  handoff/.style={line width=.92pt,line cap=round,rounded corners=.72mm,
+    -{Triangle[length=2.12mm,width=1.80mm]},
+    preaction={draw=white,line width=2.3pt,-},
+    postaction={decorate,decoration={markings,mark=at position #1 with
+      {\arrow{Triangle[length=1.70mm,width=1.55mm]}}}}},
+  pics/shuffle/.style={code={
+    \draw[muted,picvector,rounded corners=.30mm]
+       (-2.2,-1.0) -- (-.9,-1.0) -- (.55,1.0) -- (2.35,1.0);
+    \draw[white,line width=1.4pt] (-.85,.95) -- (.55,-1.0);
+    \draw[muted,picvector,rounded corners=.30mm]
+       (-2.2,1.0) -- (-.9,1.0) -- (.55,-1.0) -- (2.35,-1.0);}},
+  pics/lock/.style={code={
+    \draw[muted,line width=.58pt] (-1.06,-.15) -- (-1.06,-.77)
+      .. controls (-1.06,-2.16) and (1.06,-2.16) .. (1.06,-.77) -- (1.06,-.15);
+    \filldraw[fill=white,draw=muted,line width=.48pt,rounded corners=.35mm]
+      (-1.61,-.25) rectangle (1.61,1.74);
+    \fill[muted] (0,.72) circle (.23mm);}}
+}
+% Each cross-panel connection runs in its own gutter lane. The arrow on the
+% vertical segment gives direction even when following the line from its source.
+\newcommand{\connectpanels}[5]{%
+  \begin{scope}
+    \coordinate (fromport) at ([xshift=.72mm]#1.east);
+    \coordinate (toport) at ([xshift=-.68mm]#2.west);
+    \coordinate (rail) at (#3,0);
+    \draw[draw=#4,handoff=#5] (fromport) -- (rail |- fromport)
+      -- (rail |- toport) -- (toport);
+    \fill[#4] (fromport) circle (.31mm);
+  \end{scope}}
+\newcommand{\stage}[7]{%
+  \draw[draw=#6,line width=.49pt,rounded corners=2.0mm]
+        (#1-2.25,2.55) rectangle (#5,88.65);
+  \node[anchor=west,font=\hdr,rounded corners=1.0mm,draw=#6,
+        fill=#7,line width=.52pt,inner xsep=1.6mm,inner ysep=.89mm]
+        (title#2) at (#1-.2,2.55) {\hspace{6.4mm}#3};
+  \node[circle,fill=#4,minimum size=5.38mm,font=\diagramface\bfseries\fontsize{9.5}{10}\selectfont,
+        text=white] at ([xshift=3.75mm]title#2.west) {#2};
+}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=-1mm,every node/.style={inner sep=0pt,outer sep=0pt,
+    text=ink,font=\txt},token/.style={line width=.43pt,rounded corners=.5mm},
+    sectionlabel/.style={anchor=west,font=\labelbold,text height=2.25mm,text depth=.6mm}]
+  \path[use as bounding box] (-1.55,-1.4) rectangle (225.45,88.85);
+
+  \stage{1}{a}{Skill dictionary mining}{skill}{69.35}{blueframe}{paperblue}
+  \draw[hair,line width=.4pt] (1,64.0) -- (68,64.0);
+
+  % Pairwise geometric evidence. Both matrices use the same task order and color limits.
+  \node[sectionlabel] at (1,10.2) {Task-anchor similarity};
+  \node[font=\smalltxt] at (16.6,14.7) {Before removal};
+  \node[font=\smalltxt] at (52.25,14.7) {After removing $u_0$};
+  \node at (16.6,31.85) {\includegraphics[width=29.3mm]{matrix-raw.pdf}};
+  \node at (52.25,31.85) {\includegraphics[width=29.3mm]{matrix-deshared.pdf}};
+  \draw[flow] (31.85,31.85) -- (36.95,31.85);
+  \node[anchor=west,font=\axisfont,text=muted] at (1.9,49.45) {Cosine};
+  \shade[left color=negative,right color=neutral] (12.0,48.7) rectangle (21.0,50.2);
+  \shade[left color=neutral,right color=positive] (21.0,48.7) rectangle (30.0,50.2);
+  \draw[hair,line width=.25pt] (12.0,48.7) rectangle (30.0,50.2);
+  \foreach \x/\n in {12.0/{-1},21.0/{0},30.0/{1}}{
+    \node[font=\axisfont,text=muted] at (\x,52.3) {$\n$};}
+  \draw[muted,line width=.37pt] (38.15,48.4) rectangle (40.25,50.5);
+  \node[anchor=west,font=\axisfont,text=muted] at (41.6,49.45) {Within-family block};
+  \node[anchor=west,font=\axisfont,text=muted] at (1,56.4) {Median};
+  \node[anchor=west,font=\smalltxt] at (11.7,56.4)
+    {within $\rawWithin\longrightarrow\desharedWithin$};
+  \node[anchor=west,font=\smalltxt] at (40.5,56.4)
+    {across $\rawAcross\longrightarrow\textcolor{demo}{\desharedAcross}$};
+  \node[anchor=west,font=\axisfont,text=muted] at (1,60.9)
+    {$u_0$ is the leading direction of each layer's task means.};
+  \node[sectionlabel] at (1,68.0) {Matched prompt pairs};
+  % Each pair shares a query. Only the contrast branch is projected off u_0.
+  \filldraw[token,fill=paperblue,draw=blueframe] (1,72.65) rectangle (25.25,80.05);
+  \node[font=\axisfont,align=center] at (13.13,76.35) {10-shot $-$ zero-shot\\then remove $u_0$};
+  \filldraw[token,fill=quiet,draw=faint] (1,81.8) rectangle (25.25,86.3);
+  \node[font=\axisfont] at (13.13,84.05) {10-shot states};
+  \draw[draw=muted,line width=.77pt] (25.25,76.35) -- (27.65,76.35);
+  \fill[muted] (27.65,76.35) circle (.40mm);
+  \foreach \y/\operation in {73.45/{SVD},78.85/{mean}}{
+    \draw[flow,rounded corners=.55mm] (27.65,76.35) -- (27.65,\y) -- (44.0,\y);
+    \node[above=.32mm,font=\axisfont,text=muted] at (35.6,\y) {\operation};}
+  \draw[flow] (25.25,84.05) -- (44.0,84.05);
+  \node[above=.32mm,font=\axisfont,text=muted] at (35.6,84.05) {mean};
+  \foreach \y/\symbol/\desc/\targetname in {
+    73.45/{U_t}/{basis (rank $\leq16$)}/basis,
+    78.85/{\mu_t^\Delta}/{anchor}/anchor,
+    84.05/{\mu_t^+}/{reference state}/reference}{
+    \node[font=\mathfont,text=skill] at (46.95,\y) {$\symbol$};
+    \node[anchor=west,font=\axisfont] (\targetname) at (49.95,\y) {\desc};}
+
+  \begin{scope}[xshift=4.5mm]
+  \stage{74}{b}{Few-shot task encoding}{demo}{143.2}{roseframe}{paperrose}
+  \draw[hair,line width=.4pt] (74,64.0) -- (142,64.0);
+  % Paired contextual views and the measured sparse code.
+  \node[sectionlabel] at (74,10.2) {Leave-one-out contrast};
+  % Show j=4. The upper lane averages six shuffles of the other three examples.
+  \pic at (76.8,14.55) {shuffle};
+  \node[anchor=west,font=\axisfont,text=muted] at (79.8,14.55) {6 shuffles};
+  \foreach \x/\j in {77.0/1,82.8/2,88.6/3}{
+    \filldraw[token,fill=quiet,draw=faint] (\x-2.55,17.3) rectangle (\x+2.55,21.4);
+    \node[font=\mathfont] at (\x,19.35) {$D_{\j}$};}
+  \foreach \y in {19.35,28.9}{
+    \filldraw[token,fill=paperrose,draw=roseink] (91.85,\y-2.05) rectangle (96.85,\y+2.05);
+    \node[font=\mathfont,text=demo] at (94.35,\y) {$q_4$};
+    \draw[shortflow] (97.05,\y) -- (100.25,\y);}
+  \node[anchor=west,font=\axisfont,text=muted] at (74.7,28.9) {Query only};
+  \filldraw[rounded corners=.65mm,draw=muted,fill=quiet,line width=.5pt]
+    (100.75,15.8) rectangle (114.55,31.05);
+  \pic at (107.35,20.75) {lock};
+  \node[font=\diagramface\bfseries\fontsize{6.75}{7.8}\selectfont] at (107.35,26.65) {Frozen LM};
+  \node[font=\mathfont] at (118.8,16.55) {$\bar h_4^{\symup{ctx}}$};
+  \node[font=\mathfont] at (118.8,26.1) {$h^0_4$};
+  \node[circle,minimum size=3.6mm,fill=white,draw=muted,line width=.60pt,
+    font=\mathfont] (subtract) at (124.6,24.05) {$-$};
+  \node[token,minimum width=10.0mm,minimum height=4.25mm,fill=paperrose,draw=roseink,
+    font=\mathfont,text=demo] (contrast) at (137.0,24.05) {$\Delta h_4$};
+  \draw[shortflow,rounded corners=.54mm]
+    (114.55,19.35) -- (124.6,19.35) -- ([yshift=.34mm]subtract.north);
+  \draw[shortflow,rounded corners=.54mm]
+    (114.55,28.9) -- (124.6,28.9) -- ([yshift=-.34mm]subtract.south);
+  \draw[flow] ([xshift=.20mm]subtract.east) -- ([xshift=-.42mm]contrast.west);
+
+  % The contrast drops onto its term in the equation. Stacking the layers
+  % gives z on the left, directly above the solver that consumes it.
+  \node[anchor=east,font=\mathfont] (perlayer) at (141.55,35.4)
+    {$z_\ell=\frac14\sum_{j=1}^4 (I-u_{0,\ell}u_{0,\ell}^{\top})\Delta h_{j,\ell}$};
+  \node[token,minimum width=6.15mm,minimum height=4.25mm,fill=paperrose,draw=roseink,
+    font=\mathfont,text=demo] (signature) at (78.1,35.4) {$z$};
+  \coordinate (contrastterm) at (contrast.south |- perlayer.north);
+  \draw[flow,draw=demo] (contrast.south) -- ([yshift=.50mm]contrastterm);
+  \draw[flow,draw=demo] ([xshift=-.75mm]perlayer.west) -- ([xshift=.44mm]signature.east)
+    node[midway,above=.46mm,font=\axisfont,text=muted] {stack L12, L16};
+  \node[sectionlabel] (solver) at (74,43.55) {Rank-weighted group LASSO};
+  \coordinate (solverinput) at (signature.south |- solver.north);
+  \draw[flow,draw=demo] (signature.south) -- ([yshift=.48mm]solverinput);
+  \node[anchor=east,font=\axisfont,text=muted] at (142,43.55) {Residual $\rho=\caseResidual$};
+  \node[anchor=west,font=\smalltxt] at (74,48.3) {Past tense $+$ capitalization};
+  \node[anchor=east,font=\axisfont,text=muted] at (142,48.3) {2 of 32 selected};
+  \node at (108,52.4) {\includegraphics[width=66.8mm,height=3.6mm]{support.pdf}};
+  \foreach \y/\description/\fraction/\weight/\col in {
+      56.85/{Past tense}/\pastFraction/\pastWeight/skill,
+      60.85/{Capitalize}/\capFraction/\capWeight/skillalt}{
+    \node[anchor=west,font=\smalltxt] at (74,\y) {\description};
+    \fill[quiet,rounded corners=.35mm] (94,\y-1.05) rectangle (131.4,\y+1.05);
+    \fill[\col,rounded corners=.35mm] (94,\y-1.05) rectangle ({94+37.4*\fraction},\y+1.05);
+    \node[anchor=east,font=\smalltxt] at (142,\y) {\weight\%};}
+  \node[sectionlabel] at (74,68.0) {Steering inputs};
+  \node[anchor=west,font=\mathfont,text=demo] (rescale) at (74,74.25) {$z$};
+  \node[anchor=east,font=\mathfont,text=demo] (direction) at (141.5,74.25) {$d$};
+  \draw[flow,draw=demo] ([xshift=.85mm]rescale.east) -- ([xshift=-.65mm]direction.west)
+    node[midway,above=.38mm,font=\axisfont] {scale to weighted mean anchor norm};
+  \node[anchor=west,font=\axisfont] (dictinputs) at (74,79.45)
+    {Selected bases and weighted context states};
+  \node[anchor=east,font=\mathfont,text=skill] (dictoutput) at (141.5,79.45) {$(P,\mu^+)$};
+  \draw[flow,draw=skill] ([xshift=.80mm]dictinputs.east) -- ([xshift=-.55mm]dictoutput.west);
+  \node[anchor=west,font=\axisfont,text=muted] (route) at (74,84.05) {If residual $\rho>0.70$};
+  \draw[draw=muted,line width=.70pt,dash pattern=on 2.0pt off 1.60pt]
+    ([xshift=1.1mm]route.east) -- (119.05,84.05);
+  \draw[shortflow] (118.95,84.05) -- (121.85,84.05);
+  \filldraw[token,draw=faint,fill=quiet] (122.35,82.1) rectangle (141.85,86.0);
+  \node[font=\axisfont,text=muted] at (132.1,84.05) {four-shot ICL};
+  \end{scope}
+
+  % State update followed by the measured run's actual intervention schedule.
+  \begin{scope}[xshift=9.0mm]
+  \stage{148}{c}{Gated activation steering}{ink}{216.2}{faint}{quiet}
+  \draw[hair,line width=.4pt] (148,64.0) -- (214,64.0);
+  \node[sectionlabel] at (148,10.2) {Hidden-state update};
+  % Locations are illustrative; the ratio b--h' to b--foot is the measured gate.
+  \pgfmathsetmacro{\afterX}{166.2+(206.2-166.2)*\caseAlphaFraction}
+  \path[fill=paperblue,rounded corners=.5mm] (149.0,26.95) rectangle (213.5,28.55);
+  \draw[skillalt,dash pattern=on 1.6pt off 1.7pt,line width=.45pt]
+    (149.2,27.75) -- (166.2,27.75) (\afterX,27.75) -- (206.2,27.75);
+  \node[anchor=west,font=\axisfont,text=muted] at (149.2,19.3) {Skill span at $b$};
+  \draw[skillalt,line width=.4pt,rounded corners=.28mm]
+    (154.0,20.95) -- (154.0,23.7) -- (151.0,27.55);
+  \draw[muted,dash pattern=on 1.1pt off 1.5pt,line width=.48pt]
+    (206.2,16.05) -- (206.2,27.75);
+  \draw[muted,line width=.36pt] (206.2,26.55) -- (207.4,26.55) -- (207.4,27.75);
+  % Each filled tip marks the actual endpoint of its step. Draw the incoming
+  % rose arrow last so its point at b remains distinct from the blue shaft.
+  \draw[skill,line width=1.24pt,-{Triangle[length=2.38mm,width=1.98mm]}]
+    (166.2,27.75) -- (\afterX,27.75);
+  \draw[demo,line width=1.14pt,-{Triangle[length=2.38mm,width=1.98mm]}]
+    (153.2,38.35) -- (166.2,27.75);
+  \fill[ink] (153.2,38.35) circle (.59mm);
+  \filldraw[fill=white,draw=skillalt,line width=.55pt] (206.2,27.75) circle (.65mm);
+  \fill[skill] (206.2,16.05) circle (.66mm);
+  \node[font=\mathfont] at (151.8,40.55) {$h$};
+  \node[font=\mathfont] at (166.2,24.75) {$b$};
+  \node[font=\mathfont] at (\afterX,24.75) {$h'$};
+  \node[font=\mathfont,text=skill] at (209.1,15.15) {$\mu^+$};
+  \draw[skill,line width=.44pt] (166.2,29.95) -- (166.2,30.95)
+    -- (\afterX,30.95) -- (\afterX,29.95);
+  \node[anchor=west,font=\axisfont,text=skill] at (160.75,34.5)
+    {\caseGatePercent\% of projected shift};
+  \node[anchor=east,font=\axisfont,text=muted] (fullstep) at (201.55,17.1) {Full step $b+P(\mu^+-b)$};
+  \draw[muted,line width=.36pt,rounded corners=.28mm]
+    ([xshift=.6mm]fullstep.east) -- (203.25,17.1) -- (205.95,26.85);
+  \node[anchor=west,font=\mathfont] (baseupdate) at (148,44.55)
+    {$b=h+\textcolor{demo}{\gamma d}$};
+  \node[anchor=east,font=\axisfont,text=muted] at (214,44.55) {Gain $\gamma=1.5$};
+  \node[anchor=west,font=\mathfont] (correction) at (148,50.55)
+    {$h'=b+\textcolor{skill}{\alpha P(\mu^+-b)}$};
+  \node[anchor=east,font=\axisfont,text=muted] at (214,50.55) {Gate $\alpha\approx\caseAlpha$};
+  \node[anchor=west,font=\smalltxt,text=muted] at (148,56.0) {$\alpha=$};
+  \foreach \dy in {-1.08,1.08}{
+    \draw[demo,picvector] (155.2,56.0) -- (159.0,56.0+\dy);}
+  \node[anchor=west,font=\axisfont,text=muted] at (160.15,56.0) {demo disagreement};
+  \node[font=\smalltxt,text=muted] at (185.45,56.0) {$\times$};
+  \draw[demo,picvector] (188.2,55.62) -- (191.92,54.85);
+  \draw[skill,picvector] (188.2,57.15) -- (191.92,56.38);
+  \node[anchor=west,font=\axisfont,text=muted] at (193.15,56.0) {anchor alignment};
+  \node[anchor=west,font=\axisfont,text=muted] at (148,60.9)
+    {Outside the selected span};
+  \node[anchor=east,font=\smalltxt,text=muted] at (214,60.9) {$(I-P)h'=(I-P)b$};
+  \node[sectionlabel] at (148,68.0) {Last prompt token};
+  \node[font=\axisfont,text=muted] at (174.5,73.45) {Prefill (query only)};
+  \node[font=\axisfont,text=muted] at (205.0,73.45) {Decode};
+  \draw[flow,draw=demo] (190.725,71.45) -- (190.725,75.80);
+  \foreach \i/\layer in {0/12,1/16}{
+    \pgfmathsetmacro{\yy}{78.45+\i*5.6}
+    \node[anchor=west,font=\axisfont] at (148,\yy) {L\layer};
+    \foreach \j in {0,...,4}{
+      \pgfmathsetmacro{\xx}{156.4+\j*7.75}
+      \ifnum\j=4
+        \filldraw[token,fill=paperrose,draw=roseink]
+             (\xx,\yy-2.08) rectangle (\xx+6.65,\yy+2.08);
+        \fill[roseink] (\xx+3.325,\yy) circle (.77mm);
+      \else
+        \draw[token,draw=faint] (\xx,\yy-2.08) rectangle (\xx+6.65,\yy+2.08);
+      \fi}
+    \foreach \xx in {197.2,205.95}{
+      \filldraw[token,fill=quiet,draw=faint]
+          (\xx,\yy-2.08) rectangle (\xx+6.65,\yy+2.08);}}
+  \draw[draw=faint,line width=.45pt,dash pattern=on 1.65pt off 1.45pt]
+       (195.6,75.85) -- (195.6,86.6);
+  \end{scope}
+
+  \connectpanels{basis}{solver}{72.80}{skill}{.54}
+  \connectpanels{direction}{baseupdate}{149.73}{demo}{.58}
+  \connectpanels{dictoutput}{correction}{152.71}{skill}{.44}
+\end{tikzpicture}
+\end{document}
+

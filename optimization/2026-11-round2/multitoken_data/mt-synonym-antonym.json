@@ -1,0 +1,802 @@
+[
+{
+"input": "disorderly",
+"output": "chaotic, orderly"
+},
+{
+"input": "wish",
+"output": "desire, regret"
+},
+{
+"input": "casual",
+"output": "informal, formal"
+},
+{
+"input": "incompetent",
+"output": "unskilled, competent"
+},
+{
+"input": "delicate",
+"output": "fragile, sturdy"
+},
+{
+"input": "strict",
+"output": "rigid, lenient"
+},
+{
+"input": "safe",
+"output": "secure, dangerous"
+},
+{
+"input": "slender",
+"output": "thin, plump"
+},
+{
+"input": "place",
+"output": "location, displace"
+},
+{
+"input": "furious",
+"output": "angry, calm"
+},
+{
+"input": "conspicuous",
+"output": "noticeable, inconspicuous"
+},
+{
+"input": "stationary",
+"output": "immobile, moving"
+},
+{
+"input": "arise",
+"output": "emerge, settle"
+},
+{
+"input": "preliminary",
+"output": "initial, final"
+},
+{
+"input": "respect",
+"output": "honor, disrespect"
+},
+{
+"input": "aboriginal",
+"output": "indigenous, non-aboriginal"
+},
+{
+"input": "rugged",
+"output": "rough, smooth"
+},
+{
+"input": "innocent",
+"output": "guiltless, guilty"
+},
+{
+"input": "hazardous",
+"output": "dangerous, safe"
+},
+{
+"input": "cosmetic",
+"output": "makeup, natural"
+},
+{
+"input": "massive",
+"output": "huge, tiny"
+},
+{
+"input": "ask",
+"output": "inquire, answer"
+},
+{
+"input": "angry",
+"output": "furious, happy"
+},
+{
+"input": "apply",
+"output": "utilize, remove"
+},
+{
+"input": "unstable",
+"output": "unsteady, stable"
+},
+{
+"input": "act",
+"output": "perform, react"
+},
+{
+"input": "pleased",
+"output": "satisfied, displeased"
+},
+{
+"input": "gloomy",
+"output": "dismal, cheerful"
+},
+{
+"input": "regular",
+"output": "normal, irregular"
+},
+{
+"input": "armed",
+"output": "weaponized, unarmed"
+},
+{
+"input": "uncertain",
+"output": "doubtful, certain"
+},
+{
+"input": "green",
+"output": "emerald, red"
+},
+{
+"input": "ridicule",
+"output": "mock, praise"
+},
+{
+"input": "strike",
+"output": "hit, spare"
+},
+{
+"input": "virgin",
+"output": "pure, experienced"
+},
+{
+"input": "high",
+"output": "tall, low"
+},
+{
+"input": "net",
+"output": "web, gross"
+},
+{
+"input": "heavy",
+"output": "weighty, light"
+},
+{
+"input": "gradual",
+"output": "progressive, sudden"
+},
+{
+"input": "set",
+"output": "establish, unset"
+},
+{
+"input": "lazy",
+"output": "indolent, active"
+},
+{
+"input": "ancient",
+"output": "old, modern"
+},
+{
+"input": "recent",
+"output": "latest, ancient"
+},
+{
+"input": "volatile",
+"output": "unstable, stable"
+},
+{
+"input": "convenient",
+"output": "practical, inconvenient"
+},
+{
+"input": "fear",
+"output": "terror, courage"
+},
+{
+"input": "light",
+"output": "bright, heavy"
+},
+{
+"input": "dependent",
+"output": "reliant, independent"
+},
+{
+"input": "moderate",
+"output": "balanced, extreme"
+},
+{
+"input": "subtle",
+"output": "understated, obvious"
+},
+{
+"input": "sure",
+"output": "certain, unsure"
+},
+{
+"input": "figure",
+"output": "shape, ground"
+},
+{
+"input": "logical",
+"output": "rational, illogical"
+},
+{
+"input": "knock",
+"output": "tap, answer"
+},
+{
+"input": "subdued",
+"output": "quiet, vibrant"
+},
+{
+"input": "supernatural",
+"output": "paranormal, natural"
+},
+{
+"input": "prevent",
+"output": "stop, cause"
+},
+{
+"input": "average",
+"output": "normal, exceptional"
+},
+{
+"input": "sound",
+"output": "noise, silence"
+},
+{
+"input": "illicit",
+"output": "illegal, licit"
+},
+{
+"input": "proud",
+"output": "arrogant, humble"
+},
+{
+"input": "real",
+"output": "authentic, fake"
+},
+{
+"input": "explain",
+"output": "clarify, confuse"
+},
+{
+"input": "other",
+"output": "alternative, same"
+},
+{
+"input": "valley",
+"output": "gorge, mountain"
+},
+{
+"input": "perennial",
+"output": "everlasting, annual"
+},
+{
+"input": "complex",
+"output": "complicated, simple"
+},
+{
+"input": "right",
+"output": "correct, wrong"
+},
+{
+"input": "sweet",
+"output": "sugary, sour"
+},
+{
+"input": "cut",
+"output": "slice, heal"
+},
+{
+"input": "essential",
+"output": "crucial, nonessential"
+},
+{
+"input": "tread",
+"output": "step, untread"
+},
+{
+"input": "parallel",
+"output": "concurrent, perpendicular"
+},
+{
+"input": "steep",
+"output": "sharp, flat"
+},
+{
+"input": "arrogant",
+"output": "haughty, humble"
+},
+{
+"input": "sinful",
+"output": "wicked, virtuous"
+},
+{
+"input": "better",
+"output": "superior, worse"
+},
+{
+"input": "luxurious",
+"output": "opulent, basic"
+},
+{
+"input": "previous",
+"output": "former, next"
+},
+{
+"input": "exit",
+"output": "leave, entry"
+},
+{
+"input": "exclude",
+"output": "omit, include"
+},
+{
+"input": "sudden",
+"output": "unexpected, gradual"
+},
+{
+"input": "hard",
+"output": "challenging, soft"
+},
+{
+"input": "adjust",
+"output": "modify, maintain"
+},
+{
+"input": "foreign",
+"output": "international, domestic"
+},
+{
+"input": "unrelated",
+"output": "unconnected, related"
+},
+{
+"input": "valid",
+"output": "legitimate, invalid"
+},
+{
+"input": "hidden",
+"output": "concealed, visible"
+},
+{
+"input": "psychic",
+"output": "clairvoyant, non-psychic"
+},
+{
+"input": "terrible",
+"output": "awful, wonderful"
+},
+{
+"input": "near",
+"output": "close, far"
+},
+{
+"input": "object",
+"output": "thing, subject"
+},
+{
+"input": "serious",
+"output": "solemn, funny"
+},
+{
+"input": "intact",
+"output": "whole, broken"
+},
+{
+"input": "acceptance",
+"output": "approval, rejection"
+},
+{
+"input": "polite",
+"output": "courteous, rude"
+},
+{
+"input": "teenage",
+"output": "adolescent, elderly"
+},
+{
+"input": "direct",
+"output": "straightforward, indirect"
+},
+{
+"input": "total",
+"output": "complete, partial"
+},
+{
+"input": "weaken",
+"output": "debilitate, strengthen"
+},
+{
+"input": "frivolous",
+"output": "trivial, serious"
+},
+{
+"input": "reluctant",
+"output": "hesitant, eager"
+},
+{
+"input": "brilliant",
+"output": "genius, dull"
+},
+{
+"input": "source",
+"output": "origin, destination"
+},
+{
+"input": "origin",
+"output": "source, destination"
+},
+{
+"input": "withstand",
+"output": "endure, succumb"
+},
+{
+"input": "visible",
+"output": "apparent, invisible"
+},
+{
+"input": "formal",
+"output": "official, informal"
+},
+{
+"input": "superior",
+"output": "supreme, inferior"
+},
+{
+"input": "raw",
+"output": "uncooked, cooked"
+},
+{
+"input": "spurious",
+"output": "false, authentic"
+},
+{
+"input": "offensive",
+"output": "insulting, defensive"
+},
+{
+"input": "new",
+"output": "fresh, old"
+},
+{
+"input": "abnormal",
+"output": "unusual, normal"
+},
+{
+"input": "unlikely",
+"output": "improbable, likely"
+},
+{
+"input": "unreliable",
+"output": "untrustworthy, reliable"
+},
+{
+"input": "mixture",
+"output": "blend, pure"
+},
+{
+"input": "separate",
+"output": "divide, together"
+},
+{
+"input": "archaic",
+"output": "ancient, modern"
+},
+{
+"input": "healthy",
+"output": "fit, unhealthy"
+},
+{
+"input": "extraordinary",
+"output": "remarkable, ordinary"
+},
+{
+"input": "verge",
+"output": "edge, center"
+},
+{
+"input": "fall",
+"output": "tumble, rise"
+},
+{
+"input": "confirm",
+"output": "verify, deny"
+},
+{
+"input": "vertical",
+"output": "upright, horizontal"
+},
+{
+"input": "authentic",
+"output": "genuine, fake"
+},
+{
+"input": "childish",
+"output": "immature, mature"
+},
+{
+"input": "comparable",
+"output": "similar, incomparable"
+},
+{
+"input": "allow",
+"output": "permit, forbid"
+},
+{
+"input": "satisfactory",
+"output": "acceptable, unsatisfactory"
+},
+{
+"input": "affirmative",
+"output": "positive, negative"
+},
+{
+"input": "joint",
+"output": "connection, individual"
+},
+{
+"input": "imply",
+"output": "suggest, explicit"
+},
+{
+"input": "insult",
+"output": "offend, compliment"
+},
+{
+"input": "dangerous",
+"output": "hazardous, safe"
+},
+{
+"input": "faulty",
+"output": "defective, flawless"
+},
+{
+"input": "necessary",
+"output": "essential, unnecessary"
+},
+{
+"input": "lead",
+"output": "guide, follow"
+},
+{
+"input": "cheer",
+"output": "encourage, jeer"
+},
+{
+"input": "exceptional",
+"output": "extraordinary, ordinary"
+},
+{
+"input": "endure",
+"output": "persist, quit"
+},
+{
+"input": "excited",
+"output": "enthusiastic, calm"
+},
+{
+"input": "interior",
+"output": "inside, exterior"
+},
+{
+"input": "let",
+"output": "allow, prevent"
+},
+{
+"input": "second",
+"output": "minute, first"
+},
+{
+"input": "medial",
+"output": "intermediate, lateral"
+},
+{
+"input": "strip",
+"output": "remove, solid"
+},
+{
+"input": "sluggish",
+"output": "slow, energetic"
+},
+{
+"input": "defence",
+"output": "protection, attack"
+},
+{
+"input": "answer",
+"output": "reply, question"
+},
+{
+"input": "make",
+"output": "create, destroy"
+},
+{
+"input": "possible",
+"output": "feasible, impossible"
+},
+{
+"input": "naughty",
+"output": "mischievous, nice"
+},
+{
+"input": "refuse",
+"output": "reject, accept"
+},
+{
+"input": "fertile",
+"output": "productive, infertile"
+},
+{
+"input": "indecent",
+"output": "improper, decent"
+},
+{
+"input": "damp",
+"output": "moist, dry"
+},
+{
+"input": "incidental",
+"output": "accidental, essential"
+},
+{
+"input": "tall",
+"output": "lofty, short"
+},
+{
+"input": "funny",
+"output": "humorous, serious"
+},
+{
+"input": "resist",
+"output": "oppose, surrender"
+},
+{
+"input": "analogous",
+"output": "similar, dissimilar"
+},
+{
+"input": "hairy",
+"output": "furry, bald"
+},
+{
+"input": "alternative",
+"output": "option, mainstream"
+},
+{
+"input": "probable",
+"output": "likely, improbable"
+},
+{
+"input": "dwarf",
+"output": "short, giant"
+},
+{
+"input": "aware",
+"output": "conscious, unaware"
+},
+{
+"input": "engage",
+"output": "involve, disengage"
+},
+{
+"input": "supply",
+"output": "provide, demand"
+},
+{
+"input": "remain",
+"output": "stay, leave"
+},
+{
+"input": "urge",
+"output": "encourage, resist"
+},
+{
+"input": "grant",
+"output": "award, deny"
+},
+{
+"input": "tie",
+"output": "bind, untie"
+},
+{
+"input": "same",
+"output": "identical, different"
+},
+{
+"input": "grotesque",
+"output": "hideous, beautiful"
+},
+{
+"input": "trust",
+"output": "confidence, distrust"
+},
+{
+"input": "primary",
+"output": "fundamental, secondary"
+},
+{
+"input": "young",
+"output": "youthful, mature"
+},
+{
+"input": "mean",
+"output": "cruel, kind"
+},
+{
+"input": "bulk",
+"output": "massive, individual"
+},
+{
+"input": "limitless",
+"output": "infinite, limited"
+},
+{
+"input": "detain",
+"output": "hold, release"
+},
+{
+"input": "generate",
+"output": "produce, consume"
+},
+{
+"input": "blue",
+"output": "azure, red"
+},
+{
+"input": "love",
+"output": "affection, hate"
+},
+{
+"input": "collateral",
+"output": "security, direct"
+},
+{
+"input": "main",
+"output": "primary, secondary"
+},
+{
+"input": "limited",
+"output": "restricted, unlimited"
+},
+{
+"input": "ending",
+"output": "conclusion, beginning"
+},
+{
+"input": "white",
+"output": "pale, black"
+},
+{
+"input": "inaccurate",
+"output": "incorrect, accurate"
+},
+{
+"input": "disappoint",
+"output": "dismay, satisfy"
+},
+{
+"input": "acquire",
+"output": "obtain, lose"
+},
+{
+"input": "weak",
+"output": "frail, strong"
+},
+{
+"input": "balance",
+"output": "equilibrium, imbalance"
+},
+{
+"input": "good",
+"output": "excellent, bad"
+},
+{
+"input": "severe",
+"output": "serious, mild"
+},
+{
+"input": "expensive",
+"output": "costly, cheap"
+},
+{
+"input": "swift",
+"output": "speedy, sluggish"
+},
+{
+"input": "bad",
+"output": "poor, good"
+}
+]

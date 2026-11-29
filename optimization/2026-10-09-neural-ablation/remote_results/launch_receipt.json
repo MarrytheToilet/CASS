@@ -1,0 +1,10 @@
+{
+  "pid": 1895,
+  "root": "/root/autodl-tmp/CASS-neural-20261009",
+  "python": "/root/autodl-tmp/CASS-rebuttal-20260927/.venv/bin/python",
+  "physical_gpus": [
+    0,
+    1
+  ],
+  "bundle_sha256": "a1b8439f533ce97af87883b824a3a0df7da2480b098f71bba28cde31fbbb93c9"
+}

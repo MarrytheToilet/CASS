@@ -1,0 +1,802 @@
+[
+{
+"input": "children carry after quiet play",
+"output": "Children Carry After Quiet Play"
+},
+{
+"input": "warm boats happy of carry",
+"output": "Warm Boats Happy Of Carry"
+},
+{
+"input": "sweet fruit soft into old black",
+"output": "Sweet Fruit Soft Into Old Black"
+},
+{
+"input": "clouds happy red river while near",
+"output": "Clouds Happy Red River While Near"
+},
+{
+"input": "calm music green fruit",
+"output": "Calm Music Green Fruit"
+},
+{
+"input": "apples dogs from over horses",
+"output": "Apples Dogs From Over Horses"
+},
+{
+"input": "green warm tall into snow",
+"output": "Green Warm Tall Into Snow"
+},
+{
+"input": "gentle boats fruit happy busy",
+"output": "Gentle Boats Fruit Happy Busy"
+},
+{
+"input": "calm carry young old",
+"output": "Calm Carry Young Old"
+},
+{
+"input": "a quiet light rain",
+"output": "A Quiet Light Rain"
+},
+{
+"input": "water our morning field black green",
+"output": "Water Our Morning Field Black Green"
+},
+{
+"input": "under gentle water golden",
+"output": "Under Gentle Water Golden"
+},
+{
+"input": "trees white river rain soft",
+"output": "Trees White River Rain Soft"
+},
+{
+"input": "our morning blue water",
+"output": "Our Morning Blue Water"
+},
+{
+"input": "runs slowly boats birds snow",
+"output": "Runs Slowly Boats Birds Snow"
+},
+{
+"input": "boats rain sweet little",
+"output": "Boats Rain Sweet Little"
+},
+{
+"input": "young horses red cold morning strong",
+"output": "Young Horses Red Cold Morning Strong"
+},
+{
+"input": "black birds calm dogs trees runs",
+"output": "Black Birds Calm Dogs Trees Runs"
+},
+{
+"input": "apples bread gentle light",
+"output": "Apples Bread Gentle Light"
+},
+{
+"input": "strong night early busy of",
+"output": "Strong Night Early Busy Of"
+},
+{
+"input": "rain under has sky young after",
+"output": "Rain Under Has Sky Young After"
+},
+{
+"input": "trains school every sweet",
+"output": "Trains School Every Sweet"
+},
+{
+"input": "music trains bread fresh",
+"output": "Music Trains Bread Fresh"
+},
+{
+"input": "boats trains bread small",
+"output": "Boats Trains Bread Small"
+},
+{
+"input": "town rain tall white small",
+"output": "Town Rain Tall White Small"
+},
+{
+"input": "carry over early golden distant",
+"output": "Carry Over Early Golden Distant"
+},
+{
+"input": "young runs green school",
+"output": "Young Runs Green School"
+},
+{
+"input": "cold music light gentle while into",
+"output": "Cold Music Light Gentle While Into"
+},
+{
+"input": "bright apples where roads school happy",
+"output": "Bright Apples Where Roads School Happy"
+},
+{
+"input": "into where light red markets every",
+"output": "Into Where Light Red Markets Every"
+},
+{
+"input": "under horses night cats fruit red",
+"output": "Under Horses Night Cats Fruit Red"
+},
+{
+"input": "trees distant long from",
+"output": "Trees Distant Long From"
+},
+{
+"input": "town long under carry trees lakes",
+"output": "Town Long Under Carry Trees Lakes"
+},
+{
+"input": "under school calm every",
+"output": "Under School Calm Every"
+},
+{
+"input": "a snow gentle into lakes",
+"output": "A Snow Gentle Into Lakes"
+},
+{
+"input": "from markets cold into",
+"output": "From Markets Cold Into"
+},
+{
+"input": "markets late full trees sweet warm",
+"output": "Markets Late Full Trees Sweet Warm"
+},
+{
+"input": "red while into dogs of",
+"output": "Red While Into Dogs Of"
+},
+{
+"input": "every clouds has boats after",
+"output": "Every Clouds Has Boats After"
+},
+{
+"input": "apples snow early horses markets",
+"output": "Apples Snow Early Horses Markets"
+},
+{
+"input": "quiet field lakes little",
+"output": "Quiet Field Lakes Little"
+},
+{
+"input": "distant school winds cats music boats",
+"output": "Distant School Winds Cats Music Boats"
+},
+{
+"input": "morning clouds town every gentle",
+"output": "Morning Clouds Town Every Gentle"
+},
+{
+"input": "lakes early fruit has",
+"output": "Lakes Early Fruit Has"
+},
+{
+"input": "roads night sweet while red",
+"output": "Roads Night Sweet While Red"
+},
+{
+"input": "a play river early trains",
+"output": "A Play River Early Trains"
+},
+{
+"input": "of tall our happy full",
+"output": "Of Tall Our Happy Full"
+},
+{
+"input": "where boats a happy red busy",
+"output": "Where Boats A Happy Red Busy"
+},
+{
+"input": "from where dogs clouds",
+"output": "From Where Dogs Clouds"
+},
+{
+"input": "happy cats sweet late where",
+"output": "Happy Cats Sweet Late Where"
+},
+{
+"input": "winds a small sweet over from",
+"output": "Winds A Small Sweet Over From"
+},
+{
+"input": "carry boats hills gentle calm",
+"output": "Carry Boats Hills Gentle Calm"
+},
+{
+"input": "rain gentle roads morning of",
+"output": "Rain Gentle Roads Morning Of"
+},
+{
+"input": "snow full has early markets",
+"output": "Snow Full Has Early Markets"
+},
+{
+"input": "slowly markets rain distant soft",
+"output": "Slowly Markets Rain Distant Soft"
+},
+{
+"input": "gentle water distant warm",
+"output": "Gentle Water Distant Warm"
+},
+{
+"input": "water green tall after little trains",
+"output": "Water Green Tall After Little Trains"
+},
+{
+"input": "roads bread green sweet night and",
+"output": "Roads Bread Green Sweet Night And"
+},
+{
+"input": "snow cats children clouds has",
+"output": "Snow Cats Children Clouds Has"
+},
+{
+"input": "young calm slowly roads",
+"output": "Young Calm Slowly Roads"
+},
+{
+"input": "has play children red black bread",
+"output": "Has Play Children Red Black Bread"
+},
+{
+"input": "clouds runs dogs young field",
+"output": "Clouds Runs Dogs Young Field"
+},
+{
+"input": "and near winds boats morning field",
+"output": "And Near Winds Boats Morning Field"
+},
+{
+"input": "strong winds into trees blue",
+"output": "Strong Winds Into Trees Blue"
+},
+{
+"input": "has sweet little children late",
+"output": "Has Sweet Little Children Late"
+},
+{
+"input": "light strong children rain play",
+"output": "Light Strong Children Rain Play"
+},
+{
+"input": "cats near every tall",
+"output": "Cats Near Every Tall"
+},
+{
+"input": "fruit where cats tall",
+"output": "Fruit Where Cats Tall"
+},
+{
+"input": "carry field heavy bright town long",
+"output": "Carry Field Heavy Bright Town Long"
+},
+{
+"input": "old blue over from",
+"output": "Old Blue Over From"
+},
+{
+"input": "carry field white every calm children",
+"output": "Carry Field White Every Calm Children"
+},
+{
+"input": "children fresh a night calm",
+"output": "Children Fresh A Night Calm"
+},
+{
+"input": "trains markets gentle runs river field",
+"output": "Trains Markets Gentle Runs River Field"
+},
+{
+"input": "birds morning snow bright from over",
+"output": "Birds Morning Snow Bright From Over"
+},
+{
+"input": "snow boats roads our",
+"output": "Snow Boats Roads Our"
+},
+{
+"input": "under cold long our",
+"output": "Under Cold Long Our"
+},
+{
+"input": "horses blue from long rain near",
+"output": "Horses Blue From Long Rain Near"
+},
+{
+"input": "old over rain under heavy red",
+"output": "Old Over Rain Under Heavy Red"
+},
+{
+"input": "trees soft full from roads",
+"output": "Trees Soft Full From Roads"
+},
+{
+"input": "red full trains dogs boats heavy",
+"output": "Red Full Trains Dogs Boats Heavy"
+},
+{
+"input": "small sweet tall under",
+"output": "Small Sweet Tall Under"
+},
+{
+"input": "sweet rain music sky tall cold",
+"output": "Sweet Rain Music Sky Tall Cold"
+},
+{
+"input": "hills every while rain quiet",
+"output": "Hills Every While Rain Quiet"
+},
+{
+"input": "tall runs black has fresh",
+"output": "Tall Runs Black Has Fresh"
+},
+{
+"input": "rain apples while near",
+"output": "Rain Apples While Near"
+},
+{
+"input": "bread red water soft small",
+"output": "Bread Red Water Soft Small"
+},
+{
+"input": "golden dogs black has morning",
+"output": "Golden Dogs Black Has Morning"
+},
+{
+"input": "a sky gentle dogs golden",
+"output": "A Sky Gentle Dogs Golden"
+},
+{
+"input": "soft birds town quiet horses and",
+"output": "Soft Birds Town Quiet Horses And"
+},
+{
+"input": "horses a while cold soft strong",
+"output": "Horses A While Cold Soft Strong"
+},
+{
+"input": "trains busy little dogs of",
+"output": "Trains Busy Little Dogs Of"
+},
+{
+"input": "heavy river early runs a",
+"output": "Heavy River Early Runs A"
+},
+{
+"input": "blue carry fruit red dogs the",
+"output": "Blue Carry Fruit Red Dogs The"
+},
+{
+"input": "roads busy quiet early blue",
+"output": "Roads Busy Quiet Early Blue"
+},
+{
+"input": "dogs our black river night",
+"output": "Dogs Our Black River Night"
+},
+{
+"input": "cold of winds cats river",
+"output": "Cold Of Winds Cats River"
+},
+{
+"input": "lakes black warm snow",
+"output": "Lakes Black Warm Snow"
+},
+{
+"input": "the slowly soft morning",
+"output": "The Slowly Soft Morning"
+},
+{
+"input": "cats warm cold lakes distant",
+"output": "Cats Warm Cold Lakes Distant"
+},
+{
+"input": "snow water slowly rain",
+"output": "Snow Water Slowly Rain"
+},
+{
+"input": "water bright blue has green",
+"output": "Water Bright Blue Has Green"
+},
+{
+"input": "from early and sweet",
+"output": "From Early And Sweet"
+},
+{
+"input": "every little strong quiet field",
+"output": "Every Little Strong Quiet Field"
+},
+{
+"input": "strong light late into distant sweet",
+"output": "Strong Light Late Into Distant Sweet"
+},
+{
+"input": "calm runs and sweet",
+"output": "Calm Runs And Sweet"
+},
+{
+"input": "while busy town has near music",
+"output": "While Busy Town Has Near Music"
+},
+{
+"input": "warm light clouds birds",
+"output": "Warm Light Clouds Birds"
+},
+{
+"input": "play sky school birds snow while",
+"output": "Play Sky School Birds Snow While"
+},
+{
+"input": "every of young town trees",
+"output": "Every Of Young Town Trees"
+},
+{
+"input": "into after while our trees",
+"output": "Into After While Our Trees"
+},
+{
+"input": "children water boats near roads the",
+"output": "Children Water Boats Near Roads The"
+},
+{
+"input": "has the busy from",
+"output": "Has The Busy From"
+},
+{
+"input": "old water warm clouds happy",
+"output": "Old Water Warm Clouds Happy"
+},
+{
+"input": "slowly strong morning golden dogs sweet",
+"output": "Slowly Strong Morning Golden Dogs Sweet"
+},
+{
+"input": "the light gentle fruit has water",
+"output": "The Light Gentle Fruit Has Water"
+},
+{
+"input": "warm distant cold markets",
+"output": "Warm Distant Cold Markets"
+},
+{
+"input": "every under near golden water",
+"output": "Every Under Near Golden Water"
+},
+{
+"input": "trains trees white children snow horses",
+"output": "Trains Trees White Children Snow Horses"
+},
+{
+"input": "late while clouds blue boats",
+"output": "Late While Clouds Blue Boats"
+},
+{
+"input": "over rain of under",
+"output": "Over Rain Of Under"
+},
+{
+"input": "markets boats horses music",
+"output": "Markets Boats Horses Music"
+},
+{
+"input": "early birds cats roads",
+"output": "Early Birds Cats Roads"
+},
+{
+"input": "golden heavy light black busy children",
+"output": "Golden Heavy Light Black Busy Children"
+},
+{
+"input": "our calm from trees where",
+"output": "Our Calm From Trees Where"
+},
+{
+"input": "rain town strong long clouds",
+"output": "Rain Town Strong Long Clouds"
+},
+{
+"input": "gentle long fruit a from roads",
+"output": "Gentle Long Fruit A From Roads"
+},
+{
+"input": "near trees slowly school clouds our",
+"output": "Near Trees Slowly School Clouds Our"
+},
+{
+"input": "late lakes children sweet distant of",
+"output": "Late Lakes Children Sweet Distant Of"
+},
+{
+"input": "school heavy and light sweet",
+"output": "School Heavy And Light Sweet"
+},
+{
+"input": "a from horses birds busy",
+"output": "A From Horses Birds Busy"
+},
+{
+"input": "happy our sky markets under hills",
+"output": "Happy Our Sky Markets Under Hills"
+},
+{
+"input": "town trees hills while",
+"output": "Town Trees Hills While"
+},
+{
+"input": "and into full markets",
+"output": "And Into Full Markets"
+},
+{
+"input": "over markets long snow children",
+"output": "Over Markets Long Snow Children"
+},
+{
+"input": "and the river town white lakes",
+"output": "And The River Town White Lakes"
+},
+{
+"input": "water into distant snow late",
+"output": "Water Into Distant Snow Late"
+},
+{
+"input": "late lakes early over small long",
+"output": "Late Lakes Early Over Small Long"
+},
+{
+"input": "music long over near carry",
+"output": "Music Long Over Near Carry"
+},
+{
+"input": "bright field a while",
+"output": "Bright Field A While"
+},
+{
+"input": "after play bright young",
+"output": "After Play Bright Young"
+},
+{
+"input": "the trains apples lakes sky our",
+"output": "The Trains Apples Lakes Sky Our"
+},
+{
+"input": "cold hills night bright calm",
+"output": "Cold Hills Night Bright Calm"
+},
+{
+"input": "rain sweet young a",
+"output": "Rain Sweet Young A"
+},
+{
+"input": "music roads old heavy golden",
+"output": "Music Roads Old Heavy Golden"
+},
+{
+"input": "every bright boats water and",
+"output": "Every Bright Boats Water And"
+},
+{
+"input": "the night trains field from near",
+"output": "The Night Trains Field From Near"
+},
+{
+"input": "apples cold school snow",
+"output": "Apples Cold School Snow"
+},
+{
+"input": "birds children happy boats",
+"output": "Birds Children Happy Boats"
+},
+{
+"input": "light distant where morning",
+"output": "Light Distant Where Morning"
+},
+{
+"input": "while small bread heavy fruit runs",
+"output": "While Small Bread Heavy Fruit Runs"
+},
+{
+"input": "river green blue has dogs",
+"output": "River Green Blue Has Dogs"
+},
+{
+"input": "our trees calm little",
+"output": "Our Trees Calm Little"
+},
+{
+"input": "soft quiet from old while little",
+"output": "Soft Quiet From Old While Little"
+},
+{
+"input": "cold golden where has fresh",
+"output": "Cold Golden Where Has Fresh"
+},
+{
+"input": "under from morning fruit horses",
+"output": "Under From Morning Fruit Horses"
+},
+{
+"input": "river red rain cold",
+"output": "River Red Rain Cold"
+},
+{
+"input": "and night early of apples cats",
+"output": "And Night Early Of Apples Cats"
+},
+{
+"input": "markets slowly fresh a",
+"output": "Markets Slowly Fresh A"
+},
+{
+"input": "distant old fruit trains late",
+"output": "Distant Old Fruit Trains Late"
+},
+{
+"input": "our golden young black red",
+"output": "Our Golden Young Black Red"
+},
+{
+"input": "over horses our early",
+"output": "Over Horses Our Early"
+},
+{
+"input": "school snow black late lakes quiet",
+"output": "School Snow Black Late Lakes Quiet"
+},
+{
+"input": "markets trains heavy small",
+"output": "Markets Trains Heavy Small"
+},
+{
+"input": "near heavy town winds after while",
+"output": "Near Heavy Town Winds After While"
+},
+{
+"input": "lakes slowly hills under",
+"output": "Lakes Slowly Hills Under"
+},
+{
+"input": "morning dogs blue rain",
+"output": "Morning Dogs Blue Rain"
+},
+{
+"input": "every heavy boats slowly trees",
+"output": "Every Heavy Boats Slowly Trees"
+},
+{
+"input": "light birds apples winds blue and",
+"output": "Light Birds Apples Winds Blue And"
+},
+{
+"input": "fruit of clouds water runs red",
+"output": "Fruit Of Clouds Water Runs Red"
+},
+{
+"input": "under into young of light",
+"output": "Under Into Young Of Light"
+},
+{
+"input": "roads snow sweet old markets boats",
+"output": "Roads Snow Sweet Old Markets Boats"
+},
+{
+"input": "boats hills school river sweet",
+"output": "Boats Hills School River Sweet"
+},
+{
+"input": "trains sweet hills cats",
+"output": "Trains Sweet Hills Cats"
+},
+{
+"input": "tall from sky long our full",
+"output": "Tall From Sky Long Our Full"
+},
+{
+"input": "light winds rain our",
+"output": "Light Winds Rain Our"
+},
+{
+"input": "sky after blue rain busy",
+"output": "Sky After Blue Rain Busy"
+},
+{
+"input": "of snow heavy night sky children",
+"output": "Of Snow Heavy Night Sky Children"
+},
+{
+"input": "trains tall into while the after",
+"output": "Trains Tall Into While The After"
+},
+{
+"input": "school warm music a horses",
+"output": "School Warm Music A Horses"
+},
+{
+"input": "sky after the every night",
+"output": "Sky After The Every Night"
+},
+{
+"input": "after runs golden strong the green",
+"output": "After Runs Golden Strong The Green"
+},
+{
+"input": "roads field trees night cats",
+"output": "Roads Field Trees Night Cats"
+},
+{
+"input": "early hills long apples",
+"output": "Early Hills Long Apples"
+},
+{
+"input": "has night music while snow dogs",
+"output": "Has Night Music While Snow Dogs"
+},
+{
+"input": "happy red winds night slowly",
+"output": "Happy Red Winds Night Slowly"
+},
+{
+"input": "of quiet town school lakes over",
+"output": "Of Quiet Town School Lakes Over"
+},
+{
+"input": "field late children and trees",
+"output": "Field Late Children And Trees"
+},
+{
+"input": "under hills boats early",
+"output": "Under Hills Boats Early"
+},
+{
+"input": "runs lakes field white from",
+"output": "Runs Lakes Field White From"
+},
+{
+"input": "over winds snow lakes blue",
+"output": "Over Winds Snow Lakes Blue"
+},
+{
+"input": "bright night full tall light",
+"output": "Bright Night Full Tall Light"
+},
+{
+"input": "children red our late trees",
+"output": "Children Red Our Late Trees"
+},
+{
+"input": "near busy bright of heavy",
+"output": "Near Busy Bright Of Heavy"
+},
+{
+"input": "water snow apples happy sweet",
+"output": "Water Snow Apples Happy Sweet"
+},
+{
+"input": "after dogs distant slowly from fresh",
+"output": "After Dogs Distant Slowly From Fresh"
+},
+{
+"input": "rain river water quiet",
+"output": "Rain River Water Quiet"
+},
+{
+"input": "blue boats while roads",
+"output": "Blue Boats While Roads"
+},
+{
+"input": "apples runs birds fresh rain",
+"output": "Apples Runs Birds Fresh Rain"
+},
+{
+"input": "into clouds music bright boats cold",
+"output": "Into Clouds Music Bright Boats Cold"
+},
+{
+"input": "runs of river from",
+"output": "Runs Of River From"
+}
+]

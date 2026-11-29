@@ -1,0 +1,21 @@
+{
+  "purpose": "Trained neural controls and fixed-support learned decoder-tangent geometry",
+  "initialization": "random Xavier; no SVD warm start in fitting",
+  "learning_rates": [
+    0.0001,
+    0.0003,
+    0.001,
+    0.003
+  ],
+  "max_steps": 6000,
+  "validation_every": 50,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "rank": "frozen train-row rank; cap 16",
+  "fit_data": "known tasks only; same 70/15/15 split as first run",
+  "additional_geometry_arms": "z, norms, anchors, support, weights, reference alpha(h), gate and routes fixed; only projector is replaced by decoder tangent span at z",
+  "scope": "Local nonlinear geometry at the novel signature; not a nonlinear replacement of the group-LASSO solver."
+}

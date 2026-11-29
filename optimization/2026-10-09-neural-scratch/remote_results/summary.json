@@ -1,0 +1,455 @@
+{
+  "scope": "Random-initialized neural reconstruction and local-geometry controls.\n\nThe geometry arms replace the correction projector by a decoder tangent space.\nThey retain z, support, anchors, scaling, original alpha(h), gate and routing.\nThe reconstruction probes instead replace the additive direction only.\n",
+  "task_count": 15,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "metrics": {
+    "steering_only": {
+      "svd_probe": {
+        "mean": 0.1850714285714286,
+        "per_task": {
+          "country-continent": 0.18000000000000002,
+          "element-symbol": 0.12,
+          "animal-baby": 0.0,
+          "fruit-color": 0.04,
+          "profession-workplace": 0.02857142857142857,
+          "capital-country": 0.8541666666666666,
+          "verb-gerund": 0.0,
+          "adjective-comparative": 0.0,
+          "adjective-adverb": 0.25333333333333335,
+          "past-present": 0.06,
+          "english-italian": 0.02666666666666667,
+          "english-portuguese": 0.06666666666666667,
+          "french-english": 0.16666666666666666,
+          "word-last-letter": 0.0,
+          "number-plus-one": 0.98
+        }
+      },
+      "linear_probe": {
+        "mean": 0.18146031746031746,
+        "per_task": {
+          "country-continent": 0.18666666666666668,
+          "element-symbol": 0.08666666666666667,
+          "animal-baby": 0.0,
+          "fruit-color": 0.03333333333333333,
+          "profession-workplace": 0.02857142857142857,
+          "capital-country": 0.8333333333333334,
+          "verb-gerund": 0.0,
+          "adjective-comparative": 0.0,
+          "adjective-adverb": 0.26,
+          "past-present": 0.06,
+          "english-italian": 0.02666666666666667,
+          "english-portuguese": 0.06,
+          "french-english": 0.16666666666666666,
+          "word-last-letter": 0.0,
+          "number-plus-one": 0.98
+        },
+        "minus_svd": {
+          "mean": -0.0036111111111111075,
+          "ci95": [
+            -0.009333333333333332,
+            0.0008888888888888854
+          ]
+        }
+      },
+      "nonlinear_probe": {
+        "mean": 0.17962169312169313,
+        "per_task": {
+          "country-continent": 0.14666666666666667,
+          "element-symbol": 0.06,
+          "animal-baby": 0.0,
+          "fruit-color": 0.03333333333333333,
+          "profession-workplace": 0.019047619047619046,
+          "capital-country": 0.8819444444444443,
+          "verb-gerund": 0.0,
+          "adjective-comparative": 0.0,
+          "adjective-adverb": 0.25333333333333335,
+          "past-present": 0.06,
+          "english-italian": 0.02,
+          "english-portuguese": 0.08,
+          "french-english": 0.14,
+          "word-last-letter": 0.0,
+          "number-plus-one": 1.0
+        },
+        "minus_svd": {
+          "mean": -0.005449735449735455,
+          "ci95": [
+            -0.016560846560846564,
+            0.004402116402116389
+          ]
+        }
+      },
+      "cass_z_reference": {
+        "mean": 0.35770634920634925,
+        "per_task": {
+          "country-continent": 0.43333333333333335,
+          "element-symbol": 0.19999999999999998,
+          "animal-baby": 0.0,
+          "fruit-color": 0.09999999999999999,
+          "profession-workplace": 0.03809523809523809,
+          "capital-country": 0.8541666666666666,
+          "verb-gerund": 0.03333333333333333,
+          "adjective-comparative": 0.0,
+          "adjective-adverb": 0.7466666666666667,
+          "past-present": 0.5599999999999999,
+          "english-italian": 0.3133333333333333,
+          "english-portuguese": 0.47333333333333333,
+          "french-english": 0.6133333333333334,
+          "word-last-letter": 0.0,
+          "number-plus-one": 1.0
+        },
+        "minus_svd": {
+          "mean": 0.17263492063492064,
+          "ci95": [
+            0.07841269841269843,
+            0.27378253968253935
+          ]
+        }
+      },
+      "svd_geometry": {
+        "mean": 0.35770634920634925,
+        "per_task": {
+          "country-continent": 0.43333333333333335,
+          "element-symbol": 0.19333333333333333,
+          "animal-baby": 0.0,
+          "fruit-color": 0.09999999999999999,
+          "profession-workplace": 0.03809523809523809,
+          "capital-country": 0.8541666666666666,
+          "verb-gerund": 0.03333333333333333,
+          "adjective-comparative": 0.0,
+          "adjective-adverb": 0.7533333333333333,
+          "past-present": 0.5599999999999999,
+          "english-italian": 0.3133333333333333,
+          "english-portuguese": 0.47333333333333333,
+          "french-english": 0.6133333333333334,
+          "word-last-letter": 0.0,
+          "number-plus-one": 1.0
+        },
+        "minus_svd": {
+          "mean": 0.17263492063492064,
+          "ci95": [
+            0.07815873015873015,
+            0.2744126984126984
+          ]
+        }
+      },
+      "linear_geometry": {
+        "mean": 0.3568174603174603,
+        "per_task": {
+          "country-continent": 0.43333333333333335,
+          "element-symbol": 0.19333333333333333,
+          "animal-baby": 0.006666666666666667,
+          "fruit-color": 0.08,
+          "profession-workplace": 0.03809523809523809,
+          "capital-country": 0.8541666666666666,
+          "verb-gerund": 0.03333333333333333,
+          "adjective-comparative": 0.0,
+          "adjective-adverb": 0.7533333333333333,
+          "past-present": 0.5533333333333333,
+          "english-italian": 0.3133333333333333,
+          "english-portuguese": 0.47333333333333333,
+          "french-english": 0.62,
+          "word-last-letter": 0.0,
+          "number-plus-one": 1.0
+        },
+        "minus_svd": {
+          "mean": 0.17174603174603176,
+          "ci95": [
+            0.07726984126984128,
+            0.2733380952380949
+          ]
+        },
+        "minus_svd_geometry": {
+          "mean": -0.0008888888888888882,
+          "ci95": [
+            -0.003999999999999998,
+            0.0017777777777777642
+          ]
+        }
+      },
+      "nonlinear_geometry": {
+        "mean": 0.36519841269841274,
+        "per_task": {
+          "country-continent": 0.4733333333333334,
+          "element-symbol": 0.2133333333333333,
+          "animal-baby": 0.006666666666666667,
+          "fruit-color": 0.09333333333333332,
+          "profession-workplace": 0.05714285714285714,
+          "capital-country": 0.8541666666666666,
+          "verb-gerund": 0.04,
+          "adjective-comparative": 0.0,
+          "adjective-adverb": 0.7333333333333334,
+          "past-present": 0.5599999999999999,
+          "english-italian": 0.3866666666666667,
+          "english-portuguese": 0.4266666666666667,
+          "french-english": 0.6333333333333333,
+          "word-last-letter": 0.0,
+          "number-plus-one": 1.0
+        },
+        "minus_svd": {
+          "mean": 0.18012698412698416,
+          "ci95": [
+            0.08546031746031746,
+            0.2817777777777778
+          ]
+        },
+        "minus_svd_geometry": {
+          "mean": 0.0074920634920634995,
+          "ci95": [
+            -0.005015873015873005,
+            0.02114285714285715
+          ]
+        }
+      }
+    },
+    "fixed_route": {
+      "svd_probe": {
+        "mean": 0.32945238095238094,
+        "per_task": {
+          "country-continent": 0.18000000000000002,
+          "element-symbol": 0.3333333333333333,
+          "animal-baby": 0.52,
+          "fruit-color": 0.7400000000000001,
+          "profession-workplace": 0.24761904761904763,
+          "capital-country": 0.8541666666666666,
+          "verb-gerund": 0.0,
+          "adjective-comparative": 0.0,
+          "adjective-adverb": 0.25333333333333335,
+          "past-present": 0.06,
+          "english-italian": 0.02666666666666667,
+          "english-portuguese": 0.06666666666666667,
+          "french-english": 0.16666666666666666,
+          "word-last-letter": 0.5133333333333333,
+          "number-plus-one": 0.98
+        }
+      },
+      "linear_probe": {
+        "mean": 0.3285079365079365,
+        "per_task": {
+          "country-continent": 0.18666666666666668,
+          "element-symbol": 0.3333333333333333,
+          "animal-baby": 0.52,
+          "fruit-color": 0.7400000000000001,
+          "profession-workplace": 0.24761904761904763,
+          "capital-country": 0.8333333333333334,
+          "verb-gerund": 0.0,
+          "adjective-comparative": 0.0,
+          "adjective-adverb": 0.26,
+          "past-present": 0.06,
+          "english-italian": 0.02666666666666667,
+          "english-portuguese": 0.06,
+          "french-english": 0.16666666666666666,
+          "word-last-letter": 0.5133333333333333,
+          "number-plus-one": 0.98
+        },
+        "minus_svd": {
+          "mean": -0.0009444444444444412,
+          "ci95": [
+            -0.004555555555555546,
+            0.0017777777777777735
+          ]
+        }
+      },
+      "nonlinear_probe": {
+        "mean": 0.3290820105820106,
+        "per_task": {
+          "country-continent": 0.14666666666666667,
+          "element-symbol": 0.3333333333333333,
+          "animal-baby": 0.52,
+          "fruit-color": 0.7400000000000001,
+          "profession-workplace": 0.24761904761904763,
+          "capital-country": 0.8819444444444443,
+          "verb-gerund": 0.0,
+          "adjective-comparative": 0.0,
+          "adjective-adverb": 0.25333333333333335,
+          "past-present": 0.06,
+          "english-italian": 0.02,
+          "english-portuguese": 0.08,
+          "french-english": 0.14,
+          "word-last-letter": 0.5133333333333333,
+          "number-plus-one": 1.0
+        },
+        "minus_svd": {
+          "mean": -0.00037037037037037556,
+          "ci95": [
+            -0.008,
+            0.006814814814814804
+          ]
+        }
+      },
+      "cass_z_reference": {
+        "mean": 0.4921190476190477,
+        "per_task": {
+          "country-continent": 0.43333333333333335,
+          "element-symbol": 0.3333333333333333,
+          "animal-baby": 0.52,
+          "fruit-color": 0.7400000000000001,
+          "profession-workplace": 0.24761904761904763,
+          "capital-country": 0.8541666666666666,
+          "verb-gerund": 0.03333333333333333,
+          "adjective-comparative": 0.0,
+          "adjective-adverb": 0.7466666666666667,
+          "past-present": 0.5599999999999999,
+          "english-italian": 0.3133333333333333,
+          "english-portuguese": 0.47333333333333333,
+          "french-english": 0.6133333333333334,
+          "word-last-letter": 0.5133333333333333,
+          "number-plus-one": 1.0
+        },
+        "minus_svd": {
+          "mean": 0.16266666666666665,
+          "ci95": [
+            0.06666666666666667,
+            0.2671111111111111
+          ]
+        }
+      },
+      "svd_geometry": {
+        "mean": 0.4925634920634921,
+        "per_task": {
+          "country-continent": 0.43333333333333335,
+          "element-symbol": 0.3333333333333333,
+          "animal-baby": 0.52,
+          "fruit-color": 0.7400000000000001,
+          "profession-workplace": 0.24761904761904763,
+          "capital-country": 0.8541666666666666,
+          "verb-gerund": 0.03333333333333333,
+          "adjective-comparative": 0.0,
+          "adjective-adverb": 0.7533333333333333,
+          "past-present": 0.5599999999999999,
+          "english-italian": 0.3133333333333333,
+          "english-portuguese": 0.47333333333333333,
+          "french-english": 0.6133333333333334,
+          "word-last-letter": 0.5133333333333333,
+          "number-plus-one": 1.0
+        },
+        "minus_svd": {
+          "mean": 0.16311111111111112,
+          "ci95": [
+            0.06666666666666667,
+            0.2675555555555556
+          ]
+        }
+      },
+      "linear_geometry": {
+        "mean": 0.4925634920634921,
+        "per_task": {
+          "country-continent": 0.43333333333333335,
+          "element-symbol": 0.3333333333333333,
+          "animal-baby": 0.52,
+          "fruit-color": 0.7400000000000001,
+          "profession-workplace": 0.24761904761904763,
+          "capital-country": 0.8541666666666666,
+          "verb-gerund": 0.03333333333333333,
+          "adjective-comparative": 0.0,
+          "adjective-adverb": 0.7533333333333333,
+          "past-present": 0.5533333333333333,
+          "english-italian": 0.3133333333333333,
+          "english-portuguese": 0.47333333333333333,
+          "french-english": 0.62,
+          "word-last-letter": 0.5133333333333333,
+          "number-plus-one": 1.0
+        },
+        "minus_svd": {
+          "mean": 0.16311111111111112,
+          "ci95": [
+            0.06666666666666667,
+            0.26756666666666573
+          ]
+        },
+        "minus_svd_geometry": {
+          "mean": 0.0,
+          "ci95": [
+            -0.0013333333333333196,
+            0.0013333333333333196
+          ]
+        }
+      },
+      "nonlinear_geometry": {
+        "mean": 0.4974523809523809,
+        "per_task": {
+          "country-continent": 0.4733333333333334,
+          "element-symbol": 0.3333333333333333,
+          "animal-baby": 0.52,
+          "fruit-color": 0.7400000000000001,
+          "profession-workplace": 0.24761904761904763,
+          "capital-country": 0.8541666666666666,
+          "verb-gerund": 0.04,
+          "adjective-comparative": 0.0,
+          "adjective-adverb": 0.7333333333333334,
+          "past-present": 0.5599999999999999,
+          "english-italian": 0.3866666666666667,
+          "english-portuguese": 0.4266666666666667,
+          "french-english": 0.6333333333333333,
+          "word-last-letter": 0.5133333333333333,
+          "number-plus-one": 1.0
+        },
+        "minus_svd": {
+          "mean": 0.168,
+          "ci95": [
+            0.06977777777777779,
+            0.2733333333333333
+          ]
+        },
+        "minus_svd_geometry": {
+          "mean": 0.004888888888888899,
+          "ci95": [
+            -0.007555555555555526,
+            0.01866666666666668
+          ]
+        }
+      }
+    }
+  },
+  "fit_reports": {
+    "linear": {
+      "test_nmse": 0.2906067472649738,
+      "svd_test_nmse": 0.2862605466507375,
+      "search_seconds_total": 576.3880337178707,
+      "refit_seconds_total": 125.6636312007904,
+      "parameters_per_skill_per_layer": 526336,
+      "selected_steps": [
+        6000,
+        6000,
+        5950,
+        6000,
+        5850,
+        6000
+      ],
+      "initializers": [
+        "random",
+        "random",
+        "random",
+        "random",
+        "random",
+        "random"
+      ]
+    },
+    "nonlinear": {
+      "test_nmse": 0.335037256591022,
+      "svd_test_nmse": 0.2862605466507375,
+      "search_seconds_total": 538.8691153004766,
+      "refit_seconds_total": 11.60990060120821,
+      "parameters_per_skill_per_layer": 526336,
+      "selected_steps": [
+        550,
+        550,
+        550,
+        550,
+        550,
+        550
+      ],
+      "initializers": [
+        "random",
+        "random",
+        "random",
+        "random",
+        "random",
+        "random"
+      ]
+    }
+  }
+}

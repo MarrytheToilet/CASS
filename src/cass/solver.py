@@ -63,6 +63,11 @@ def lambda_max(D, z) -> float:
 
 def lambda_path(D, z, n_points=20, floor=0.01):
     lmax = lambda_max(D, z)
+    # With zero correlation to every block, the zero code is optimal. This
+    # includes identical-label demonstrations whose contrastive signature is
+    # exactly zero; geomspace cannot represent the resulting zero endpoint.
+    if lmax == 0.0:
+        return np.array([0.0])
     return np.geomspace(lmax * 0.99, lmax * floor, n_points)
 
 

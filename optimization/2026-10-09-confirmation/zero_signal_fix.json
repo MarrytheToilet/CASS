@@ -1,0 +1,62 @@
+{
+  "recorded_beijing": "2026-10-09T01:20:47.831449+08:00",
+  "trigger": "person-instrument, seed 20: all four labels violin; clean and label-shuffled prompts coincide.",
+  "fix": "lambda_max=0 returns a singleton zero lambda path; the exact zero code is the optimum.",
+  "checks": [
+    "zero signature gives empty support and zero residual",
+    "nonzero signature orthogonal to dictionary gives empty support and residual one",
+    "positive lambda path is exactly unchanged"
+  ],
+  "passed": true,
+  "old_source_sha256": "fb36121ec8089b689d6e8800843bd2648e7da9d9fce238f8275f2299c13fe5ef",
+  "new_source_sha256": "8e7568b6c373b53d3ecf691cad142e1fafe2c9e3fa0e1d8a3d3113e7648db01e",
+  "data_changes": false,
+  "model_parameter_changes": false,
+  "nonzero_regression_checks": [
+    {
+      "seed": 0,
+      "support": [
+        "a",
+        "b",
+        "c"
+      ],
+      "identical": true
+    },
+    {
+      "seed": 1,
+      "support": [
+        "a",
+        "b",
+        "c"
+      ],
+      "identical": true
+    },
+    {
+      "seed": 2,
+      "support": [
+        "a",
+        "b",
+        "c"
+      ],
+      "identical": true
+    },
+    {
+      "seed": 3,
+      "support": [
+        "a",
+        "b",
+        "c"
+      ],
+      "identical": true
+    },
+    {
+      "seed": 4,
+      "support": [
+        "a",
+        "b",
+        "c"
+      ],
+      "identical": true
+    }
+  ]
+}

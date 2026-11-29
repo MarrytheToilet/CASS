@@ -1,0 +1,118 @@
+{
+  "tasks": [
+    "antonym",
+    "present-past",
+    "country-capital",
+    "person-sport",
+    "english-french",
+    "next-item",
+    "choose-first-of-list",
+    "animal-from-list"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "configs": [
+    [
+      12
+    ],
+    [
+      16
+    ],
+    [
+      10,
+      16
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      12,
+      16
+    ],
+    [
+      14,
+      16
+    ],
+    [
+      16,
+      18
+    ],
+    [
+      12,
+      14,
+      16
+    ]
+  ],
+  "query_count": 25,
+  "case_sensitive": false,
+  "target_excluded": true,
+  "gamma": 1,
+  "beta": 2,
+  "alpha_max": 1,
+  "n_reps": 6,
+  "greedy_tokens": 8,
+  "purpose": "Compare fixed default against neighboring pairs; retain all configurations, no claim of exhaustive optimality.",
+  "prepared_sha256": "46beb2db276ec01ff1615049bac9fca9e13cc339277556386de109b1e80a45fe",
+  "source_sha256": {
+    "results/llama31-8b/activations/country-capital.pt": "799f20102c38ac2df5752e9937d411f3166effb73f5a9fda2aba9e5b96ec02d1",
+    "results/llama31-8b/activations/country-currency.pt": "a1dad33ae342a55f039b929f29ee4172dfb05f17a0384fee338203b99ffc41e2",
+    "results/llama31-8b/activations/landmark-country.pt": "8be0fd4878ad1a68af7d6521facbb465005610fb499aa8233af5ef7ecfab0f41",
+    "results/llama31-8b/activations/park-country.pt": "aa5679f863858efd816b8b060aba87fa38c314641d3fb665ffc10be2cb83ee6f",
+    "results/llama31-8b/activations/person-occupation.pt": "029197dd475450ef70673a2b89ee9a1c4180e370fa17da9a9199f9c873a45b5d",
+    "results/llama31-8b/activations/person-sport.pt": "2c7a0c1e919040450f8cc03298b996f513c96172b0777f234ec07cb31dbec2f4",
+    "results/llama31-8b/activations/person-instrument.pt": "c0bbdc4812ed7c34d158f57581b32f1d08e783b174586d8946eb7e0cbe76df90",
+    "results/llama31-8b/activations/product-company.pt": "cd75864891d58aaf448656c35ccba8c71eacd3d1a477f8212aef05c49ed2fdb9",
+    "results/llama31-8b/activations/antonym.pt": "c8b06d0d36ab77be5091daa1e2220a59986ec2eebce33d8a7a8000d9cb104c53",
+    "results/llama31-8b/activations/synonym.pt": "9ec77d566433853c4dae421eb2306a22d369cc330673aaff4cf6aeffb5acf543",
+    "results/llama31-8b/activations/present-past.pt": "53cdd46ceb7e26c7a48294a22e3a7f2de0d55d4fc002453583c6bb4ebd32cdb2",
+    "results/llama31-8b/activations/singular-plural.pt": "81b4f29b757c1faa28565fe3138d69b5c607856b854181cf2b5de8d7545152fb",
+    "results/llama31-8b/activations/capitalize.pt": "fde36e5f29988a6d5b24a3618dbbf2f1774fae9677c758fc060bd0f714ba5e57",
+    "results/llama31-8b/activations/capitalize-first-letter.pt": "e4400eb91fe691bb2d2a4292653906032aea9fbcd55f11fa56b3ad4dd0389d8f",
+    "results/llama31-8b/activations/capitalize-last-letter.pt": "bf312deb0f27e2a41472c61a487b44b91546a732e05f5e7a029a3e9e0b8fcaee",
+    "results/llama31-8b/activations/lowercase-first-letter.pt": "b919209693ca9ad900433686094adf1c57a1e8272f0c8b69d0f0b2674a8a96e0",
+    "results/llama31-8b/activations/english-french.pt": "c7a948cce2b642279ea8d3bf313bb57157a0f00ef4057696480814439153f9c7",
+    "results/llama31-8b/activations/english-german.pt": "ff7f1b138d1fe646714ab819048b9d66d1350889483e86b16164d73809fd1042",
+    "results/llama31-8b/activations/english-spanish.pt": "b73874380d42e6b59451a929eca55037198ad9bc654fb1a9dcf1a22e4fe06d9e",
+    "results/llama31-8b/activations/next-item.pt": "5455f0565b8e93733549fc992a236719902f9fc13e72bbd89125ecf0fe3ba6dc",
+    "results/llama31-8b/activations/prev-item.pt": "fa27f0a99a9b1c87722adc9a9b2a72a002627b06b1fa65abe04a8468bb8b16de",
+    "results/llama31-8b/activations/next-capital-letter.pt": "54a8f589cde8b5b2f099ff24f41afb8ba8c33d7a7234780d63b4829af4030f87",
+    "results/llama31-8b/activations/word-length.pt": "15915faa649e2a2ddeb6cc7880fdb7dbf38a12aa58b9c9cf77a9a60baa29e3bd",
+    "results/llama31-8b/activations/alphabetically-first.pt": "0dacf4d016eb63a68492b40b269f80fa81e3203e05a995e73ef5001be99379c9",
+    "results/llama31-8b/activations/alphabetically-last.pt": "1e62c3129a39814ab633a30e9a29a7bf3fbfdc9a1f79f198d99f678969bec4a0",
+    "results/llama31-8b/activations/choose-first-of-list.pt": "23cf62dae2680357598e96dc710329919db459b31add89344268e66858bc4621",
+    "results/llama31-8b/activations/choose-last-of-list.pt": "4d4604128d9f6f06165e3361653f70cd488011aed5aa6e5f17c85c276004d91b",
+    "results/llama31-8b/activations/choose-middle-of-list.pt": "29198166ea37723ae499688a92f1587b5da44be12831d2c9a71de3c4763d9121",
+    "results/llama31-8b/activations/animal-from-list.pt": "f439b96c38c96dc3e469d75ec51964158ff18a7fe9214081064b730de4b698a6",
+    "results/llama31-8b/activations/color-from-list.pt": "c294bd9d82ffe55ffdb9952c06265c98bbe958f0902b9932e895cc655616ac9c",
+    "results/llama31-8b/activations/fruit-from-list.pt": "2bb21fbf2ccc0f90615204fa4f7b8ccb3021df6ec2e4cbc2b98c469f357ab1d6",
+    "results/llama31-8b/activations/verb-from-list.pt": "595ba36a7577b1d938f0f3cbc20713d5a0b60c0c81aca1475df70bf8c4a060ef",
+    "results/llama31-8b/zcache/antonym_k4_s0.pt": "b1806f1f743a5f6e330f1dadd165ccf0d0bc4127022998db4b85c955b8b6f8b9",
+    "results/llama31-8b/zcache/antonym_k4_s1.pt": "f478599ef8f1bf4a4d3344d9e745b6ecd44a43bb7c762163976a96e0a0d665d2",
+    "results/llama31-8b/zcache/antonym_k4_s2.pt": "d716aa1567ec98593f9935f52f4aba1bd338a39a47b194f24312698f42925c28",
+    "results/llama31-8b/zcache/present-past_k4_s0.pt": "41bb508ae51de4159104b69dbd0c98e4fd53174058d75048738017f1efddcb3b",
+    "results/llama31-8b/zcache/present-past_k4_s1.pt": "851b6ce6dae9e36514803febce4aea03a69f1b2a2107cb2a752b6803772d37e1",
+    "results/llama31-8b/zcache/present-past_k4_s2.pt": "577486ccbeeccb21f7fbb735857794c03abfa93504733e16adc0cbea72b5a2e1",
+    "results/llama31-8b/zcache/country-capital_k4_s0.pt": "631d5dadbf141ac74d93db4a977b6c58453189da1dcc7534577133409b3b510b",
+    "results/llama31-8b/zcache/country-capital_k4_s1.pt": "622b6aa6bc898c2aded8d73d8975de1328030bf1447ac53a02866fea7d8a1e3b",
+    "results/llama31-8b/zcache/country-capital_k4_s2.pt": "203f632199c2810022d0fd9e0ef8ef4dc958a4d462c41fdc4bf1815ebb71af97",
+    "results/llama31-8b/zcache/person-sport_k4_s0.pt": "5b1b9e568312bf57637410f4b6d63b251f80115ecdfa55d75deb613187f5d51e",
+    "results/llama31-8b/zcache/person-sport_k4_s1.pt": "ba2805ad4db77f027c9fe18ddfd3bb99add0681f8c23d4009c599728e357513d",
+    "results/llama31-8b/zcache/person-sport_k4_s2.pt": "dd2fe7705f0d33a3ce64c82d1db885bdb310410a1ceef0228e61a79aeea752aa",
+    "results/llama31-8b/zcache/english-french_k4_s0.pt": "1b900f7b669aa54579f7d9576ccefce930d9dc1df08a7faf2533c947b9b8a677",
+    "results/llama31-8b/zcache/english-french_k4_s1.pt": "39b96e5b1e63bc9d584330e38ef1ab88f80ecf3866ce598db6c5f6cc787e7554",
+    "results/llama31-8b/zcache/english-french_k4_s2.pt": "e666b9b3977268cfb93194ac9cc88eef513200ab375c964a7d1274b932ad7e6e",
+    "results/llama31-8b/zcache/next-item_k4_s0.pt": "d2da5fcc702a8b7e326d308ca73341e090906ae7078ae5fc7d315f5b98a74b14",
+    "results/llama31-8b/zcache/next-item_k4_s1.pt": "d9046d0b3b32fa0d334a0b3e239cee9c271413a3fe59cb1cf1b8698ebd93ffe0",
+    "results/llama31-8b/zcache/next-item_k4_s2.pt": "9168099eecc9db6e98feb88dba69339e462ef73714704a1c84c8bb4607eb1e55",
+    "results/llama31-8b/zcache/choose-first-of-list_k4_s0.pt": "2f03a5ed5211ae8d0460c3d70868962462c770652afbf8a9f1b20b3449c71081",
+    "results/llama31-8b/zcache/choose-first-of-list_k4_s1.pt": "f002a6751a4c7a57f917705b248375c3d909b4ab40612c8ae0bd1e65e73942c3",
+    "results/llama31-8b/zcache/choose-first-of-list_k4_s2.pt": "d7e88f21af2778eed7660b3e8bacd351b2e78f7e7d09f60fe75f579ff3e218e7",
+    "results/llama31-8b/zcache/animal-from-list_k4_s0.pt": "eccb4d44f9b0616caca15aad2d8c166eaa100eee42069e7037e07f4fd0e07005",
+    "results/llama31-8b/zcache/animal-from-list_k4_s1.pt": "ac90a68a305c5b57f77c6f73ffae697c0bd6c61761e7d0cebe0cd87ad094d5d0",
+    "results/llama31-8b/zcache/animal-from-list_k4_s2.pt": "47e314209d70d0a0559ecc8945e686111f5db3bcac9ee8490b80a4ca72d159d4"
+  }
+}

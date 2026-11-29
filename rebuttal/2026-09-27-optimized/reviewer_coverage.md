@@ -26,5 +26,7 @@ that the experiment must be favorable or that acceptance is assured.
 
 Additional validation: generation-to-score recomputation, stricter first-answer
 whole-line scoring, configuration/source hashes, no tuning on evaluation labels,
-and a reusable-prefix ICL latency baseline. The four replies will use compact
-results with links to the detailed evidence rather than recounting the search.
+and a reusable-prefix ICL latency baseline. Current 2,500-character replies are
+in `rebuttal/kdd2027-cycle1/`; their three-round internal review is recorded in
+`rebuttal/kdd2027-cycle1/mock_review/`. Posted replies contain no external links;
+the detailed evidence in this older directory is for author reference only.

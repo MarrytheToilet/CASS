@@ -1,0 +1,18 @@
+{
+  "model": "Llama-3.1-8B",
+  "layers": [
+    12,
+    16
+  ],
+  "task": "present-past+capitalize",
+  "seed": 20,
+  "ledger": "optimization/2026-11-v2/llama_e1.jsonl",
+  "configuration": "v2",
+  "weights": {
+    "present-past": 0.8362407788476534,
+    "capitalize": 0.1637592211523466
+  },
+  "residual": 0.5703210056145872,
+  "disagreement": 0.26187615709834644,
+  "alignment": 0.8146682176214721
+}

@@ -1,0 +1,802 @@
+[
+{
+"input": "You inform after dinner",
+"output": "You informed after dinner"
+},
+{
+"input": "They warn after dinner",
+"output": "They warned after dinner"
+},
+{
+"input": "They draft after dinner",
+"output": "They drafted after dinner"
+},
+{
+"input": "We protect in the morning",
+"output": "We protected in the morning"
+},
+{
+"input": "They stand on weekends",
+"output": "They stood on weekends"
+},
+{
+"input": "I compose in the morning",
+"output": "I composed in the morning"
+},
+{
+"input": "You apply with my friends",
+"output": "You applied with my friends"
+},
+{
+"input": "You speak at home",
+"output": "You spoke at home"
+},
+{
+"input": "They jump every day",
+"output": "They jumped every day"
+},
+{
+"input": "They indicate every day",
+"output": "They indicated every day"
+},
+{
+"input": "We form at home",
+"output": "We formed at home"
+},
+{
+"input": "I watch in the morning",
+"output": "I watched in the morning"
+},
+{
+"input": "We start after dinner",
+"output": "We started after dinner"
+},
+{
+"input": "They reflect every day",
+"output": "They reflected every day"
+},
+{
+"input": "We enlarge after dinner",
+"output": "We enlarged after dinner"
+},
+{
+"input": "You increase with my friends",
+"output": "You increased with my friends"
+},
+{
+"input": "They value at home",
+"output": "They valued at home"
+},
+{
+"input": "We understand on weekends",
+"output": "We understood on weekends"
+},
+{
+"input": "They receive after dinner",
+"output": "They received after dinner"
+},
+{
+"input": "I arrive in the morning",
+"output": "I arrived in the morning"
+},
+{
+"input": "We complete at home",
+"output": "We completed at home"
+},
+{
+"input": "We examine on weekends",
+"output": "We examined on weekends"
+},
+{
+"input": "We change every day",
+"output": "We changed every day"
+},
+{
+"input": "We mention with my friends",
+"output": "We mentioned with my friends"
+},
+{
+"input": "I breathe every day",
+"output": "I breathed every day"
+},
+{
+"input": "They last at home",
+"output": "They lasted at home"
+},
+{
+"input": "You work every day",
+"output": "You worked every day"
+},
+{
+"input": "We reach at home",
+"output": "We reached at home"
+},
+{
+"input": "We resolve with my friends",
+"output": "We resolved with my friends"
+},
+{
+"input": "I reduce in the morning",
+"output": "I reduced in the morning"
+},
+{
+"input": "They run every day",
+"output": "They ran every day"
+},
+{
+"input": "I drive with my friends",
+"output": "I drove with my friends"
+},
+{
+"input": "We review after dinner",
+"output": "We reviewed after dinner"
+},
+{
+"input": "They fasten every day",
+"output": "They fastened every day"
+},
+{
+"input": "They choose at home",
+"output": "They chose at home"
+},
+{
+"input": "They assist in the morning",
+"output": "They assisted in the morning"
+},
+{
+"input": "They compute every day",
+"output": "They computed every day"
+},
+{
+"input": "We integrate in the morning",
+"output": "We integrated in the morning"
+},
+{
+"input": "We design after dinner",
+"output": "We designed after dinner"
+},
+{
+"input": "They write every day",
+"output": "They wrote every day"
+},
+{
+"input": "I perform at home",
+"output": "I performed at home"
+},
+{
+"input": "I identify with my friends",
+"output": "I identified with my friends"
+},
+{
+"input": "I unite with my friends",
+"output": "I united with my friends"
+},
+{
+"input": "We negotiate after dinner",
+"output": "We negotiated after dinner"
+},
+{
+"input": "We train after dinner",
+"output": "We trained after dinner"
+},
+{
+"input": "I utilize with my friends",
+"output": "I utilized with my friends"
+},
+{
+"input": "They help after dinner",
+"output": "They helped after dinner"
+},
+{
+"input": "I investigate after dinner",
+"output": "I investigated after dinner"
+},
+{
+"input": "I report at home",
+"output": "I reported at home"
+},
+{
+"input": "I wait in the morning",
+"output": "I waited in the morning"
+},
+{
+"input": "I look on weekends",
+"output": "I looked on weekends"
+},
+{
+"input": "We face at home",
+"output": "We faced at home"
+},
+{
+"input": "We know with my friends",
+"output": "We knew with my friends"
+},
+{
+"input": "I make with my friends",
+"output": "I made with my friends"
+},
+{
+"input": "We handle after dinner",
+"output": "We handled after dinner"
+},
+{
+"input": "We select on weekends",
+"output": "We selected on weekends"
+},
+{
+"input": "They devise with my friends",
+"output": "They devised with my friends"
+},
+{
+"input": "I explain in the morning",
+"output": "I explained in the morning"
+},
+{
+"input": "I place after dinner",
+"output": "I placed after dinner"
+},
+{
+"input": "You use on weekends",
+"output": "You used on weekends"
+},
+{
+"input": "They respond every day",
+"output": "They responded every day"
+},
+{
+"input": "I educate in the morning",
+"output": "I educated in the morning"
+},
+{
+"input": "We merge after dinner",
+"output": "We merged after dinner"
+},
+{
+"input": "I pass after dinner",
+"output": "I passed after dinner"
+},
+{
+"input": "I possess on weekends",
+"output": "I possessed on weekends"
+},
+{
+"input": "I control on weekends",
+"output": "I controlled on weekends"
+},
+{
+"input": "I return with my friends",
+"output": "I returned with my friends"
+},
+{
+"input": "They execute every day",
+"output": "They executed every day"
+},
+{
+"input": "You launch after dinner",
+"output": "You launched after dinner"
+},
+{
+"input": "They show with my friends",
+"output": "They showed with my friends"
+},
+{
+"input": "You live on weekends",
+"output": "You lived on weekends"
+},
+{
+"input": "I clean at home",
+"output": "I cleaned at home"
+},
+{
+"input": "We preserve at home",
+"output": "We preserved at home"
+},
+{
+"input": "We organize at home",
+"output": "We organized at home"
+},
+{
+"input": "We describe with my friends",
+"output": "We described with my friends"
+},
+{
+"input": "I obtain every day",
+"output": "I obtained every day"
+},
+{
+"input": "I research at home",
+"output": "I researched at home"
+},
+{
+"input": "We test with my friends",
+"output": "We tested with my friends"
+},
+{
+"input": "I eliminate with my friends",
+"output": "I eliminated with my friends"
+},
+{
+"input": "You compete after dinner",
+"output": "You competed after dinner"
+},
+{
+"input": "I build at home",
+"output": "I built at home"
+},
+{
+"input": "We insert in the morning",
+"output": "We inserted in the morning"
+},
+{
+"input": "You occur at home",
+"output": "You occurred at home"
+},
+{
+"input": "You relate after dinner",
+"output": "You related after dinner"
+},
+{
+"input": "They charge with my friends",
+"output": "They charged with my friends"
+},
+{
+"input": "We extend on weekends",
+"output": "We extended on weekends"
+},
+{
+"input": "We calculate with my friends",
+"output": "We calculated with my friends"
+},
+{
+"input": "I hang every day",
+"output": "I hung every day"
+},
+{
+"input": "I construct in the morning",
+"output": "I constructed in the morning"
+},
+{
+"input": "I appear after dinner",
+"output": "I appeared after dinner"
+},
+{
+"input": "I encourage on weekends",
+"output": "I encouraged on weekends"
+},
+{
+"input": "They hint at home",
+"output": "They hinted at home"
+},
+{
+"input": "I happen after dinner",
+"output": "I happened after dinner"
+},
+{
+"input": "You compare in the morning",
+"output": "You compared in the morning"
+},
+{
+"input": "I balance every day",
+"output": "I balanced every day"
+},
+{
+"input": "You treat every day",
+"output": "You treated every day"
+},
+{
+"input": "We monitor at home",
+"output": "We monitored at home"
+},
+{
+"input": "They pull with my friends",
+"output": "They pulled with my friends"
+},
+{
+"input": "They finish after dinner",
+"output": "They finished after dinner"
+},
+{
+"input": "You prevent every day",
+"output": "You prevented every day"
+},
+{
+"input": "They manage every day",
+"output": "They managed every day"
+},
+{
+"input": "We exist every day",
+"output": "We existed every day"
+},
+{
+"input": "You leave every day",
+"output": "You left every day"
+},
+{
+"input": "I revise in the morning",
+"output": "I revised in the morning"
+},
+{
+"input": "We solve at home",
+"output": "We solved at home"
+},
+{
+"input": "They direct after dinner",
+"output": "They directed after dinner"
+},
+{
+"input": "They support at home",
+"output": "They supported at home"
+},
+{
+"input": "I establish on weekends",
+"output": "I established on weekends"
+},
+{
+"input": "We adapt every day",
+"output": "We adapted every day"
+},
+{
+"input": "You carry at home",
+"output": "You carried at home"
+},
+{
+"input": "We combine every day",
+"output": "We combined every day"
+},
+{
+"input": "I meet in the morning",
+"output": "I met in the morning"
+},
+{
+"input": "You translate on weekends",
+"output": "You translated on weekends"
+},
+{
+"input": "They assess with my friends",
+"output": "They assessed with my friends"
+},
+{
+"input": "We deliver with my friends",
+"output": "We delivered with my friends"
+},
+{
+"input": "I secure in the morning",
+"output": "I secured in the morning"
+},
+{
+"input": "You enable at home",
+"output": "You enabled at home"
+},
+{
+"input": "You model on weekends",
+"output": "You modelled on weekends"
+},
+{
+"input": "We draw at home",
+"output": "We drew at home"
+},
+{
+"input": "They contain on weekends",
+"output": "They contained on weekends"
+},
+{
+"input": "They attract after dinner",
+"output": "They attracted after dinner"
+},
+{
+"input": "They save after dinner",
+"output": "They saved after dinner"
+},
+{
+"input": "I evaluate in the morning",
+"output": "I evaluated in the morning"
+},
+{
+"input": "You fail after dinner",
+"output": "You failed after dinner"
+},
+{
+"input": "They conclude after dinner",
+"output": "They concluded after dinner"
+},
+{
+"input": "We promote at home",
+"output": "We promoted at home"
+},
+{
+"input": "We notice in the morning",
+"output": "We noticed in the morning"
+},
+{
+"input": "They include every day",
+"output": "They included every day"
+},
+{
+"input": "They justify after dinner",
+"output": "They justified after dinner"
+},
+{
+"input": "You signal on weekends",
+"output": "You signaled on weekends"
+},
+{
+"input": "We measure in the morning",
+"output": "We measured in the morning"
+},
+{
+"input": "I lift with my friends",
+"output": "I lifted with my friends"
+},
+{
+"input": "I request every day",
+"output": "I requested every day"
+},
+{
+"input": "We represent in the morning",
+"output": "We represented in the morning"
+},
+{
+"input": "They earn after dinner",
+"output": "They earned after dinner"
+},
+{
+"input": "You hold after dinner",
+"output": "You held after dinner"
+},
+{
+"input": "They prepare every day",
+"output": "They prepared every day"
+},
+{
+"input": "They specify in the morning",
+"output": "They specified in the morning"
+},
+{
+"input": "You strive on weekends",
+"output": "You strived on weekends"
+},
+{
+"input": "You submit every day",
+"output": "You submitted every day"
+},
+{
+"input": "They move at home",
+"output": "They moved at home"
+},
+{
+"input": "We search at home",
+"output": "We searched at home"
+},
+{
+"input": "We learn at home",
+"output": "We learned at home"
+},
+{
+"input": "We operate on weekends",
+"output": "We operated on weekends"
+},
+{
+"input": "They address on weekends",
+"output": "They addressed on weekends"
+},
+{
+"input": "We push with my friends",
+"output": "We pushed with my friends"
+},
+{
+"input": "I offer after dinner",
+"output": "I offered after dinner"
+},
+{
+"input": "I raise after dinner",
+"output": "I raised after dinner"
+},
+{
+"input": "You view in the morning",
+"output": "You viewed in the morning"
+},
+{
+"input": "You supply on weekends",
+"output": "You supplied on weekends"
+},
+{
+"input": "We travel in the morning",
+"output": "We traveled in the morning"
+},
+{
+"input": "You expand in the morning",
+"output": "You expanded in the morning"
+},
+{
+"input": "They want with my friends",
+"output": "They wanted with my friends"
+},
+{
+"input": "They facilitate at home",
+"output": "They facilitated at home"
+},
+{
+"input": "We repair after dinner",
+"output": "We repaired after dinner"
+},
+{
+"input": "We project in the morning",
+"output": "We projected in the morning"
+},
+{
+"input": "We instruct after dinner",
+"output": "We instructed after dinner"
+},
+{
+"input": "We lead at home",
+"output": "We led at home"
+},
+{
+"input": "We separate after dinner",
+"output": "We separated after dinner"
+},
+{
+"input": "You plan with my friends",
+"output": "You planned with my friends"
+},
+{
+"input": "We verify on weekends",
+"output": "We verified on weekends"
+},
+{
+"input": "You decide every day",
+"output": "You decided every day"
+},
+{
+"input": "We turn on weekends",
+"output": "We turned on weekends"
+},
+{
+"input": "I listen every day",
+"output": "I listened every day"
+},
+{
+"input": "They develop every day",
+"output": "They developed every day"
+},
+{
+"input": "You transfer every day",
+"output": "You transferred every day"
+},
+{
+"input": "I question after dinner",
+"output": "I questioned after dinner"
+},
+{
+"input": "I enhance at home",
+"output": "I enhanced at home"
+},
+{
+"input": "We continue with my friends",
+"output": "We continued with my friends"
+},
+{
+"input": "I trade after dinner",
+"output": "I traded after dinner"
+},
+{
+"input": "They criticize every day",
+"output": "They criticized every day"
+},
+{
+"input": "You check with my friends",
+"output": "You checked with my friends"
+},
+{
+"input": "I validate in the morning",
+"output": "I validated in the morning"
+},
+{
+"input": "I follow in the morning",
+"output": "I followed in the morning"
+},
+{
+"input": "We involve in the morning",
+"output": "We involved in the morning"
+},
+{
+"input": "I hide after dinner",
+"output": "I hid after dinner"
+},
+{
+"input": "We keep in the morning",
+"output": "We kept in the morning"
+},
+{
+"input": "You withdraw on weekends",
+"output": "You withdrew on weekends"
+},
+{
+"input": "We zoom after dinner",
+"output": "We zoomed after dinner"
+},
+{
+"input": "You generate at home",
+"output": "You generated at home"
+},
+{
+"input": "We defend in the morning",
+"output": "We defended in the morning"
+},
+{
+"input": "We believe after dinner",
+"output": "We believed after dinner"
+},
+{
+"input": "They provide with my friends",
+"output": "They provided with my friends"
+},
+{
+"input": "I aim on weekends",
+"output": "I aimed on weekends"
+},
+{
+"input": "You remember with my friends",
+"output": "You remembered with my friends"
+},
+{
+"input": "I express with my friends",
+"output": "I expressed with my friends"
+},
+{
+"input": "We fight after dinner",
+"output": "We fought after dinner"
+},
+{
+"input": "We release with my friends",
+"output": "We released with my friends"
+},
+{
+"input": "You simplify at home",
+"output": "You simplified at home"
+},
+{
+"input": "We divide every day",
+"output": "We divided every day"
+},
+{
+"input": "They command on weekends",
+"output": "They commanded on weekends"
+},
+{
+"input": "I reward in the morning",
+"output": "I rewarded in the morning"
+},
+{
+"input": "I satisfy at home",
+"output": "I satisfied at home"
+},
+{
+"input": "I pursue after dinner",
+"output": "I pursued after dinner"
+},
+{
+"input": "You retain every day",
+"output": "You retained every day"
+},
+{
+"input": "They imply every day",
+"output": "They implied every day"
+},
+{
+"input": "We teach on weekends",
+"output": "We taught on weekends"
+},
+{
+"input": "I succeed with my friends",
+"output": "I succeeded with my friends"
+},
+{
+"input": "We fill at home",
+"output": "We filled at home"
+},
+{
+"input": "You begin at home",
+"output": "You began at home"
+}
+]

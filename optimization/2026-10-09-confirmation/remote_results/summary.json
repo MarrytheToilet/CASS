@@ -1,0 +1,796 @@
+{
+  "protocol_sha256": "faa378a1a3907ec14ea2c40031f6d961a84c5eb880f02a0bd794dad3298df653",
+  "ledger_sha256": {
+    "0": "2215a73cc34a35e73c421de76ef1b9bd62959af4dfa175c7265c0dbe27172c7b",
+    "1": "bb5518f2151ad0eacfe684b9888a7048dc9ee692f27eea542b86e8eb7f9b75f1"
+  },
+  "cohorts": {
+    "LOTO32": {
+      "steering": {
+        "cass": 0.3627083333333333,
+        "z_only": 0.316875,
+        "paired_difference": {
+          "mean": 0.04583333333333332,
+          "ci95": [
+            0.01354166666666666,
+            0.08229166666666667
+          ]
+        },
+        "per_task": [
+          {
+            "task": "country-capital",
+            "cass": 0.8533333333333334,
+            "z_only": 0.8466666666666667
+          },
+          {
+            "task": "country-currency",
+            "cass": 0.07333333333333335,
+            "z_only": 0.03333333333333333
+          },
+          {
+            "task": "landmark-country",
+            "cass": 0.5866666666666668,
+            "z_only": 0.3933333333333333
+          },
+          {
+            "task": "park-country",
+            "cass": 0.7533333333333333,
+            "z_only": 0.6599999999999999
+          },
+          {
+            "task": "person-occupation",
+            "cass": 0.0,
+            "z_only": 0.0
+          },
+          {
+            "task": "person-sport",
+            "cass": 0.0,
+            "z_only": 0.0
+          },
+          {
+            "task": "person-instrument",
+            "cass": 0.0,
+            "z_only": 0.0
+          },
+          {
+            "task": "product-company",
+            "cass": 0.4066666666666667,
+            "z_only": 0.20000000000000004
+          },
+          {
+            "task": "antonym",
+            "cass": 0.5133333333333333,
+            "z_only": 0.52
+          },
+          {
+            "task": "synonym",
+            "cass": 0.47333333333333333,
+            "z_only": 0.5066666666666667
+          },
+          {
+            "task": "present-past",
+            "cass": 0.8933333333333332,
+            "z_only": 0.8533333333333334
+          },
+          {
+            "task": "singular-plural",
+            "cass": 0.94,
+            "z_only": 0.9066666666666667
+          },
+          {
+            "task": "capitalize",
+            "cass": 0.96,
+            "z_only": 0.9
+          },
+          {
+            "task": "capitalize-first-letter",
+            "cass": 0.02666666666666667,
+            "z_only": 0.02
+          },
+          {
+            "task": "capitalize-last-letter",
+            "cass": 0.006666666666666667,
+            "z_only": 0.006666666666666667
+          },
+          {
+            "task": "lowercase-first-letter",
+            "cass": 0.0,
+            "z_only": 0.0
+          },
+          {
+            "task": "english-french",
+            "cass": 0.2733333333333334,
+            "z_only": 0.12666666666666668
+          },
+          {
+            "task": "english-german",
+            "cass": 0.05333333333333334,
+            "z_only": 0.0
+          },
+          {
+            "task": "english-spanish",
+            "cass": 0.4733333333333334,
+            "z_only": 0.08
+          },
+          {
+            "task": "next-item",
+            "cass": 0.7133333333333334,
+            "z_only": 0.7866666666666667
+          },
+          {
+            "task": "prev-item",
+            "cass": 0.5133333333333333,
+            "z_only": 0.64
+          },
+          {
+            "task": "next-capital-letter",
+            "cass": 0.0,
+            "z_only": 0.0
+          },
+          {
+            "task": "word-length",
+            "cass": 0.0,
+            "z_only": 0.0
+          },
+          {
+            "task": "alphabetically-first",
+            "cass": 0.19333333333333336,
+            "z_only": 0.21333333333333335
+          },
+          {
+            "task": "alphabetically-last",
+            "cass": 0.15333333333333332,
+            "z_only": 0.11333333333333334
+          },
+          {
+            "task": "choose-first-of-list",
+            "cass": 0.5,
+            "z_only": 0.5
+          },
+          {
+            "task": "choose-last-of-list",
+            "cass": 0.35333333333333333,
+            "z_only": 0.35333333333333333
+          },
+          {
+            "task": "choose-middle-of-list",
+            "cass": 0.04666666666666667,
+            "z_only": 0.12666666666666668
+          },
+          {
+            "task": "animal-from-list",
+            "cass": 0.3333333333333333,
+            "z_only": 0.3333333333333333
+          },
+          {
+            "task": "color-from-list",
+            "cass": 0.5733333333333334,
+            "z_only": 0.44
+          },
+          {
+            "task": "fruit-from-list",
+            "cass": 0.5333333333333333,
+            "z_only": 0.32666666666666666
+          },
+          {
+            "task": "verb-from-list",
+            "cass": 0.4066666666666667,
+            "z_only": 0.25333333333333335
+          }
+        ]
+      },
+      "original_routes": {
+        "cass": 0.41770833333333335,
+        "z_only": 0.37875,
+        "paired_difference": {
+          "mean": 0.03895833333333333,
+          "ci95": [
+            0.010833333333333323,
+            0.07375520833333289
+          ]
+        },
+        "per_task": [
+          {
+            "task": "country-capital",
+            "cass": 0.8533333333333334,
+            "z_only": 0.8466666666666667
+          },
+          {
+            "task": "country-currency",
+            "cass": 0.07333333333333335,
+            "z_only": 0.03333333333333333
+          },
+          {
+            "task": "landmark-country",
+            "cass": 0.5866666666666668,
+            "z_only": 0.3933333333333333
+          },
+          {
+            "task": "park-country",
+            "cass": 0.6133333333333334,
+            "z_only": 0.6133333333333334
+          },
+          {
+            "task": "person-occupation",
+            "cass": 0.3866666666666667,
+            "z_only": 0.3866666666666667
+          },
+          {
+            "task": "person-sport",
+            "cass": 0.7333333333333334,
+            "z_only": 0.7333333333333334
+          },
+          {
+            "task": "person-instrument",
+            "cass": 0.24,
+            "z_only": 0.24
+          },
+          {
+            "task": "product-company",
+            "cass": 0.4066666666666667,
+            "z_only": 0.20000000000000004
+          },
+          {
+            "task": "antonym",
+            "cass": 0.5133333333333333,
+            "z_only": 0.52
+          },
+          {
+            "task": "synonym",
+            "cass": 0.47333333333333333,
+            "z_only": 0.5066666666666667
+          },
+          {
+            "task": "present-past",
+            "cass": 0.8933333333333332,
+            "z_only": 0.8533333333333334
+          },
+          {
+            "task": "singular-plural",
+            "cass": 0.94,
+            "z_only": 0.9066666666666667
+          },
+          {
+            "task": "capitalize",
+            "cass": 0.96,
+            "z_only": 0.9
+          },
+          {
+            "task": "capitalize-first-letter",
+            "cass": 0.7266666666666666,
+            "z_only": 0.7266666666666666
+          },
+          {
+            "task": "capitalize-last-letter",
+            "cass": 0.23333333333333336,
+            "z_only": 0.23333333333333336
+          },
+          {
+            "task": "lowercase-first-letter",
+            "cass": 0.0,
+            "z_only": 0.0
+          },
+          {
+            "task": "english-french",
+            "cass": 0.2733333333333334,
+            "z_only": 0.12666666666666668
+          },
+          {
+            "task": "english-german",
+            "cass": 0.05333333333333334,
+            "z_only": 0.0
+          },
+          {
+            "task": "english-spanish",
+            "cass": 0.4733333333333334,
+            "z_only": 0.08
+          },
+          {
+            "task": "next-item",
+            "cass": 0.7133333333333334,
+            "z_only": 0.7866666666666667
+          },
+          {
+            "task": "prev-item",
+            "cass": 0.42,
+            "z_only": 0.42
+          },
+          {
+            "task": "next-capital-letter",
+            "cass": 0.05333333333333334,
+            "z_only": 0.05333333333333334
+          },
+          {
+            "task": "word-length",
+            "cass": 0.0,
+            "z_only": 0.0
+          },
+          {
+            "task": "alphabetically-first",
+            "cass": 0.19333333333333336,
+            "z_only": 0.21333333333333335
+          },
+          {
+            "task": "alphabetically-last",
+            "cass": 0.04666666666666667,
+            "z_only": 0.04666666666666667
+          },
+          {
+            "task": "choose-first-of-list",
+            "cass": 0.5,
+            "z_only": 0.5
+          },
+          {
+            "task": "choose-last-of-list",
+            "cass": 0.35333333333333333,
+            "z_only": 0.35333333333333333
+          },
+          {
+            "task": "choose-middle-of-list",
+            "cass": 0.08,
+            "z_only": 0.08
+          },
+          {
+            "task": "animal-from-list",
+            "cass": 0.3333333333333333,
+            "z_only": 0.3333333333333333
+          },
+          {
+            "task": "color-from-list",
+            "cass": 0.5533333333333333,
+            "z_only": 0.5533333333333333
+          },
+          {
+            "task": "fruit-from-list",
+            "cass": 0.5333333333333333,
+            "z_only": 0.32666666666666666
+          },
+          {
+            "task": "verb-from-list",
+            "cass": 0.15333333333333335,
+            "z_only": 0.15333333333333335
+          }
+        ]
+      },
+      "threshold_routes": {
+        "cass": 0.431875,
+        "z_only": 0.400625,
+        "paired_difference": {
+          "mean": 0.03125,
+          "ci95": [
+            0.005208333333333324,
+            0.06375
+          ]
+        },
+        "per_task": [
+          {
+            "task": "country-capital",
+            "cass": 0.8533333333333334,
+            "z_only": 0.8466666666666667
+          },
+          {
+            "task": "country-currency",
+            "cass": 0.07333333333333335,
+            "z_only": 0.03333333333333333
+          },
+          {
+            "task": "landmark-country",
+            "cass": 0.68,
+            "z_only": 0.5533333333333333
+          },
+          {
+            "task": "park-country",
+            "cass": 0.7266666666666666,
+            "z_only": 0.6866666666666665
+          },
+          {
+            "task": "person-occupation",
+            "cass": 0.3866666666666667,
+            "z_only": 0.3866666666666667
+          },
+          {
+            "task": "person-sport",
+            "cass": 0.7333333333333334,
+            "z_only": 0.7333333333333334
+          },
+          {
+            "task": "person-instrument",
+            "cass": 0.24,
+            "z_only": 0.24
+          },
+          {
+            "task": "product-company",
+            "cass": 0.5066666666666667,
+            "z_only": 0.37333333333333335
+          },
+          {
+            "task": "antonym",
+            "cass": 0.5066666666666667,
+            "z_only": 0.5133333333333333
+          },
+          {
+            "task": "synonym",
+            "cass": 0.47333333333333333,
+            "z_only": 0.5066666666666667
+          },
+          {
+            "task": "present-past",
+            "cass": 0.8933333333333332,
+            "z_only": 0.8533333333333334
+          },
+          {
+            "task": "singular-plural",
+            "cass": 0.94,
+            "z_only": 0.9066666666666667
+          },
+          {
+            "task": "capitalize",
+            "cass": 0.96,
+            "z_only": 0.9
+          },
+          {
+            "task": "capitalize-first-letter",
+            "cass": 0.41333333333333333,
+            "z_only": 0.41333333333333333
+          },
+          {
+            "task": "capitalize-last-letter",
+            "cass": 0.23333333333333336,
+            "z_only": 0.23333333333333336
+          },
+          {
+            "task": "lowercase-first-letter",
+            "cass": 0.5733333333333334,
+            "z_only": 0.5733333333333334
+          },
+          {
+            "task": "english-french",
+            "cass": 0.24,
+            "z_only": 0.14
+          },
+          {
+            "task": "english-german",
+            "cass": 0.05333333333333334,
+            "z_only": 0.0
+          },
+          {
+            "task": "english-spanish",
+            "cass": 0.4733333333333334,
+            "z_only": 0.08
+          },
+          {
+            "task": "next-item",
+            "cass": 0.7133333333333334,
+            "z_only": 0.7866666666666667
+          },
+          {
+            "task": "prev-item",
+            "cass": 0.4533333333333333,
+            "z_only": 0.5666666666666667
+          },
+          {
+            "task": "next-capital-letter",
+            "cass": 0.05333333333333334,
+            "z_only": 0.05333333333333334
+          },
+          {
+            "task": "word-length",
+            "cass": 0.0,
+            "z_only": 0.0
+          },
+          {
+            "task": "alphabetically-first",
+            "cass": 0.19333333333333336,
+            "z_only": 0.21333333333333335
+          },
+          {
+            "task": "alphabetically-last",
+            "cass": 0.04666666666666667,
+            "z_only": 0.04666666666666667
+          },
+          {
+            "task": "choose-first-of-list",
+            "cass": 0.32,
+            "z_only": 0.3333333333333333
+          },
+          {
+            "task": "choose-last-of-list",
+            "cass": 0.34,
+            "z_only": 0.3333333333333333
+          },
+          {
+            "task": "choose-middle-of-list",
+            "cass": 0.08,
+            "z_only": 0.10666666666666667
+          },
+          {
+            "task": "animal-from-list",
+            "cass": 0.3333333333333333,
+            "z_only": 0.3333333333333333
+          },
+          {
+            "task": "color-from-list",
+            "cass": 0.56,
+            "z_only": 0.45999999999999996
+          },
+          {
+            "task": "fruit-from-list",
+            "cass": 0.36000000000000004,
+            "z_only": 0.36000000000000004
+          },
+          {
+            "task": "verb-from-list",
+            "cass": 0.4066666666666667,
+            "z_only": 0.25333333333333335
+          }
+        ]
+      }
+    },
+    "Novel15": {
+      "steering": {
+        "cass": 0.3857777777777777,
+        "z_only": 0.33066666666666666,
+        "paired_difference": {
+          "mean": 0.0551111111111111,
+          "ci95": [
+            -0.021777777777777778,
+            0.13866666666666663
+          ]
+        },
+        "per_task": [
+          {
+            "task": "country-continent",
+            "cass": 0.54,
+            "z_only": 0.37333333333333335
+          },
+          {
+            "task": "element-symbol",
+            "cass": 0.48,
+            "z_only": 0.48
+          },
+          {
+            "task": "animal-baby",
+            "cass": 0.0,
+            "z_only": 0.0
+          },
+          {
+            "task": "fruit-color",
+            "cass": 0.013333333333333334,
+            "z_only": 0.013333333333333334
+          },
+          {
+            "task": "profession-workplace",
+            "cass": 0.06,
+            "z_only": 0.06
+          },
+          {
+            "task": "capital-country",
+            "cass": 0.8733333333333334,
+            "z_only": 0.86
+          },
+          {
+            "task": "verb-gerund",
+            "cass": 0.07333333333333333,
+            "z_only": 0.28
+          },
+          {
+            "task": "adjective-comparative",
+            "cass": 0.05333333333333334,
+            "z_only": 0.02666666666666667
+          },
+          {
+            "task": "adjective-adverb",
+            "cass": 0.7599999999999999,
+            "z_only": 0.7666666666666666
+          },
+          {
+            "task": "past-present",
+            "cass": 0.6466666666666666,
+            "z_only": 0.7733333333333333
+          },
+          {
+            "task": "english-italian",
+            "cass": 0.37333333333333335,
+            "z_only": 0.10000000000000002
+          },
+          {
+            "task": "english-portuguese",
+            "cass": 0.38666666666666666,
+            "z_only": 0.06666666666666667
+          },
+          {
+            "task": "french-english",
+            "cass": 0.5666666666666667,
+            "z_only": 0.5866666666666667
+          },
+          {
+            "task": "word-last-letter",
+            "cass": 0.0,
+            "z_only": 0.006666666666666667
+          },
+          {
+            "task": "number-plus-one",
+            "cass": 0.96,
+            "z_only": 0.5666666666666668
+          }
+        ]
+      },
+      "original_routes": {
+        "cass": 0.49733333333333335,
+        "z_only": 0.4417777777777777,
+        "paired_difference": {
+          "mean": 0.055555555555555546,
+          "ci95": [
+            -0.021333333333333333,
+            0.13911111111111107
+          ]
+        },
+        "per_task": [
+          {
+            "task": "country-continent",
+            "cass": 0.54,
+            "z_only": 0.37333333333333335
+          },
+          {
+            "task": "element-symbol",
+            "cass": 0.47333333333333333,
+            "z_only": 0.47333333333333333
+          },
+          {
+            "task": "animal-baby",
+            "cass": 0.5,
+            "z_only": 0.5
+          },
+          {
+            "task": "fruit-color",
+            "cass": 0.64,
+            "z_only": 0.64
+          },
+          {
+            "task": "profession-workplace",
+            "cass": 0.29333333333333333,
+            "z_only": 0.29333333333333333
+          },
+          {
+            "task": "capital-country",
+            "cass": 0.8733333333333334,
+            "z_only": 0.86
+          },
+          {
+            "task": "verb-gerund",
+            "cass": 0.07333333333333333,
+            "z_only": 0.28
+          },
+          {
+            "task": "adjective-comparative",
+            "cass": 0.05333333333333334,
+            "z_only": 0.02666666666666667
+          },
+          {
+            "task": "adjective-adverb",
+            "cass": 0.7599999999999999,
+            "z_only": 0.7666666666666666
+          },
+          {
+            "task": "past-present",
+            "cass": 0.6466666666666666,
+            "z_only": 0.7733333333333333
+          },
+          {
+            "task": "english-italian",
+            "cass": 0.37333333333333335,
+            "z_only": 0.10000000000000002
+          },
+          {
+            "task": "english-portuguese",
+            "cass": 0.38666666666666666,
+            "z_only": 0.06666666666666667
+          },
+          {
+            "task": "french-english",
+            "cass": 0.5666666666666667,
+            "z_only": 0.5866666666666667
+          },
+          {
+            "task": "word-last-letter",
+            "cass": 0.32,
+            "z_only": 0.32
+          },
+          {
+            "task": "number-plus-one",
+            "cass": 0.96,
+            "z_only": 0.5666666666666668
+          }
+        ]
+      },
+      "threshold_routes": {
+        "cass": 0.4808888888888889,
+        "z_only": 0.43377777777777776,
+        "paired_difference": {
+          "mean": 0.04711111111111111,
+          "ci95": [
+            -0.02533333333333334,
+            0.1275666666666657
+          ]
+        },
+        "per_task": [
+          {
+            "task": "country-continent",
+            "cass": 0.5866666666666668,
+            "z_only": 0.48666666666666664
+          },
+          {
+            "task": "element-symbol",
+            "cass": 0.4666666666666666,
+            "z_only": 0.4666666666666666
+          },
+          {
+            "task": "animal-baby",
+            "cass": 0.3466666666666667,
+            "z_only": 0.3466666666666667
+          },
+          {
+            "task": "fruit-color",
+            "cass": 0.64,
+            "z_only": 0.64
+          },
+          {
+            "task": "profession-workplace",
+            "cass": 0.13999999999999999,
+            "z_only": 0.14666666666666667
+          },
+          {
+            "task": "capital-country",
+            "cass": 0.8733333333333334,
+            "z_only": 0.86
+          },
+          {
+            "task": "verb-gerund",
+            "cass": 0.07333333333333333,
+            "z_only": 0.28
+          },
+          {
+            "task": "adjective-comparative",
+            "cass": 0.05333333333333334,
+            "z_only": 0.02666666666666667
+          },
+          {
+            "task": "adjective-adverb",
+            "cass": 0.7599999999999999,
+            "z_only": 0.7666666666666666
+          },
+          {
+            "task": "past-present",
+            "cass": 0.6466666666666666,
+            "z_only": 0.7733333333333333
+          },
+          {
+            "task": "english-italian",
+            "cass": 0.39333333333333337,
+            "z_only": 0.17333333333333334
+          },
+          {
+            "task": "english-portuguese",
+            "cass": 0.38666666666666666,
+            "z_only": 0.06666666666666667
+          },
+          {
+            "task": "french-english",
+            "cass": 0.5666666666666667,
+            "z_only": 0.5866666666666667
+          },
+          {
+            "task": "word-last-letter",
+            "cass": 0.32,
+            "z_only": 0.32
+          },
+          {
+            "task": "number-plus-one",
+            "cass": 0.96,
+            "z_only": 0.5666666666666668
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,5 +1,13 @@
 # Rebuttal revision from the authorized optimization window
 
+**Submission drafts have moved.** The current KDD-compliant replies are in
+`rebuttal/kdd2027-cycle1/`, with one `response.md` per reviewer and a 2,500-character
+validator. The response files in this older directory, including the file named
+`response_cajh_compact.md`, are internal long drafts and exceed the venue limit.
+Do not paste them or the old author ZIP into the review discussion. The technical
+appendix and manuscript revision notes are internal material; the conference does
+not permit paper PDF changes or external links during rebuttal.
+
 中文入口：[核心结果与回复路线](RESULTS_zh.md)。
 
 The experimental program and evidence documents are complete. This is an

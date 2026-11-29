@@ -1,0 +1,7 @@
+{
+  "recorded_beijing": "2026-10-09T01:14:53.179569+08:00",
+  "reason": "Original e1/e7 scripts use case-insensitive accuracy; fresh protocol predeclared stricter case-sensitive accuracy.",
+  "primary_unchanged": "case-sensitive answer match, as frozen before evaluation",
+  "secondary": "Also recompute case-insensitive answer match from the same saved predictions for alignment with submitted e1/e7 scoring.",
+  "selection": "No changes to model, query set, demonstrations, routes, methods or primary score; no filtering based on either metric."
+}

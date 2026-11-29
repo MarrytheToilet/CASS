@@ -1,0 +1,774 @@
+[
+{
+"input": "Afghanistan",
+"output": "Kabul, Asia"
+},
+{
+"input": "Albania",
+"output": "Tirana, Europe"
+},
+{
+"input": "Algeria",
+"output": "Algiers, Africa"
+},
+{
+"input": "Andorra",
+"output": "Andorra la Vella, Europe"
+},
+{
+"input": "Angola",
+"output": "Luanda, Africa"
+},
+{
+"input": "Antigua and Barbuda",
+"output": "St. John's, North America"
+},
+{
+"input": "Argentina",
+"output": "Buenos Aires, South America"
+},
+{
+"input": "Armenia",
+"output": "Yerevan, Asia"
+},
+{
+"input": "Australia",
+"output": "Canberra, Oceania"
+},
+{
+"input": "Austria",
+"output": "Vienna, Europe"
+},
+{
+"input": "Azerbaijan",
+"output": "Baku, Asia"
+},
+{
+"input": "Bahamas",
+"output": "Nassau, North America"
+},
+{
+"input": "Bahrain",
+"output": "Manama, Asia"
+},
+{
+"input": "Bangladesh",
+"output": "Dhaka, Asia"
+},
+{
+"input": "Barbados",
+"output": "Bridgetown, North America"
+},
+{
+"input": "Belarus",
+"output": "Minsk, Europe"
+},
+{
+"input": "Belgium",
+"output": "Brussels, Europe"
+},
+{
+"input": "Belize",
+"output": "Belmopan, North America"
+},
+{
+"input": "Benin",
+"output": "Porto-Novo, Africa"
+},
+{
+"input": "Bhutan",
+"output": "Thimphu, Asia"
+},
+{
+"input": "Bolivia",
+"output": "La Paz, South America"
+},
+{
+"input": "Bosnia and Herzegovina",
+"output": "Sarajevo, Europe"
+},
+{
+"input": "Botswana",
+"output": "Gaborone, Africa"
+},
+{
+"input": "Brazil",
+"output": "Brasilia, South America"
+},
+{
+"input": "Brunei",
+"output": "Bandar Seri Begawan, Asia"
+},
+{
+"input": "Bulgaria",
+"output": "Sofia, Europe"
+},
+{
+"input": "Burkina Faso",
+"output": "Ouagadougou, Africa"
+},
+{
+"input": "Burundi",
+"output": "Bujumbura, Africa"
+},
+{
+"input": "Cabo Verde",
+"output": "Praia, Africa"
+},
+{
+"input": "Cambodia",
+"output": "Phnom Penh, Asia"
+},
+{
+"input": "Cameroon",
+"output": "Yaounde, Africa"
+},
+{
+"input": "Canada",
+"output": "Ottawa, North America"
+},
+{
+"input": "Central African Republic",
+"output": "Bangui, Africa"
+},
+{
+"input": "Chad",
+"output": "N'Djamena, Africa"
+},
+{
+"input": "Chile",
+"output": "Santiago, South America"
+},
+{
+"input": "China",
+"output": "Beijing, Asia"
+},
+{
+"input": "Colombia",
+"output": "Bogotá, South America"
+},
+{
+"input": "Comoros",
+"output": "Moroni, Africa"
+},
+{
+"input": "Congo",
+"output": "Kinshasa, Africa"
+},
+{
+"input": "Costa Rica",
+"output": "San José, North America"
+},
+{
+"input": "Croatia",
+"output": "Zagreb, Europe"
+},
+{
+"input": "Cuba",
+"output": "Havana, North America"
+},
+{
+"input": "Cyprus",
+"output": "Nicosia, Asia"
+},
+{
+"input": "Democratic Republic of the Congo",
+"output": "Kinshasa, Africa"
+},
+{
+"input": "Denmark",
+"output": "Copenhagen, Europe"
+},
+{
+"input": "Djibouti",
+"output": "Djibouti City, Africa"
+},
+{
+"input": "Dominica",
+"output": "Roseau, North America"
+},
+{
+"input": "Dominican Republic",
+"output": "Santo Domingo, North America"
+},
+{
+"input": "Ecuador",
+"output": "Quito, South America"
+},
+{
+"input": "Egypt",
+"output": "Cairo, Africa"
+},
+{
+"input": "El Salvador",
+"output": "San Salvador, North America"
+},
+{
+"input": "Equatorial Guinea",
+"output": "Malabo, Africa"
+},
+{
+"input": "Eritrea",
+"output": "Asmara, Africa"
+},
+{
+"input": "Estonia",
+"output": "Tallinn, Europe"
+},
+{
+"input": "Eswatini",
+"output": "Mbabane, Africa"
+},
+{
+"input": "Ethiopia",
+"output": "Addis Ababa, Africa"
+},
+{
+"input": "Fiji",
+"output": "Suva, Oceania"
+},
+{
+"input": "Finland",
+"output": "Helsinki, Europe"
+},
+{
+"input": "France",
+"output": "Paris, Europe"
+},
+{
+"input": "Gabon",
+"output": "Libreville, Africa"
+},
+{
+"input": "Gambia",
+"output": "Banjul, Africa"
+},
+{
+"input": "Georgia",
+"output": "Tbilisi, Asia"
+},
+{
+"input": "Germany",
+"output": "Berlin, Europe"
+},
+{
+"input": "Ghana",
+"output": "Accra, Africa"
+},
+{
+"input": "Greece",
+"output": "Athens, Europe"
+},
+{
+"input": "Grenada",
+"output": "St. George's, North America"
+},
+{
+"input": "Guatemala",
+"output": "Guatemala City, North America"
+},
+{
+"input": "Guinea",
+"output": "Conakry, Africa"
+},
+{
+"input": "Guinea-Bissau",
+"output": "Bissau, Africa"
+},
+{
+"input": "Guyana",
+"output": "Georgetown, South America"
+},
+{
+"input": "Haiti",
+"output": "Port-au-Prince, North America"
+},
+{
+"input": "Honduras",
+"output": "Tegucigalpa, North America"
+},
+{
+"input": "Hungary",
+"output": "Budapest, Europe"
+},
+{
+"input": "Iceland",
+"output": "Reykjavik, Europe"
+},
+{
+"input": "India",
+"output": "New Delhi, Asia"
+},
+{
+"input": "Indonesia",
+"output": "Jakarta, Asia"
+},
+{
+"input": "Iran",
+"output": "Tehran, Asia"
+},
+{
+"input": "Iraq",
+"output": "Baghdad, Asia"
+},
+{
+"input": "Ireland",
+"output": "Dublin, Europe"
+},
+{
+"input": "Israel",
+"output": "Jerusalem, Asia"
+},
+{
+"input": "Italy",
+"output": "Rome, Europe"
+},
+{
+"input": "Jamaica",
+"output": "Kingston, North America"
+},
+{
+"input": "Japan",
+"output": "Tokyo, Asia"
+},
+{
+"input": "Jordan",
+"output": "Amman, Asia"
+},
+{
+"input": "Kazakhstan",
+"output": "Astana, Asia"
+},
+{
+"input": "Kenya",
+"output": "Nairobi, Africa"
+},
+{
+"input": "Kiribati",
+"output": "South Tarawa, Oceania"
+},
+{
+"input": "Kosovo",
+"output": "Pristina, Europe"
+},
+{
+"input": "Kuwait",
+"output": "Kuwait City, Asia"
+},
+{
+"input": "Kyrgyzstan",
+"output": "Bishkek, Asia"
+},
+{
+"input": "Laos",
+"output": "Vientiane, Asia"
+},
+{
+"input": "Latvia",
+"output": "Riga, Europe"
+},
+{
+"input": "Lebanon",
+"output": "Beirut, Asia"
+},
+{
+"input": "Lesotho",
+"output": "Maseru, Africa"
+},
+{
+"input": "Liberia",
+"output": "Monrovia, Africa"
+},
+{
+"input": "Libya",
+"output": "Tripoli, Africa"
+},
+{
+"input": "Liechtenstein",
+"output": "Vaduz, Europe"
+},
+{
+"input": "Lithuania",
+"output": "Vilnius, Europe"
+},
+{
+"input": "Luxembourg",
+"output": "Luxembourg City, Europe"
+},
+{
+"input": "Madagascar",
+"output": "Antananarivo, Africa"
+},
+{
+"input": "Malawi",
+"output": "Lilongwe, Africa"
+},
+{
+"input": "Malaysia",
+"output": "Kuala Lumpur, Asia"
+},
+{
+"input": "Maldives",
+"output": "Malé, Asia"
+},
+{
+"input": "Mali",
+"output": "Bamako, Africa"
+},
+{
+"input": "Malta",
+"output": "Valletta, Europe"
+},
+{
+"input": "Marshall Islands",
+"output": "Majuro, Oceania"
+},
+{
+"input": "Mauritania",
+"output": "Nouakchott, Africa"
+},
+{
+"input": "Mauritius",
+"output": "Port Louis, Africa"
+},
+{
+"input": "Mexico",
+"output": "Mexico City, North America"
+},
+{
+"input": "Micronesia",
+"output": "Palikir, Oceania"
+},
+{
+"input": "Moldova",
+"output": "Chisinau, Europe"
+},
+{
+"input": "Monaco",
+"output": "Monaco-Ville, Europe"
+},
+{
+"input": "Mongolia",
+"output": "Ulaanbaatar, Asia"
+},
+{
+"input": "Montenegro",
+"output": "Podgorica, Europe"
+},
+{
+"input": "Morocco",
+"output": "Rabat, Africa"
+},
+{
+"input": "Mozambique",
+"output": "Maputo, Africa"
+},
+{
+"input": "Myanmar",
+"output": "Naypyidaw, Asia"
+},
+{
+"input": "Namibia",
+"output": "Windhoek, Africa"
+},
+{
+"input": "Nauru",
+"output": "Yaren District, Oceania"
+},
+{
+"input": "Nepal",
+"output": "Kathmandu, Asia"
+},
+{
+"input": "Netherlands",
+"output": "Amsterdam, Europe"
+},
+{
+"input": "New Zealand",
+"output": "Wellington, Oceania"
+},
+{
+"input": "Nicaragua",
+"output": "Managua, North America"
+},
+{
+"input": "Niger",
+"output": "Niamey, Africa"
+},
+{
+"input": "Nigeria",
+"output": "Abuja, Africa"
+},
+{
+"input": "North Korea",
+"output": "Pyongyang, Asia"
+},
+{
+"input": "North Macedonia",
+"output": "Skopje, Europe"
+},
+{
+"input": "Norway",
+"output": "Oslo, Europe"
+},
+{
+"input": "Oman",
+"output": "Muscat, Asia"
+},
+{
+"input": "Pakistan",
+"output": "Islamabad, Asia"
+},
+{
+"input": "Palau",
+"output": "Ngerulmud, Oceania"
+},
+{
+"input": "Palestine",
+"output": "Ramallah, Asia"
+},
+{
+"input": "Panama",
+"output": "Panama City, North America"
+},
+{
+"input": "Papua New Guinea",
+"output": "Port Moresby, Oceania"
+},
+{
+"input": "Paraguay",
+"output": "Asunción, South America"
+},
+{
+"input": "Peru",
+"output": "Lima, South America"
+},
+{
+"input": "Philippines",
+"output": "Manila, Asia"
+},
+{
+"input": "Poland",
+"output": "Warsaw, Europe"
+},
+{
+"input": "Portugal",
+"output": "Lisbon, Europe"
+},
+{
+"input": "Qatar",
+"output": "Doha, Asia"
+},
+{
+"input": "Romania",
+"output": "Bucharest, Europe"
+},
+{
+"input": "Russia",
+"output": "Moscow, Europe"
+},
+{
+"input": "Rwanda",
+"output": "Kigali, Africa"
+},
+{
+"input": "Saint Kitts and Nevis",
+"output": "Basseterre, North America"
+},
+{
+"input": "Saint Lucia",
+"output": "Castries, North America"
+},
+{
+"input": "Saint Vincent and the Grenadines",
+"output": "Kingstown, North America"
+},
+{
+"input": "Samoa",
+"output": "Apia, Oceania"
+},
+{
+"input": "San Marino",
+"output": "San Marino, Europe"
+},
+{
+"input": "Saudi Arabia",
+"output": "Riyadh, Asia"
+},
+{
+"input": "Senegal",
+"output": "Dakar, Africa"
+},
+{
+"input": "Serbia",
+"output": "Belgrade, Europe"
+},
+{
+"input": "Seychelles",
+"output": "Victoria, Africa"
+},
+{
+"input": "Sierra Leone",
+"output": "Freetown, Africa"
+},
+{
+"input": "Singapore",
+"output": "Singapore, Asia"
+},
+{
+"input": "Slovakia",
+"output": "Bratislava, Europe"
+},
+{
+"input": "Slovenia",
+"output": "Ljubljana, Europe"
+},
+{
+"input": "Solomon Islands",
+"output": "Honiara, Oceania"
+},
+{
+"input": "Somalia",
+"output": "Mogadishu, Africa"
+},
+{
+"input": "South Africa",
+"output": "Pretoria, Africa"
+},
+{
+"input": "South Korea",
+"output": "Seoul, Asia"
+},
+{
+"input": "South Sudan",
+"output": "Juba, Africa"
+},
+{
+"input": "Spain",
+"output": "Madrid, Europe"
+},
+{
+"input": "Sri Lanka",
+"output": "Colombo, Asia"
+},
+{
+"input": "Sudan",
+"output": "Khartoum, Africa"
+},
+{
+"input": "Suriname",
+"output": "Paramaribo, South America"
+},
+{
+"input": "Sweden",
+"output": "Stockholm, Europe"
+},
+{
+"input": "Switzerland",
+"output": "Bern, Europe"
+},
+{
+"input": "Syria",
+"output": "Damascus, Asia"
+},
+{
+"input": "Taiwan",
+"output": "Taipei, Asia"
+},
+{
+"input": "Tajikistan",
+"output": "Dushanbe, Asia"
+},
+{
+"input": "Tanzania",
+"output": "Dodoma, Africa"
+},
+{
+"input": "Thailand",
+"output": "Bangkok, Asia"
+},
+{
+"input": "Timor-Leste",
+"output": "Dili, Asia"
+},
+{
+"input": "Togo",
+"output": "Lome, Africa"
+},
+{
+"input": "Tonga",
+"output": "Nukuʻalofa, Oceania"
+},
+{
+"input": "Trinidad and Tobago",
+"output": "Port of Spain, North America"
+},
+{
+"input": "Tunisia",
+"output": "Tunis, Africa"
+},
+{
+"input": "Turkey",
+"output": "Ankara, Asia"
+},
+{
+"input": "Turkmenistan",
+"output": "Ashgabat, Asia"
+},
+{
+"input": "Tuvalu",
+"output": "Funafuti, Oceania"
+},
+{
+"input": "Uganda",
+"output": "Kampala, Africa"
+},
+{
+"input": "Ukraine",
+"output": "Kiev, Europe"
+},
+{
+"input": "United Arab Emirates",
+"output": "Abu Dhabi, Asia"
+},
+{
+"input": "United Kingdom",
+"output": "London, Europe"
+},
+{
+"input": "Uruguay",
+"output": "Montevideo, South America"
+},
+{
+"input": "Uzbekistan",
+"output": "Tashkent, Asia"
+},
+{
+"input": "Vanuatu",
+"output": "Port Vila, Oceania"
+},
+{
+"input": "Vatican City",
+"output": "Vatican City, Europe"
+},
+{
+"input": "Venezuela",
+"output": "Caracas, South America"
+},
+{
+"input": "Vietnam",
+"output": "Hanoi, Asia"
+},
+{
+"input": "Yemen",
+"output": "Sana'a, Asia"
+},
+{
+"input": "Zambia",
+"output": "Lusaka, Africa"
+},
+{
+"input": "Zimbabwe",
+"output": "Harare, Africa"
+}
+]

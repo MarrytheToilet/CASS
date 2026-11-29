@@ -1,0 +1,171 @@
+{
+  "protocol_sha256": "494d25409681cd7ee3de545b9b27c94e73778063cd5200d401e4f7ae6c0ba872",
+  "task_count": 8,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "configurations": {
+    "12": {
+      "mean": 0.18000000000000002,
+      "per_task": {
+        "antonym": 0.4266666666666667,
+        "present-past": 0.0,
+        "country-capital": 0.21333333333333337,
+        "person-sport": 0.0,
+        "english-french": 0.0,
+        "next-item": 0.25333333333333335,
+        "choose-first-of-list": 0.25333333333333335,
+        "animal-from-list": 0.2933333333333334
+      },
+      "minus_default": {
+        "mean": -0.36333333333333334,
+        "ci95": [
+          -0.5733333333333334,
+          -0.1733333333333333
+        ]
+      }
+    },
+    "16": {
+      "mean": 0.365,
+      "per_task": {
+        "antonym": 0.08,
+        "present-past": 0.8266666666666667,
+        "country-capital": 0.8266666666666667,
+        "person-sport": 0.0,
+        "english-french": 0.13333333333333333,
+        "next-item": 0.37333333333333335,
+        "choose-first-of-list": 0.6000000000000001,
+        "animal-from-list": 0.08
+      },
+      "minus_default": {
+        "mean": -0.17833333333333334,
+        "ci95": [
+          -0.30000000000000004,
+          -0.06333333333333331
+        ]
+      }
+    },
+    "10+16": {
+      "mean": 0.4316666666666667,
+      "per_task": {
+        "antonym": 0.4000000000000001,
+        "present-past": 0.8000000000000002,
+        "country-capital": 0.8666666666666667,
+        "person-sport": 0.0,
+        "english-french": 0.21333333333333337,
+        "next-item": 0.45333333333333337,
+        "choose-first-of-list": 0.39999999999999997,
+        "animal-from-list": 0.32
+      },
+      "minus_default": {
+        "mean": -0.11166666666666664,
+        "ci95": [
+          -0.15333333333333332,
+          -0.06999999999999998
+        ]
+      }
+    },
+    "12+14": {
+      "mean": 0.4083333333333333,
+      "per_task": {
+        "antonym": 0.7066666666666667,
+        "present-past": 0.3466666666666667,
+        "country-capital": 0.9733333333333333,
+        "person-sport": 0.013333333333333334,
+        "english-french": 0.0,
+        "next-item": 0.4666666666666666,
+        "choose-first-of-list": 0.37333333333333335,
+        "animal-from-list": 0.3866666666666667
+      },
+      "minus_default": {
+        "mean": -0.13500000000000004,
+        "ci95": [
+          -0.3016666666666667,
+          0.008333333333333304
+        ]
+      }
+    },
+    "12+16": {
+      "mean": 0.5433333333333334,
+      "per_task": {
+        "antonym": 0.56,
+        "present-past": 0.8933333333333334,
+        "country-capital": 0.96,
+        "person-sport": 0.0,
+        "english-french": 0.44,
+        "next-item": 0.5466666666666667,
+        "choose-first-of-list": 0.5333333333333333,
+        "animal-from-list": 0.41333333333333333
+      },
+      "minus_default": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "14+16": {
+      "mean": 0.5416666666666666,
+      "per_task": {
+        "antonym": 0.5333333333333333,
+        "present-past": 0.9333333333333332,
+        "country-capital": 0.9333333333333332,
+        "person-sport": 0.0,
+        "english-french": 0.3866666666666667,
+        "next-item": 0.48,
+        "choose-first-of-list": 0.7866666666666667,
+        "animal-from-list": 0.27999999999999997
+      },
+      "minus_default": {
+        "mean": -0.0016666666666667052,
+        "ci95": [
+          -0.06500000000000003,
+          0.08166666666666667
+        ]
+      }
+    },
+    "16+18": {
+      "mean": 0.33999999999999997,
+      "per_task": {
+        "antonym": 0.13333333333333333,
+        "present-past": 0.96,
+        "country-capital": 0.4533333333333333,
+        "person-sport": 0.02666666666666667,
+        "english-french": 0.08,
+        "next-item": 0.41333333333333333,
+        "choose-first-of-list": 0.52,
+        "animal-from-list": 0.13333333333333333
+      },
+      "minus_default": {
+        "mean": -0.20333333333333337,
+        "ci95": [
+          -0.345,
+          -0.06333333333333338
+        ]
+      }
+    },
+    "12+14+16": {
+      "mean": 0.5516666666666667,
+      "per_task": {
+        "antonym": 0.6533333333333333,
+        "present-past": 0.9466666666666667,
+        "country-capital": 0.8666666666666667,
+        "person-sport": 0.08,
+        "english-french": 0.32,
+        "next-item": 0.5333333333333333,
+        "choose-first-of-list": 0.6133333333333334,
+        "animal-from-list": 0.39999999999999997
+      },
+      "minus_default": {
+        "mean": 0.008333333333333318,
+        "ci95": [
+          -0.04666666666666667,
+          0.05833333333333335
+        ]
+      }
+    }
+  }
+}

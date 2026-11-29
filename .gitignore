@@ -34,10 +34,13 @@ results/*/activations/
 results/*/zcache/
 third_party/
 
-# Runtime logs and the separately managed manuscript working directory.
+# Runtime logs.
 nohup.out
 *.log
-paper/
+
+# Manuscript and review material are under double-blind review; keep local.
+/paper/
+/rebuttal/kdd2027-cycle1/
 
 # Raw experiment ledgers stay in the local/remote artifact archive. Summaries,
 # configuration JSON, protocols, validation receipts and figures are versioned.
@@ -52,6 +55,26 @@ paper/
 /optimization/**/gpu_release.json
 /optimization/**/author_package_receipt.json
 /rebuttal/**/*_done.json
+
+# Runtime state, credential-bearing helpers and duplicated remote code copies.
+*.pid
+/optimization/**/monitor_pid.json
+/optimization/**/deadline_guard_state.json
+/optimization/**/ssh.sh
+/optimization/**/scp.sh
+/optimization/**/remote_status.json
+/optimization/**/run_state*.json
+/optimization/**/preflight_failure_state.json
+/optimization/**/done_*.json
+/optimization/**/queued_*.py
+/optimization/**/checkpoint_audit_partial.json
+/optimization/**/remote_results/*.py
+/optimization/**/remote_results/protocol.json
+/optimization/**/remote_results/preparation.json
+/optimization/**/remote_results/expected_sources.json
+
+# Rebuildable figure caches (scripts/22_fig_cache.py, scripts/24_geometry_cache.py).
+/optimization/**/cache/
 
 # Rebuildable LaTeX auxiliary files; retain the proof source and final PDF.
 /rebuttal/**/*.aux

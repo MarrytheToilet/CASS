@@ -1,0 +1,802 @@
+[
+{
+"input": "requests and antarctica",
+"output": "demandes et antarctique"
+},
+{
+"input": "tracking and infantry",
+"output": "suivi et infanterie"
+},
+{
+"input": "developed and breaks",
+"output": "développé et pauses"
+},
+{
+"input": "family and businesses",
+"output": "famille et entreprises"
+},
+{
+"input": "house and possibly",
+"output": "maison et peut-être"
+},
+{
+"input": "sharing and themes",
+"output": "partage et thèmes"
+},
+{
+"input": "item and colour",
+"output": "article et couleur"
+},
+{
+"input": "nearly and paste",
+"output": "presque et pâte"
+},
+{
+"input": "legion and meant",
+"output": "légion et signifiait"
+},
+{
+"input": "composer and character",
+"output": "compositeur et personnage"
+},
+{
+"input": "personalities and kilometers",
+"output": "personnalités et kilomètres"
+},
+{
+"input": "chain and brooks",
+"output": "chaîne et ruisseaux"
+},
+{
+"input": "blocks and wanted",
+"output": "blocs et voulu"
+},
+{
+"input": "egyptian and shipping",
+"output": "égyptien et expédition"
+},
+{
+"input": "selected and rock",
+"output": "sélectionné et rocher"
+},
+{
+"input": "smart and keyboard",
+"output": "intelligent et clavier"
+},
+{
+"input": "artists and managing",
+"output": "artistes et gérer"
+},
+{
+"input": "allowed and considerably",
+"output": "autorisé et considérablement"
+},
+{
+"input": "revised and purely",
+"output": "révisé et purement"
+},
+{
+"input": "territory and settled",
+"output": "territoire et réglé"
+},
+{
+"input": "definition and marks",
+"output": "définition et marques"
+},
+{
+"input": "switch and resolved",
+"output": "interrupteur et résolu"
+},
+{
+"input": "use and dance",
+"output": "utiliser et danse"
+},
+{
+"input": "teacher and yards",
+"output": "professeur et mètres"
+},
+{
+"input": "feelings and rifle",
+"output": "sentiments et fusil"
+},
+{
+"input": "coastal and displayed",
+"output": "côtier et affiché"
+},
+{
+"input": "discuss and preserve",
+"output": "discuter et préserver"
+},
+{
+"input": "bridges and decisions",
+"output": "ponts et décisions"
+},
+{
+"input": "lead and cuts",
+"output": "conduire et coupures"
+},
+{
+"input": "experiences and depot",
+"output": "expériences et dépôt"
+},
+{
+"input": "neighborhoods and rainfall",
+"output": "quartiers et pluie"
+},
+{
+"input": "attorney and crossed",
+"output": "avocat et traversé"
+},
+{
+"input": "circumstances and starting",
+"output": "circonstances et commençant"
+},
+{
+"input": "gender and wake",
+"output": "sexe et réveiller"
+},
+{
+"input": "january and banks",
+"output": "janvier et banques"
+},
+{
+"input": "error and maps",
+"output": "erreur et cartes"
+},
+{
+"input": "celtic and specialized",
+"output": "celtique et spécialisé"
+},
+{
+"input": "entry and cameras",
+"output": "entrée et caméras"
+},
+{
+"input": "approach and following",
+"output": "approche et suivant"
+},
+{
+"input": "gross and agencies",
+"output": "dégoûtant et agences"
+},
+{
+"input": "qualifying and members",
+"output": "qualifiant et membres"
+},
+{
+"input": "completing and convoy",
+"output": "terminant et convoi"
+},
+{
+"input": "mounted and targeted",
+"output": "monté et ciblé"
+},
+{
+"input": "build and handle",
+"output": "construire et poignée"
+},
+{
+"input": "keyboards and weather",
+"output": "claviers et météo"
+},
+{
+"input": "careful and nobody",
+"output": "prudent et personne"
+},
+{
+"input": "singing and encouraged",
+"output": "chantant et encouragé"
+},
+{
+"input": "string and free",
+"output": "corde et gratuit"
+},
+{
+"input": "rivals and useful",
+"output": "rivaux et utile"
+},
+{
+"input": "sixth and manage",
+"output": "sixième et gérer"
+},
+{
+"input": "formerly and trinity",
+"output": "anciennement et trinité"
+},
+{
+"input": "amendment and missing",
+"output": "amendement et manquant"
+},
+{
+"input": "magic and bell",
+"output": "magie et cloche"
+},
+{
+"input": "houses and training",
+"output": "maisons et formation"
+},
+{
+"input": "submitted and assume",
+"output": "soumis et supposer"
+},
+{
+"input": "writer and punishment",
+"output": "écrivain et punition"
+},
+{
+"input": "movie and disputes",
+"output": "film et différends"
+},
+{
+"input": "separation and buffalo",
+"output": "séparation et bison"
+},
+{
+"input": "face and retrieved",
+"output": "visage et récupéré"
+},
+{
+"input": "leads and discography",
+"output": "mène et discographie"
+},
+{
+"input": "implies and audiences",
+"output": "implique et publics"
+},
+{
+"input": "sir and orchestra",
+"output": "monsieur et orchestre"
+},
+{
+"input": "castle and election",
+"output": "château et élection"
+},
+{
+"input": "european and quebec",
+"output": "européen et Québec"
+},
+{
+"input": "distinctive and secured",
+"output": "distinctif et sécurisé"
+},
+{
+"input": "reliable and fri",
+"output": "fiable et vendredi"
+},
+{
+"input": "chip and sourcing",
+"output": "puce et approvisionnement"
+},
+{
+"input": "classical and dictionary",
+"output": "classique et dictionnaire"
+},
+{
+"input": "electoral and actual",
+"output": "électoral et réel"
+},
+{
+"input": "winner and squadron",
+"output": "gagnant et escadron"
+},
+{
+"input": "life and more",
+"output": "vie et plus"
+},
+{
+"input": "astronomy and layer",
+"output": "astronomie et couche"
+},
+{
+"input": "naturally and simply",
+"output": "naturellement et simplement"
+},
+{
+"input": "improvements and wave",
+"output": "améliorations et vague"
+},
+{
+"input": "cemetery and window",
+"output": "cimetière et fenêtre"
+},
+{
+"input": "getting and default",
+"output": "obtenir et défaut"
+},
+{
+"input": "dozens and related",
+"output": "douzaines et lié"
+},
+{
+"input": "purchased and when",
+"output": "acheté et quand"
+},
+{
+"input": "fifteen and sentences",
+"output": "quinze et phrases"
+},
+{
+"input": "box and rape",
+"output": "boîte et viol"
+},
+{
+"input": "fixed and reply",
+"output": "réparé et réponse"
+},
+{
+"input": "sing and threatened",
+"output": "chanter et menacé"
+},
+{
+"input": "formally and suburbs",
+"output": "formellement et banlieue"
+},
+{
+"input": "activated and resistance",
+"output": "activé et résistance"
+},
+{
+"input": "receives and shifted",
+"output": "reçoit et déplacé"
+},
+{
+"input": "children and nineteenth",
+"output": "enfants et dix-neuvi"
+},
+{
+"input": "federal and recipients",
+"output": "fédéral et destinataires"
+},
+{
+"input": "unions and channel",
+"output": "syndicats et chaîne"
+},
+{
+"input": "becomes and graphic",
+"output": "devient et graphique"
+},
+{
+"input": "status and revolt",
+"output": "statut et révolte"
+},
+{
+"input": "groups and horse",
+"output": "groupes et cheval"
+},
+{
+"input": "theme and sides",
+"output": "thème et côtés"
+},
+{
+"input": "summit and cited",
+"output": "sommet et cité"
+},
+{
+"input": "ussr and name",
+"output": "URSS et nom"
+},
+{
+"input": "wish and repair",
+"output": "souhait et réparation"
+},
+{
+"input": "reform and rates",
+"output": "réforme et tarifs"
+},
+{
+"input": "asia and potentially",
+"output": "Asie et potentiellement"
+},
+{
+"input": "altered and knee",
+"output": "modifié et genou"
+},
+{
+"input": "nominee and mandatory",
+"output": "nominé et obligatoire"
+},
+{
+"input": "model and stone",
+"output": "modèle et pierre"
+},
+{
+"input": "adapted and changing",
+"output": "adapté et changer"
+},
+{
+"input": "deletion and published",
+"output": "suppression et publié"
+},
+{
+"input": "female and threats",
+"output": "femelle et menaces"
+},
+{
+"input": "destroyed and composed",
+"output": "détruit et composé"
+},
+{
+"input": "interviewed and widely",
+"output": "interviewé et largement"
+},
+{
+"input": "broken and wrestlers",
+"output": "cassé et lutteurs"
+},
+{
+"input": "bias and buses",
+"output": "préjugé et autobus"
+},
+{
+"input": "presidents and russia",
+"output": "présidents et russie"
+},
+{
+"input": "celebrity and running",
+"output": "célébrité et courir"
+},
+{
+"input": "before and turned",
+"output": "avant et tourné"
+},
+{
+"input": "trophy and dawn",
+"output": "trophée et aube"
+},
+{
+"input": "comedian and bond",
+"output": "comédien et lien"
+},
+{
+"input": "called and historian",
+"output": "appelé et historien"
+},
+{
+"input": "delegates and sharp",
+"output": "délégués et aiguë"
+},
+{
+"input": "witnesses and artistic",
+"output": "témoins et artistique"
+},
+{
+"input": "medical and thirteen",
+"output": "médical et treize"
+},
+{
+"input": "tale and born",
+"output": "conte et né"
+},
+{
+"input": "teachers and fighting",
+"output": "enseignants et combat"
+},
+{
+"input": "interested and laid",
+"output": "intéressé et posé"
+},
+{
+"input": "schedule and together",
+"output": "horaire et ensemble"
+},
+{
+"input": "walking and slovakia",
+"output": "marcher et Slovaquie"
+},
+{
+"input": "demonstrate and tea",
+"output": "démontrer et thé"
+},
+{
+"input": "right and entrance",
+"output": "droit et entrée"
+},
+{
+"input": "races and speaking",
+"output": "courses et parler"
+},
+{
+"input": "locally and breed",
+"output": "localement et race"
+},
+{
+"input": "restoration and heights",
+"output": "restauration et hauteurs"
+},
+{
+"input": "developing and hosts",
+"output": "développement et hôtes"
+},
+{
+"input": "goals and auxiliary",
+"output": "objectifs et auxiliaire"
+},
+{
+"input": "brands and aims",
+"output": "marques et objectifs"
+},
+{
+"input": "mason and connections",
+"output": "maçon et connexions"
+},
+{
+"input": "standard and surviving",
+"output": "norme et survivre"
+},
+{
+"input": "conjunction and disambiguation",
+"output": "conjonction et désambiguï"
+},
+{
+"input": "deck and many",
+"output": "pont et beaucoup"
+},
+{
+"input": "shopping and ask",
+"output": "achats et demander"
+},
+{
+"input": "driven and earl",
+"output": "conduit et comte"
+},
+{
+"input": "earning and eliminated",
+"output": "gagner et éliminé"
+},
+{
+"input": "guilty and lift",
+"output": "coupable et ascenseur"
+},
+{
+"input": "shared and enterprises",
+"output": "partagé et entreprises"
+},
+{
+"input": "filmed and lake",
+"output": "filmé et lac"
+},
+{
+"input": "consultant and thing",
+"output": "conseiller et chose"
+},
+{
+"input": "copy and organized",
+"output": "copier et organisé"
+},
+{
+"input": "thought and engineers",
+"output": "pensée et ingénieurs"
+},
+{
+"input": "sustainable and demands",
+"output": "durable et exigences"
+},
+{
+"input": "teach and sailed",
+"output": "enseigner et navigué"
+},
+{
+"input": "celebration and landing",
+"output": "célébration et atterrissage"
+},
+{
+"input": "squad and sample",
+"output": "escouade et échantillon"
+},
+{
+"input": "nicknamed and slovenia",
+"output": "surnommé et Slovénie"
+},
+{
+"input": "seen and nine",
+"output": "vu et neuf"
+},
+{
+"input": "materials and sending",
+"output": "matériaux et envoi"
+},
+{
+"input": "investigations and times",
+"output": "enquêtes et fois"
+},
+{
+"input": "documentary and suggesting",
+"output": "documentaire et suggérant"
+},
+{
+"input": "receive and account",
+"output": "recevoir et compte"
+},
+{
+"input": "decorated and stack",
+"output": "décoré et pile"
+},
+{
+"input": "lebanon and officers",
+"output": "Liban et officiers"
+},
+{
+"input": "ages and discovery",
+"output": "âges et découverte"
+},
+{
+"input": "motors and add",
+"output": "moteurs et ajouter"
+},
+{
+"input": "byzantine and methods",
+"output": "byzantin et méthodes"
+},
+{
+"input": "changed and hull",
+"output": "changé et coque"
+},
+{
+"input": "opportunity and hero",
+"output": "opportunité et héros"
+},
+{
+"input": "conventional and percentage",
+"output": "conventionnel et pourcentage"
+},
+{
+"input": "storm and appears",
+"output": "tempête et apparaît"
+},
+{
+"input": "doctor and product",
+"output": "médecin et produit"
+},
+{
+"input": "center and oxygen",
+"output": "centre et oxygène"
+},
+{
+"input": "sister and nicholas",
+"output": "soeur et Nicolas"
+},
+{
+"input": "burial and cooking",
+"output": "enterrement et cuisine"
+},
+{
+"input": "mistakes and permit",
+"output": "erreurs et permettre"
+},
+{
+"input": "reverse and maintaining",
+"output": "inverse et maintenir"
+},
+{
+"input": "demanded and tamil",
+"output": "exigé et tamoul"
+},
+{
+"input": "athlete and adopted",
+"output": "athlète et adopté"
+},
+{
+"input": "promotional and performed",
+"output": "promotionnel et effectué"
+},
+{
+"input": "achievement and car",
+"output": "réalisation et voiture"
+},
+{
+"input": "totally and aids",
+"output": "totalement et aides"
+},
+{
+"input": "imperial and play",
+"output": "impérial et jouer"
+},
+{
+"input": "stable and fourth",
+"output": "étable et quatrième"
+},
+{
+"input": "asking and december",
+"output": "demandant et décembre"
+},
+{
+"input": "guy and kilometres",
+"output": "gars et kilomètres"
+},
+{
+"input": "supposed and campaigns",
+"output": "supposé et campagnes"
+},
+{
+"input": "frequently and emperor",
+"output": "fréquemment et empereur"
+},
+{
+"input": "redirected and ritual",
+"output": "redirigé et rituel"
+},
+{
+"input": "stability and contrary",
+"output": "stabilité et contraire"
+},
+{
+"input": "future and enterprise",
+"output": "avenir et entreprise"
+},
+{
+"input": "chest and emotional",
+"output": "poitrine et émotionnel"
+},
+{
+"input": "cruise and nevertheless",
+"output": "croisière et néanmoins"
+},
+{
+"input": "korea and mesa",
+"output": "Corée et table"
+},
+{
+"input": "whole and created",
+"output": "entier et créé"
+},
+{
+"input": "game and fault",
+"output": "jeu et faute"
+},
+{
+"input": "wild and three",
+"output": "sauvage et trois"
+},
+{
+"input": "attend and progress",
+"output": "assister et progrès"
+},
+{
+"input": "monastery and deal",
+"output": "monastère et accord"
+},
+{
+"input": "sufficient and marry",
+"output": "suffisant et marier"
+},
+{
+"input": "republican and physically",
+"output": "républicain et physiquement"
+},
+{
+"input": "cannon and faces",
+"output": "canon et visages"
+},
+{
+"input": "depth and reports",
+"output": "profondeur et rapports"
+},
+{
+"input": "claimed and others",
+"output": "revendiqué et autres"
+},
+{
+"input": "truth and citizen",
+"output": "vérité et citoyen"
+},
+{
+"input": "sorry and mail",
+"output": "désolé et courrier"
+},
+{
+"input": "clergy and pressure",
+"output": "clergé et pression"
+},
+{
+"input": "driving and rolling",
+"output": "conduite et roulant"
+},
+{
+"input": "editing and departments",
+"output": "édition et départements"
+},
+{
+"input": "logic and obscure",
+"output": "logique et obscur"
+}
+]
