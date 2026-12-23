@@ -1,0 +1,1259 @@
+{
+ "antonym+capitalize|20": {
+  "reference": [
+   0.9007939490374396,
+   0.9313683826137612
+  ],
+  "candidates": 1686,
+  "selected": [
+   {
+    "support": [
+     "english-spanish",
+     "english-german",
+     "present-past"
+    ],
+    "coherence": [
+     0.9011240379041362,
+     0.9427269434900241
+    ],
+    "mean_gap": 0.00033008886669660953,
+    "max_gap": 0.011358560876262858,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "capitalize-first-letter",
+     "capitalize-last-letter",
+     "english-spanish"
+    ],
+    "coherence": [
+     0.8959229899261416,
+     0.9482273049743204
+    ],
+    "mean_gap": 0.004870959111297979,
+    "max_gap": 0.016858922360559192,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "next-capital-letter",
+     "english-spanish",
+     "capitalize-first-letter"
+    ],
+    "coherence": [
+     0.9028547224170068,
+     0.9502803845501526
+    ],
+    "mean_gap": 0.0020607733795672267,
+    "max_gap": 0.01891200193639142,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "antonym+capitalize|21": {
+  "reference": [
+   0.8848979882999197,
+   0.8848979882999197
+  ],
+  "candidates": 276,
+  "selected": [
+   {
+    "support": [
+     "english-german",
+     "synonym"
+    ],
+    "coherence": [
+     0.8831741205049862,
+     0.8831741205049862
+    ],
+    "mean_gap": 0.001723867794933498,
+    "max_gap": 0.001723867794933498,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "capitalize-first-letter",
+     "english-spanish"
+    ],
+    "coherence": [
+     0.8802531603596516,
+     0.8802531603596516
+    ],
+    "mean_gap": 0.004644827940268104,
+    "max_gap": 0.004644827940268104,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "next-capital-letter",
+     "english-french"
+    ],
+    "coherence": [
+     0.8783417785883412,
+     0.8783417785883412
+    ],
+    "mean_gap": 0.006556209711578553,
+    "max_gap": 0.006556209711578553,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "antonym+capitalize|22": {
+  "reference": [
+   0.8848979882999197,
+   0.8848979882999197
+  ],
+  "candidates": 276,
+  "selected": [
+   {
+    "support": [
+     "english-german",
+     "synonym"
+    ],
+    "coherence": [
+     0.8831741205049862,
+     0.8831741205049862
+    ],
+    "mean_gap": 0.001723867794933498,
+    "max_gap": 0.001723867794933498,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "capitalize-first-letter",
+     "english-spanish"
+    ],
+    "coherence": [
+     0.8802531603596516,
+     0.8802531603596516
+    ],
+    "mean_gap": 0.004644827940268104,
+    "max_gap": 0.004644827940268104,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "next-capital-letter",
+     "english-french"
+    ],
+    "coherence": [
+     0.8783417785883412,
+     0.8783417785883412
+    ],
+    "mean_gap": 0.006556209711578553,
+    "max_gap": 0.006556209711578553,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "synonym+capitalize|20": {
+  "reference": [
+   0.8840363004315209,
+   0.9313683826137612
+  ],
+  "candidates": 3377,
+  "selected": [
+   {
+    "support": [
+     "capitalize-first-letter",
+     "present-past",
+     "english-french",
+     "capitalize-last-letter"
+    ],
+    "coherence": [
+     0.8834039531052662,
+     0.9482273049743204
+    ],
+    "mean_gap": 0.000632347326254723,
+    "max_gap": 0.016858922360559192,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "next-capital-letter",
+     "capitalize-first-letter",
+     "english-french",
+     "present-past"
+    ],
+    "coherence": [
+     0.8869630236679075,
+     0.9502803845501526
+    ],
+    "mean_gap": 0.0029267232363865414,
+    "max_gap": 0.01891200193639142,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "word-length",
+     "english-french",
+     "next-capital-letter",
+     "capitalize-first-letter"
+    ],
+    "coherence": [
+     0.8896099376308042,
+     0.9502803845501526
+    ],
+    "mean_gap": 0.005573637199283277,
+    "max_gap": 0.01891200193639142,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "synonym+capitalize|21": {
+  "reference": [
+   0.8941396833320729,
+   0.949392341119273
+  ],
+  "candidates": 3279,
+  "selected": [
+   {
+    "support": [
+     "word-length",
+     "lowercase-first-letter",
+     "capitalize-last-letter",
+     "capitalize-first-letter",
+     "next-capital-letter"
+    ],
+    "coherence": [
+     0.8894018512696048,
+     0.9863410986436331
+    ],
+    "mean_gap": 0.004737832062468139,
+    "max_gap": 0.03694875752436011,
+    "tolerance_pass": false,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "english-spanish",
+     "next-capital-letter",
+     "singular-plural",
+     "word-length",
+     "capitalize-first-letter"
+    ],
+    "coherence": [
+     0.868611780060846,
+     0.9502803845501526
+    ],
+    "mean_gap": 0.025527903271226893,
+    "max_gap": 0.0008880434308796703,
+    "tolerance_pass": false,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "capitalize-first-letter",
+     "english-spanish",
+     "present-past",
+     "capitalize-last-letter",
+     "singular-plural"
+    ],
+    "coherence": [
+     0.8638256139033625,
+     0.9482273049743204
+    ],
+    "mean_gap": 0.0303140694287104,
+    "max_gap": 0.0011650361449525581,
+    "tolerance_pass": false,
+    "rank_match": true
+   }
+  ]
+ },
+ "synonym+capitalize|22": {
+  "reference": [
+   0.8859663824207707,
+   0.9313683826137612
+  ],
+  "candidates": 3295,
+  "selected": [
+   {
+    "support": [
+     "english-spanish",
+     "capitalize-last-letter",
+     "english-french",
+     "capitalize-first-letter",
+     "present-past"
+    ],
+    "coherence": [
+     0.8903273824901932,
+     0.9628740534384248
+    ],
+    "mean_gap": 0.004361000069422416,
+    "max_gap": 0.0315056708246636,
+    "tolerance_pass": false,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "capitalize-last-letter",
+     "singular-plural",
+     "capitalize-first-letter",
+     "present-past",
+     "word-length"
+    ],
+    "coherence": [
+     0.8622358338613674,
+     0.9482273049743204
+    ],
+    "mean_gap": 0.023730548559403375,
+    "max_gap": 0.016858922360559192,
+    "tolerance_pass": false,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "word-length",
+     "singular-plural",
+     "capitalize-first-letter",
+     "english-french",
+     "capitalize-last-letter"
+    ],
+    "coherence": [
+     0.856628922613569,
+     0.9482273049743204
+    ],
+    "mean_gap": 0.029337459807201705,
+    "max_gap": 0.016858922360559192,
+    "tolerance_pass": false,
+    "rank_match": true
+   }
+  ]
+ },
+ "present-past+capitalize|20": {
+  "reference": [
+   0.8816892287844816,
+   0.8816892287844816
+  ],
+  "candidates": 276,
+  "selected": [
+   {
+    "support": [
+     "antonym",
+     "capitalize-first-letter"
+    ],
+    "coherence": [
+     0.8821291804192348,
+     0.8821291804192348
+    ],
+    "mean_gap": 0.00043995163475318844,
+    "max_gap": 0.00043995163475318844,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "capitalize-first-letter",
+     "english-spanish"
+    ],
+    "coherence": [
+     0.8802531603596516,
+     0.8802531603596516
+    ],
+    "mean_gap": 0.001436068424830017,
+    "max_gap": 0.001436068424830017,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "english-german",
+     "synonym"
+    ],
+    "coherence": [
+     0.8831741205049862,
+     0.8831741205049862
+    ],
+    "mean_gap": 0.0014848917205045886,
+    "max_gap": 0.0014848917205045886,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "present-past+capitalize|21": {
+  "reference": [
+   0.7179839067437682,
+   0.8848979882999197
+  ],
+  "candidates": 3330,
+  "selected": [
+   {
+    "support": [
+     "product-company",
+     "english-spanish",
+     "next-capital-letter",
+     "singular-plural"
+    ],
+    "coherence": [
+     0.7181210743099662,
+     0.8780306223412165
+    ],
+    "mean_gap": 0.000137167566197971,
+    "max_gap": 0.0068673659587031866,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "verb-from-list",
+     "singular-plural",
+     "english-french",
+     "next-capital-letter"
+    ],
+    "coherence": [
+     0.7204473453301355,
+     0.8783417785883412
+    ],
+    "mean_gap": 0.002463438586367328,
+    "max_gap": 0.006556209711578553,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "english-french",
+     "choose-last-of-list",
+     "singular-plural",
+     "next-capital-letter"
+    ],
+    "coherence": [
+     0.7144830734072253,
+     0.8783417785883412
+    ],
+    "mean_gap": 0.003500833336542941,
+    "max_gap": 0.006556209711578553,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "present-past+capitalize|22": {
+  "reason": "No alternative with identical per-layer block ranks"
+ },
+ "singular-plural+capitalize|20": {
+  "reason": "No alternative with identical per-layer block ranks"
+ },
+ "singular-plural+capitalize|21": {
+  "reference": [
+   0.6798011953541456,
+   0.8827742382194885
+  ],
+  "candidates": 1667,
+  "selected": [
+   {
+    "support": [
+     "capitalize-first-letter",
+     "antonym",
+     "product-company"
+    ],
+    "coherence": [
+     0.6767386838289506,
+     0.8821291804192348
+    ],
+    "mean_gap": 0.0030625115251949886,
+    "max_gap": 0.0006450578002537011,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "english-german",
+     "product-company",
+     "synonym"
+    ],
+    "coherence": [
+     0.6830717470744522,
+     0.8831741205049862
+    ],
+    "mean_gap": 0.003270551720306547,
+    "max_gap": 0.0003998822854976991,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "synonym",
+     "choose-last-of-list",
+     "capitalize-last-letter"
+    ],
+    "coherence": [
+     0.6803507388405166,
+     0.8774120858779503
+    ],
+    "mean_gap": 0.0005495434863709292,
+    "max_gap": 0.005362152341538251,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "singular-plural+capitalize|22": {
+  "reference": [
+   0.6932058087473275,
+   0.9604162869124464
+  ],
+  "candidates": 3409,
+  "selected": [
+   {
+    "support": [
+     "person-occupation",
+     "english-french",
+     "english-spanish",
+     "present-past"
+    ],
+    "coherence": [
+     0.6917231314400848,
+     0.9628740534384248
+    ],
+    "mean_gap": 0.001482677307242719,
+    "max_gap": 0.0024577665259784,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "english-french",
+     "choose-last-of-list",
+     "english-spanish",
+     "lowercase-first-letter"
+    ],
+    "coherence": [
+     0.6913396111036246,
+     0.9628740534384248
+    ],
+    "mean_gap": 0.0018661976437028827,
+    "max_gap": 0.0024577665259784,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "english-spanish",
+     "product-company",
+     "english-french",
+     "next-item"
+    ],
+    "coherence": [
+     0.6885673575412631,
+     0.9628740534384248
+    ],
+    "mean_gap": 0.004638451206064431,
+    "max_gap": 0.0024577665259784,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "english-french+capitalize|20": {
+  "reference": [
+   0.9129764750011709,
+   0.9628740534384248
+  ],
+  "candidates": 3323,
+  "selected": [
+   {
+    "support": [
+     "next-capital-letter",
+     "synonym",
+     "word-length",
+     "capitalize-first-letter"
+    ],
+    "coherence": [
+     0.9003637670684063,
+     0.9502803845501526
+    ],
+    "mean_gap": 0.012612707932764589,
+    "max_gap": 0.01259366888827218,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "capitalize-last-letter",
+     "antonym",
+     "capitalize-first-letter",
+     "synonym"
+    ],
+    "coherence": [
+     0.9001283889888456,
+     0.9482273049743204
+    ],
+    "mean_gap": 0.012848086012325233,
+    "max_gap": 0.014646748464104409,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "word-length",
+     "synonym",
+     "capitalize-last-letter",
+     "next-capital-letter"
+    ],
+    "coherence": [
+     0.9032841546455637,
+     0.9863410986436331
+    ],
+    "mean_gap": 0.009692320355607187,
+    "max_gap": 0.02346704520520826,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "english-french+capitalize|21": {
+  "reference": [
+   0.9129764750011709,
+   0.9628740534384248
+  ],
+  "candidates": 3373,
+  "selected": [
+   {
+    "support": [
+     "capitalize-first-letter",
+     "antonym",
+     "synonym",
+     "next-capital-letter"
+    ],
+    "coherence": [
+     0.9070417459026339,
+     0.9502803845501526
+    ],
+    "mean_gap": 0.005934729098536984,
+    "max_gap": 0.01259366888827218,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "antonym",
+     "synonym",
+     "capitalize-first-letter",
+     "capitalize-last-letter"
+    ],
+    "coherence": [
+     0.9001283889888456,
+     0.9482273049743204
+    ],
+    "mean_gap": 0.012848086012325233,
+    "max_gap": 0.014646748464104409,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "capitalize-first-letter",
+     "next-capital-letter",
+     "antonym",
+     "capitalize-last-letter"
+    ],
+    "coherence": [
+     0.9207618423298273,
+     0.9863410986436331
+    ],
+    "mean_gap": 0.007785367328656423,
+    "max_gap": 0.02346704520520826,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "english-french+capitalize|22": {
+  "reference": [
+   0.900544196473702,
+   0.9628740534384248
+  ],
+  "candidates": 3280,
+  "selected": [
+   {
+    "support": [
+     "capitalize-last-letter",
+     "lowercase-first-letter",
+     "synonym",
+     "antonym",
+     "capitalize-first-letter"
+    ],
+    "coherence": [
+     0.856058893199323,
+     0.9482273049743204
+    ],
+    "mean_gap": 0.04448530327437894,
+    "max_gap": 0.014646748464104409,
+    "tolerance_pass": false,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "antonym",
+     "synonym",
+     "singular-plural",
+     "present-past",
+     "capitalize-last-letter"
+    ],
+    "coherence": [
+     0.8574290372268061,
+     0.9313683826137612
+    ],
+    "mean_gap": 0.04311515924689591,
+    "max_gap": 0.0315056708246636,
+    "tolerance_pass": false,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "antonym",
+     "lowercase-first-letter",
+     "word-length",
+     "capitalize-first-letter",
+     "synonym"
+    ],
+    "coherence": [
+     0.8417720063827676,
+     0.9313683826137612
+    ],
+    "mean_gap": 0.05877219009093437,
+    "max_gap": 0.0315056708246636,
+    "tolerance_pass": false,
+    "rank_match": true
+   }
+  ]
+ },
+ "next-item+capitalize|20": {
+  "reference": [
+   0.8014714309575227,
+   0.9839095359468703
+  ],
+  "candidates": 3132,
+  "selected": [
+   {
+    "support": [
+     "choose-middle-of-list",
+     "capitalize-last-letter",
+     "choose-last-of-list",
+     "choose-first-of-list",
+     "alphabetically-first"
+    ],
+    "coherence": [
+     0.8006641513006099,
+     0.9921152199672851
+    ],
+    "mean_gap": 0.0008072796569128515,
+    "max_gap": 0.008205684020414883,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "alphabetically-first",
+     "english-french",
+     "choose-first-of-list",
+     "choose-last-of-list",
+     "choose-middle-of-list"
+    ],
+    "coherence": [
+     0.8027550910504864,
+     0.9921152199672851
+    ],
+    "mean_gap": 0.0012836600929636566,
+    "max_gap": 0.008205684020414883,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "choose-middle-of-list",
+     "english-german",
+     "choose-last-of-list",
+     "choose-first-of-list",
+     "alphabetically-first"
+    ],
+    "coherence": [
+     0.8028570195370648,
+     0.9921152199672851
+    ],
+    "mean_gap": 0.0013855885795420742,
+    "max_gap": 0.008205684020414883,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "next-item+capitalize|21": {
+  "reference": [
+   0.6445905559273329,
+   0.9839095359468703
+  ],
+  "candidates": 3234,
+  "selected": [
+   {
+    "support": [
+     "alphabetically-last",
+     "english-german",
+     "landmark-country",
+     "capitalize-last-letter",
+     "next-capital-letter"
+    ],
+    "coherence": [
+     0.6444058906548202,
+     0.9863410986436331
+    ],
+    "mean_gap": 0.00018466527251270737,
+    "max_gap": 0.0024315626967628123,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "capitalize-last-letter",
+     "lowercase-first-letter",
+     "alphabetically-first",
+     "landmark-country",
+     "next-capital-letter"
+    ],
+    "coherence": [
+     0.6449907413403049,
+     0.9863410986436331
+    ],
+    "mean_gap": 0.0004001854129719318,
+    "max_gap": 0.0024315626967628123,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "person-sport",
+     "choose-last-of-list",
+     "capitalize-last-letter",
+     "next-capital-letter",
+     "present-past"
+    ],
+    "coherence": [
+     0.6440562870102102,
+     0.9863410986436331
+    ],
+    "mean_gap": 0.0005342689171227155,
+    "max_gap": 0.0024315626967628123,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "next-item+capitalize|22": {
+  "reference": [
+   0.8105869985411108,
+   0.9839095359468703
+  ],
+  "candidates": 3373,
+  "selected": [
+   {
+    "support": [
+     "english-spanish",
+     "lowercase-first-letter",
+     "singular-plural",
+     "english-french"
+    ],
+    "coherence": [
+     0.8051197224386852,
+     0.9628740534384248
+    ],
+    "mean_gap": 0.005467276102425589,
+    "max_gap": 0.021035482508445447,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "lowercase-first-letter",
+     "english-spanish",
+     "english-french",
+     "antonym"
+    ],
+    "coherence": [
+     0.8267002455199247,
+     0.9628740534384248
+    ],
+    "mean_gap": 0.01611324697881389,
+    "max_gap": 0.021035482508445447,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "english-spanish",
+     "lowercase-first-letter",
+     "english-german",
+     "word-length"
+    ],
+    "coherence": [
+     0.8064311622673066,
+     0.9427269434900241
+    ],
+    "mean_gap": 0.004155836273804225,
+    "max_gap": 0.04118259245684619,
+    "tolerance_pass": false,
+    "rank_match": true
+   }
+  ]
+ },
+ "antonym+capitalize-first-letter|20": {
+  "reference": [
+   0.9616162627227021,
+   0.9863410986436331
+  ],
+  "candidates": 1489,
+  "selected": [
+   {
+    "support": [
+     "choose-first-of-list",
+     "alphabetically-last",
+     "choose-middle-of-list"
+    ],
+    "coherence": [
+     0.9667337385445925,
+     0.9931309007359301
+    ],
+    "mean_gap": 0.0051174758218904826,
+    "max_gap": 0.00678980209229707,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "choose-first-of-list",
+     "alphabetically-first",
+     "choose-middle-of-list"
+    ],
+    "coherence": [
+     0.9672827317717863,
+     0.9921152199672851
+    ],
+    "mean_gap": 0.0056664690490841885,
+    "max_gap": 0.0057741213236520705,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "alphabetically-last",
+     "alphabetically-first",
+     "verb-from-list"
+    ],
+    "coherence": [
+     0.9559180783202783,
+     0.9955071066480045
+    ],
+    "mean_gap": 0.005698184402423756,
+    "max_gap": 0.009166008004371395,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "antonym+capitalize-first-letter|21": {
+  "reference": [
+   0.9616162627227021,
+   0.9863410986436331
+  ],
+  "candidates": 1493,
+  "selected": [
+   {
+    "support": [
+     "choose-first-of-list",
+     "alphabetically-last",
+     "choose-middle-of-list"
+    ],
+    "coherence": [
+     0.9667337385445925,
+     0.9931309007359301
+    ],
+    "mean_gap": 0.0051174758218904826,
+    "max_gap": 0.00678980209229707,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "choose-middle-of-list",
+     "alphabetically-first",
+     "choose-first-of-list"
+    ],
+    "coherence": [
+     0.9672827317717863,
+     0.9921152199672851
+    ],
+    "mean_gap": 0.0056664690490841885,
+    "max_gap": 0.0057741213236520705,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "verb-from-list",
+     "alphabetically-first",
+     "alphabetically-last"
+    ],
+    "coherence": [
+     0.9559180783202784,
+     0.9955071066480045
+    ],
+    "mean_gap": 0.005698184402423645,
+    "max_gap": 0.009166008004371395,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "antonym+capitalize-first-letter|22": {
+  "reference": [
+   0.9333817274236748,
+   0.9863410986436331
+  ],
+  "candidates": 3104,
+  "selected": [
+   {
+    "support": [
+     "choose-first-of-list",
+     "alphabetically-first",
+     "choose-middle-of-list",
+     "verb-from-list"
+    ],
+    "coherence": [
+     0.9485866218675302,
+     0.9921152199672851
+    ],
+    "mean_gap": 0.015204894443855421,
+    "max_gap": 0.0057741213236520705,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "alphabetically-last",
+     "choose-first-of-list",
+     "verb-from-list",
+     "choose-middle-of-list"
+    ],
+    "coherence": [
+     0.94939976028196,
+     0.9931309007359301
+    ],
+    "mean_gap": 0.01601803285828529,
+    "max_gap": 0.00678980209229707,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "english-spanish",
+     "synonym",
+     "english-german",
+     "english-french"
+    ],
+    "coherence": [
+     0.9245814193018057,
+     0.9628740534384248
+    ],
+    "mean_gap": 0.00880030812186905,
+    "max_gap": 0.02346704520520826,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "present-past+capitalize-first-letter|20": {
+  "reference": [
+   0.9616162627227021,
+   0.9863410986436331
+  ],
+  "candidates": 1492,
+  "selected": [
+   {
+    "support": [
+     "choose-middle-of-list",
+     "choose-first-of-list",
+     "alphabetically-last"
+    ],
+    "coherence": [
+     0.9667337385445925,
+     0.9931309007359301
+    ],
+    "mean_gap": 0.0051174758218904826,
+    "max_gap": 0.00678980209229707,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "alphabetically-first",
+     "choose-first-of-list",
+     "choose-middle-of-list"
+    ],
+    "coherence": [
+     0.9672827317717863,
+     0.9921152199672851
+    ],
+    "mean_gap": 0.0056664690490841885,
+    "max_gap": 0.0057741213236520705,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "verb-from-list",
+     "alphabetically-first",
+     "alphabetically-last"
+    ],
+    "coherence": [
+     0.9559180783202784,
+     0.9955071066480045
+    ],
+    "mean_gap": 0.005698184402423645,
+    "max_gap": 0.009166008004371395,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "present-past+capitalize-first-letter|21": {
+  "reference": [
+   0.8423774736715878,
+   0.9863410986436331
+  ],
+  "candidates": 3134,
+  "selected": [
+   {
+    "support": [
+     "english-german",
+     "english-french",
+     "prev-item",
+     "english-spanish"
+    ],
+    "coherence": [
+     0.8413351523181548,
+     0.9628740534384248
+    ],
+    "mean_gap": 0.0010423213534329623,
+    "max_gap": 0.02346704520520826,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "english-german",
+     "lowercase-first-letter",
+     "english-spanish",
+     "english-french"
+    ],
+    "coherence": [
+     0.8465156880500206,
+     0.9628740534384248
+    ],
+    "mean_gap": 0.0041382143784328695,
+    "max_gap": 0.02346704520520826,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "capitalize",
+     "lowercase-first-letter",
+     "english-french",
+     "english-spanish"
+    ],
+    "coherence": [
+     0.8368171450173025,
+     0.9628740534384248
+    ],
+    "mean_gap": 0.00556032865428524,
+    "max_gap": 0.02346704520520826,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "present-past+capitalize-first-letter|22": {
+  "reference": [
+   0.9616162627227021,
+   0.9863410986436331
+  ],
+  "candidates": 1496,
+  "selected": [
+   {
+    "support": [
+     "alphabetically-last",
+     "choose-first-of-list",
+     "choose-middle-of-list"
+    ],
+    "coherence": [
+     0.9667337385445925,
+     0.9931309007359301
+    ],
+    "mean_gap": 0.0051174758218904826,
+    "max_gap": 0.00678980209229707,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "choose-first-of-list",
+     "alphabetically-first",
+     "choose-middle-of-list"
+    ],
+    "coherence": [
+     0.9672827317717863,
+     0.9921152199672851
+    ],
+    "mean_gap": 0.0056664690490841885,
+    "max_gap": 0.0057741213236520705,
+    "tolerance_pass": true,
+    "rank_match": true
+   },
+   {
+    "support": [
+     "verb-from-list",
+     "alphabetically-first",
+     "alphabetically-last"
+    ],
+    "coherence": [
+     0.9559180783202784,
+     0.9955071066480045
+    ],
+    "mean_gap": 0.005698184402423645,
+    "max_gap": 0.009166008004371395,
+    "tolerance_pass": true,
+    "rank_match": true
+   }
+  ]
+ },
+ "country-capital+word-length|20": {
+  "reason": "No alternative with identical per-layer block ranks"
+ },
+ "country-capital+word-length|21": {
+  "reason": "No alternative with identical per-layer block ranks"
+ },
+ "country-capital+word-length|22": {
+  "reason": "No alternative with identical per-layer block ranks"
+ },
+ "country-capital+lowercase-first-letter|20": {
+  "reason": "No alternative with identical per-layer block ranks"
+ },
+ "country-capital+lowercase-first-letter|21": {
+  "reason": "No alternative with identical per-layer block ranks"
+ },
+ "country-capital+lowercase-first-letter|22": {
+  "reason": "No alternative with identical per-layer block ranks"
+ }
+}

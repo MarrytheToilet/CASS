@@ -44,28 +44,39 @@ class HookedLM:
             del out
         return torch.cat(outs)
 
-    def _steer_hook(self, op):
+    def _steer_hook(self, op, prefill_only=False):
+        seen = False
+
         def hook(module, inputs, output):
+            nonlocal seen
+            if prefill_only and seen:
+                return
+            seen = True
             h = output[0] if isinstance(output, tuple) else output
             h[:, -1, :] = op(h[:, -1, :]).to(h.dtype)
         return hook
 
     @torch.no_grad()
-    def generate(self, prompts, max_new_tokens=8, batch_size=16, op=None, layer=None):
-        """Greedy generation; if op is given, it is applied to the last-token
-        hidden state at `layer` (1..L) on every forward (prefill + each step).
-        op/layer may also be lists for simultaneous multi-layer injection."""
-        handles = []
+    def generate(self, prompts, max_new_tokens=8, batch_size=16, op=None, layer=None,
+                 prefill_only=False):
+        """Greedy generation with one or multiple last-token interventions.
+
+        The original pipeline intervenes at every step. Contextual steering
+        sets prefill_only to apply each layer hook once per prompt batch.
+        """
+        ops, layers = [], []
         if op is not None:
             ops = op if isinstance(op, (list, tuple)) else [op]
             layers = layer if isinstance(layer, (list, tuple)) else [layer]
-            for o, l in zip(ops, layers):
-                assert 1 <= l <= self.L
-                handles.append(self.layers[l - 1].register_forward_hook(
-                    self._steer_hook(o)))
-        try:
-            texts = []
-            for chunk in _batched(prompts, batch_size):
+            if len(ops) != len(layers) or not all(1 <= idx <= self.L for idx in layers):
+                raise ValueError("Provide a valid decoder block for every intervention")
+        texts = []
+        for chunk in _batched(prompts, batch_size):
+            handles = []
+            try:
+                for operation, idx in zip(ops, layers):
+                    handles.append(self.layers[idx - 1].register_forward_hook(
+                        self._steer_hook(operation, prefill_only)))
                 enc = self.tok(chunk, return_tensors="pt", padding=True).to(self.device)
                 out = self.model.generate(
                     **enc, max_new_tokens=max_new_tokens, do_sample=False,
@@ -73,7 +84,7 @@ class HookedLM:
                 )
                 gen = out[:, enc.input_ids.shape[1]:]
                 texts.extend(self.tok.batch_decode(gen, skip_special_tokens=True))
-        finally:
-            for h in handles:
-                h.remove()
+            finally:
+                for handle in handles:
+                    handle.remove()
         return texts

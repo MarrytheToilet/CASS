@@ -179,7 +179,7 @@
     {Selected bases and weighted context states};
   \node[anchor=east,font=\mathfont,text=skill] (dictoutput) at (141.5,79.45) {$(P,\mu^+)$};
   \draw[flow,draw=skill] ([xshift=.80mm]dictinputs.east) -- ([xshift=-.55mm]dictoutput.west);
-  \node[anchor=west,font=\axisfont,text=muted] (route) at (74,84.05) {If residual $\rho>0.70$};
+  \node[anchor=west,font=\axisfont,text=muted] (route) at (74,84.05) {If self-check favors ICL};
   \draw[draw=muted,line width=.70pt,dash pattern=on 2.0pt off 1.60pt]
     ([xshift=1.1mm]route.east) -- (119.05,84.05);
   \draw[shortflow] (118.95,84.05) -- (121.85,84.05);
@@ -191,7 +191,7 @@
   \begin{scope}[xshift=9.0mm]
   \stage{148}{c}{Gated activation steering}{ink}{216.2}{faint}{quiet}
   \draw[hair,line width=.4pt] (148,64.0) -- (214,64.0);
-  \node[sectionlabel] at (148,10.2) {Hidden-state update};
+  \node[sectionlabel] at (148,10.2) {Fixed update};
   % Locations are illustrative; the ratio b--h' to b--foot is the measured gate.
   \pgfmathsetmacro{\afterX}{166.2+(206.2-166.2)*\caseAlphaFraction}
   \path[fill=paperblue,rounded corners=.5mm] (149.0,26.95) rectangle (213.5,28.55);
@@ -228,18 +228,18 @@
   \node[anchor=east,font=\axisfont,text=muted] at (214,44.55) {Gain $\gamma=1.5$};
   \node[anchor=west,font=\mathfont] (correction) at (148,50.55)
     {$h'=b+\textcolor{skill}{\alpha P(\mu^+-b)}$};
-  \node[anchor=east,font=\axisfont,text=muted] at (214,50.55) {Gate $\alpha\approx\caseAlpha$};
-  \node[anchor=west,font=\smalltxt,text=muted] at (148,56.0) {$\alpha=$};
-  \foreach \dy in {-1.08,1.08}{
-    \draw[demo,picvector] (155.2,56.0) -- (159.0,56.0+\dy);}
-  \node[anchor=west,font=\axisfont,text=muted] at (160.15,56.0) {demo disagreement};
-  \node[font=\smalltxt,text=muted] at (185.45,56.0) {$\times$};
-  \draw[demo,picvector] (188.2,55.62) -- (191.92,54.85);
-  \draw[skill,picvector] (188.2,57.15) -- (191.92,56.38);
-  \node[anchor=west,font=\axisfont,text=muted] at (193.15,56.0) {anchor alignment};
-  \node[anchor=west,font=\axisfont,text=muted] at (148,60.9)
-    {Outside the selected span};
-  \node[anchor=east,font=\smalltxt,text=muted] at (214,60.9) {$(I-P)h'=(I-P)b$};
+  \node[anchor=east,font=\axisfont,text=muted] at (214,50.55) {Alignment gate $\alpha\approx\caseAlpha$};
+  % Calibration changes task-level settings, not the displayed fixed example.
+  \node[sectionlabel] at (148,55.8) {Optional calibration};
+  \node[anchor=east,font=\axisfont,text=muted] at (214,55.8) {4 folds $\rightarrow$ 1 of 12 updates};
+  \foreach \x/\w/\labeltext/\bg/\framecol in {
+        154.8/13.6/{3 gains}/paperrose/roseframe,
+        175.5/19.4/{2 references}/paperblue/blueframe,
+        201.9/24.2/{Restore $u_0$ on/off}/quiet/faint}{
+    \node[token,fill=\bg,draw=\framecol,minimum width=\w mm,minimum height=4.0mm,
+          font=\axisfont] at (\x,60.7) {\labeltext};}
+  \foreach \x in {163.7,187.5}{
+    \node[font=\smalltxt,text=muted] at (\x,60.7) {$\times$};}
   \node[sectionlabel] at (148,68.0) {Last prompt token};
   \node[font=\axisfont,text=muted] at (174.5,73.45) {Prefill (query only)};
   \node[font=\axisfont,text=muted] at (205.0,73.45) {Decode};

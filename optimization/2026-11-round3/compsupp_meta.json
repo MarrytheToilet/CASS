@@ -1,0 +1,242 @@
+{
+ "antonym+capitalize": {
+  "truth": [
+   "antonym",
+   "capitalize"
+  ],
+  "neighbor": [
+   "synonym",
+   "singular-plural"
+  ],
+  "random": [
+   [
+    "choose-middle-of-list",
+    "person-sport"
+   ],
+   [
+    "alphabetically-last",
+    "synonym"
+   ],
+   [
+    "alphabetically-last",
+    "person-instrument"
+   ]
+  ]
+ },
+ "synonym+capitalize": {
+  "truth": [
+   "synonym",
+   "capitalize"
+  ],
+  "neighbor": [
+   "antonym",
+   "singular-plural"
+  ],
+  "random": [
+   [
+    "country-currency",
+    "present-past"
+   ],
+   [
+    "next-item",
+    "person-sport"
+   ],
+   [
+    "next-capital-letter",
+    "person-instrument"
+   ]
+  ]
+ },
+ "present-past+capitalize": {
+  "truth": [
+   "present-past",
+   "capitalize"
+  ],
+  "neighbor": [
+   "singular-plural",
+   "capitalize-first-letter"
+  ],
+  "random": [
+   [
+    "capitalize-first-letter",
+    "synonym"
+   ],
+   [
+    "lowercase-first-letter",
+    "prev-item"
+   ],
+   [
+    "fruit-from-list",
+    "next-capital-letter"
+   ]
+  ]
+ },
+ "singular-plural+capitalize": {
+  "truth": [
+   "singular-plural",
+   "capitalize"
+  ],
+  "neighbor": [
+   "present-past",
+   "capitalize-first-letter"
+  ],
+  "random": [
+   [
+    "next-item",
+    "park-country"
+   ],
+   [
+    "country-currency",
+    "fruit-from-list"
+   ],
+   [
+    "color-from-list",
+    "product-company"
+   ]
+  ]
+ },
+ "english-french+capitalize": {
+  "truth": [
+   "english-french",
+   "capitalize"
+  ],
+  "neighbor": [
+   "english-spanish",
+   "singular-plural"
+  ],
+  "random": [
+   [
+    "capitalize-last-letter",
+    "verb-from-list"
+   ],
+   [
+    "alphabetically-last",
+    "person-instrument"
+   ],
+   [
+    "english-german",
+    "person-instrument"
+   ]
+  ]
+ },
+ "next-item+capitalize": {
+  "truth": [
+   "next-item",
+   "capitalize"
+  ],
+  "neighbor": [
+   "prev-item",
+   "singular-plural"
+  ],
+  "random": [
+   [
+    "next-capital-letter",
+    "singular-plural"
+   ],
+   [
+    "animal-from-list",
+    "person-sport"
+   ],
+   [
+    "english-german",
+    "person-instrument"
+   ]
+  ]
+ },
+ "antonym+capitalize-first-letter": {
+  "truth": [
+   "antonym",
+   "capitalize-first-letter"
+  ],
+  "neighbor": [
+   "synonym",
+   "capitalize-last-letter"
+  ],
+  "random": [
+   [
+    "english-french",
+    "singular-plural"
+   ],
+   [
+    "park-country",
+    "person-occupation"
+   ],
+   [
+    "choose-last-of-list",
+    "choose-middle-of-list"
+   ]
+  ]
+ },
+ "present-past+capitalize-first-letter": {
+  "truth": [
+   "present-past",
+   "capitalize-first-letter"
+  ],
+  "neighbor": [
+   "singular-plural",
+   "capitalize-last-letter"
+  ],
+  "random": [
+   [
+    "capitalize",
+    "next-capital-letter"
+   ],
+   [
+    "country-currency",
+    "english-french"
+   ],
+   [
+    "choose-first-of-list",
+    "english-french"
+   ]
+  ]
+ },
+ "country-capital+word-length": {
+  "truth": [
+   "country-capital",
+   "word-length"
+  ],
+  "neighbor": [
+   "country-currency",
+   "next-capital-letter"
+  ],
+  "random": [
+   [
+    "capitalize",
+    "choose-last-of-list"
+   ],
+   [
+    "alphabetically-last",
+    "choose-middle-of-list"
+   ],
+   [
+    "english-french",
+    "next-item"
+   ]
+  ]
+ },
+ "country-capital+lowercase-first-letter": {
+  "truth": [
+   "country-capital",
+   "lowercase-first-letter"
+  ],
+  "neighbor": [
+   "country-currency",
+   "capitalize-first-letter"
+  ],
+  "random": [
+   [
+    "choose-middle-of-list",
+    "next-item"
+   ],
+   [
+    "country-currency",
+    "verb-from-list"
+   ],
+   [
+    "capitalize",
+    "singular-plural"
+   ]
+  ]
+ }
+}

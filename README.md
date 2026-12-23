@@ -1,310 +1,321 @@
-<p align="center">
-  <img src="assets/pr.png" alt="CASS — compose skills for unseen tasks" width="62%">
-</p>
+# CASS
 
-# CASS: Compositional Adaptive Subspace Steering
+**No Task Is an Island: Training-Free Steering of Unseen Tasks with a Dictionary of Mined Skills**
 
-**No Task Is an Island: Training-Free Steering of Unseen Tasks with a Dictionary
-of Mined Skills** (KDD 2027 resubmission; the manuscript is kept out of this
-public repository during double-blind review)
+[Results](#results) · [Check the numbers](#check-the-numbers) · [How CASS works](#how-cass-works) · [Run the experiments](#run-the-experiments) · [Experiment guide](optimization/README.md)
 
-A recurring task can be specified with four examples yet run on thousands of
-inputs. CASS mines the activation patterns of earlier tasks into a reusable
-*skill dictionary* and uses it to steer a frozen LLM on a **new** task from
-k = 4 demonstrations, serving every query at **zero-shot prompt length** and
-with **no training**.
+Given `teach → Taught` and `instruct → Instructed`, a model has to infer two operations.
+It must form the past tense and capitalize the result. If the next thousand queries
+follow the same rule, how often should the model need to read the examples?
 
-<p align="center">
-  <img src="figures/fig1_overview.png" width="100%"
-       alt="CASS overview: mining the dictionary, coding a new task, and the steering operator">
-</p>
-
-<sub><b>Figure 1.</b> (a) Each skill is mined from 100 query-matched prompt pairs;
-the heatmaps show task-anchor cosines before and after removing the shared
-direction, with five families outlined (knowledge, linguistic, translation,
-algorithmic, selection). (b) Four demonstrations of a compound task select
-past tense (83.6%) and capitalization (16.4%). (c) The operator adds the
-demonstration direction γd (pink) and then a gated correction toward the
-selected skills' reference state within their span (blue), at the last prompt
-token of layers 12 and 16.</sub>
-
----
-
-## Background and problem
-
-Production LLM workloads contain many small recurring tasks: normalizing a
-field, translating a label set, mapping an entity to an attribute, or picking
-an item from a list. In-context learning (ICL) serves them by prepending the
-demonstrations to *every* query. Activation steering (task / function
-vectors, in-context vectors) removes that cost by compressing the
-demonstrations into a residual-stream update. But the long-tail case is not
-covered well: a task **no library contains**, arriving with k ≤ 4 examples.
-
-- A vector estimated from four demonstrations is noisy: dictionary-free
-  steering tuned over 552 configurations reaches 0.519 on held-out tasks,
-  against 0.655 for the same operator with the task's own vector mined from
-  100 prompts.
-- Vectors of earlier tasks sit unused, and the obvious reuse fails:
-  averaging the library gives 0.059, nearest-skill retrieval 0.203.
-
-**Question.** Can a library of steering vectors mined from known tasks make
-few-shot steering of an unseen task more reliable, without any training?
-
-## Discovering skill structure
-
-We first treat a model's steering vectors as data (32 tasks, five families,
-Llama-3.1-8B, layers 12 and 16). Four observations each become a design
-element of CASS.
-
-| # | observation | evidence | design implication |
-|---|---|---|---|
-| 1 | **A shared direction hides task identity** | all 496 anchor pairs have positive cosine (median 0.48); removing the top direction drops within-family cosine 0.64 → 0.25 and cross-family 0.46 → −0.17; LOTO32 accuracy 0.492 → 0.575 (p < 0.001), a random direction does nothing | remove exactly one shared direction (r₀ = 1) |
-| 2 | **Skills are low-rank and form family blocks** | top-16 directions keep 86.5% / 85.4% of contrast energy (width 4096); median block coherence 0.74 within vs 0.51 across families | code whole subspaces (group sparsity) with rank weights |
-| 3 | **Unseen tasks lie beside related skills** | 62% of selected skills share the target's family (chance 0.20); 77% of compound supports contain both constituents | code a new task's signature over the dictionary |
-| 4 | **A task-specific remainder stays outside the dictionary** | coding residual ρ ≈ 0.59 (LOTO) / 0.74 (Novel); reconstruction-only steering reaches just 0.264 | keep the demonstrations' direction; the dictionary only *corrects* it |
+CASS (Compositional Adaptive Subspace Steering) uses four examples once to build a
+steering direction for a frozen language model. It selects relevant skills from
+earlier tasks and uses their activation patterns to refine that direction.
+Each steered query then contains **no demonstrations**. On Llama-3.1-8B-Instruct,
+the average prompt shrinks from **52.1 to 9.2 tokens**.
 
 <p align="center">
-  <img src="figures/fig2_shared_direction.png" width="55%"
-       alt="Skill-pair anchor cosines before vs after removing the shared direction">
+  <img src="figures/fig1_overview.png" width="100%" alt="CASS mines a skill dictionary, selects past tense and capitalization from four examples, and corrects the hidden state at the last prompt token.">
 </p>
 
-<sub><b>Figure 2.</b> Each point is a pair of library skills, placed by anchor
-cosine before (x) and after (y) removing the shared direction. Pink pairs share
-a family, blue pairs do not, diamonds are medians. Every pair is positive
-before removal; afterwards the two groups split around zero.</sub>
+In this [worked example](assets/cass-overview/compound-case.json), the sparse code assigns
+**83.6%** of the weight to past tense and **16.4%** to capitalization. The model receives
+`meet` and answers `Met` on the first line. The weights describe how CASS combines the two skills.
+The separate **81.5%** in panel (c) is the fraction of the projected correction applied to the hidden state.
+These values illustrate the fixed update. Optional calibration uses four folds to
+choose one of 12 updates for a task. The self-check in panel (b) makes a separate
+decision about whether to steer or use four-shot prompting.
 
-<p align="center">
-  <img src="figures/fig3_skill_atlas.png" width="100%"
-       alt="UMAP of skills, compound tasks between constituents, own-skill margin per layer">
-</p>
+## Results
 
-<sub><b>Figure 3.</b> (a) UMAP of layer-16 context contrasts after shared-direction
-removal: skills cluster by family and unseen tasks land beside related
-skills. (b) Compound-task demonstrations lie near the mixture path between
-their base skill A and modifier B. (c) The own-skill margin per layer is
-near zero before layer 8 and positive afterwards; pink rows are the injection
-layers.</sub>
+On Llama-3.1-8B-Instruct, the dictionary correction adds **5.71 percentage points on
+15 unseen tasks** and **4.18 points on 10 compound tasks**. Both comparisons use the
+same four demonstrations, extraction, scaling, layers and decoding. Routing is off.
 
-## Method
+| Evaluation | Matched z-only | CASS | Gain in points [95% CI] | CASS + self-check | ICL-4 |
+|:--|--:|--:|--:|--:|--:|
+| LOTO32 | 0.563 | 0.584 | +2.10 [−1.79, 5.71] | 0.676 | 0.726 |
+| LOTO20 | 0.486 | 0.523 | +3.73 [−0.44, 8.20] | 0.596 | 0.646 |
+| Novel15 | 0.626 | **0.683** | **+5.71 [1.24, 10.86]** | 0.805 | 0.848 |
+| Compound10 | 0.455 | **0.497** | **+4.18 [0.27, 8.45]** | 0.536 | 0.557 |
 
-1. **Mine the dictionary (once per model).** For each library task, collect
-   100 context contrasts h(p⁺) − h(p^∅) at layers {12, 16}. Remove the
-   rank-1 shared subspace U₀ and store a low-rank basis U_t (90% energy,
-   r_t ≤ 16), the anchor μ_t^Δ, and the clean-context state μ_t^+.
-   The dictionary is under 30 MB.
-2. **Extract a signature (once per task).** From k = 4 demonstrations,
-   hold out each input in turn and present the rest in six reshuffled
-   orders. This yields per-demonstration contrasts z_j and the signature
-   z = mean_j z_j.
-3. **Sparse coding.** Rank-weighted group LASSO
+**What changes across columns?** Matched z-only uses the demonstration direction
+with the dictionary's norm scaling. CASS turns on the subspace correction.
+The optional self-check chooses between CASS and four-shot prompting once per task
+and demonstration draw. It selects ICL-4 for 36% of LOTO32 runs, 28% of LOTO20,
+33% of Novel15 and 30% of Compound10. The last column uses ICL-4 on every query.
 
-   $$\hat c=\arg\min_c \tfrac12\Big\lVert z-\sum_t U_t c_t\Big\rVert_2^2+\lambda\sum_t\sqrt{r_t}\,\lVert c_t\rVert_2$$
+**Which tasks are unseen?** LOTO32 holds each of the 32 library tasks out in turn.
+LOTO20 is the subset that excludes the 12 tasks used to choose model settings.
+Novel15 contains tasks outside the library. Compound10 combines two known transformations.
+This gives 57 distinct tasks. For a supplementary comparison, we pool the 45 tasks
+outside development (LOTO20, Novel15 and Compound10) and weight them equally.
+With routing off, mean accuracy rises from **52.57% to 57.06%**, a gain of **4.49 points
+[1.90, 7.22]**. The correction helps 29 tasks, ties on 5 and hurts 11.
+The earlier product gate scored 0.700 on the 12 development tasks, compared with
+0.687 for alignment alone. Both were evaluated on all suites. The
+[experiment guide](optimization/README.md) separates these runs and new draws.
 
-   solved by block coordinate descent along a 20-point λ path, with at most
-   s_max = 5 active skills (milliseconds on CPU). It outputs the support Ŝ,
-   the weights w_t, and the residual ρ.
-4. **Contextual steering operator.** At the last prompt token of each
-   injection layer,
+With [three new demonstration draws](optimization/2026-12-cycle2/llama31-8b.csv)
+on the same 45 tasks and test queries, mean accuracy rises from 52.46% to 56.16%.
+The gain is **3.70 points [1.51, 6.07]** over the matched control and
+**1.76 points [0.23, 3.31]** over the product gate.
 
-   $$F(h)=b+\alpha\,P_{\hat S}\big(\mu^+-b\big),\qquad b=h+\gamma d$$
+<details>
+<summary><strong>Scoring, statistical tests and the oracle reference</strong></summary>
 
-   where d is the signature rescaled to the selected anchors' norm and
-   γ = 1.5. The gain α = a·g is the product of an *agreement gate* (how much
-   the demonstrations disagree) and an *alignment gate* (whether the code
-   points along z). The demonstrations' component outside the selected span is
-   always kept.
-5. **Residual routing.** ρ is known before serving any query. Tasks with
-   ρ > 0.7 can be routed to 4-shot ICL.
+We use three demonstration draws (seeds 20, 21 and 22) and up to 50 test queries per task.
+The [scorer](src/cass/evaluate.py) compares the first answer line with the target,
+using as many words as the target contains. It strips punctuation and preserves case
+for compound tasks. Decoding is greedy with a limit of eight new tokens.
 
-Two propositions (in the paper) give weighted support-recovery conditions for
-the group LASSO and show that the operator is non-expansive, with an additive
-perturbation bound for the injected state.
+We average seeds within each task and give each task equal weight. Gains use unrounded
+scores. The intervals come from 50,000 paired bootstrap draws over tasks. The two-sided
+p-values are 0.2679, 0.0816, 0.0092 and 0.0328 in table order.
 
-## Main results
+The own-task oracle has access to a steering vector mined from the target task itself.
+CASS recovers a median **96%, 94%, 98% and 99%** of this reference across the four suites.
+We compute a ratio for each task with oracle accuracy of at least 0.10 and then take the median.
+These percentages measure recovery relative to oracle steering. The table above reports absolute accuracy.
 
-Llama-3.1-8B-Instruct, k = 4, seeds 20/21/22 with fresh demonstrations.
-The design was frozen on 12 development targets; **LOTO20** excludes them.
-Accuracy is first-words exact match (case-sensitive on compounds).
-"Recovery" is the median per-task accuracy relative to own-task oracle steering.
+</details>
 
-| group | method | prompt | LOTO32 | LOTO20 | Novel15 | Compound10 | recovery (L32/L20/N15/C10) |
-|---|---|---|---|---|---|---|---|
-| prompting | zero-shot | 0 | 0.054 | 0.070 | 0.049 | 0.000 | – |
-| | ICL-1 | 1 | 0.553 | 0.479 | 0.616 | 0.305 | – |
-| | ICL-4 | 4 | 0.726 | 0.646 | 0.848 | 0.557 | – |
-| library only | naive average | 0 | 0.059 | 0.079 | 0.049 | 0.000 | 0.01 / 0.02 / 0.00 / 0.00 |
-| | nearest-skill retrieval | 0 | 0.203 | 0.226 | 0.210 | 0.105 | 0.15 / 0.30 / 0.08 / 0.00 |
-| | reconstruction only | 0 | 0.264 | 0.265 | 0.222 | 0.246 | 0.39 / 0.36 / 0.19 / 0.11 |
-| demonstrations | ICV top-PC | 0 | 0.561 | 0.485 | 0.630 | 0.455 | 0.91 / 0.90 / 0.95 / 0.90 |
-| | task-vector replacement | 0 | 0.539 | 0.507 | 0.659 | 0.457 | 0.86 / 0.86 / 0.96 / 0.86 |
-| | dictionary-free (tuned, 552 configs) | 0 | 0.519 | 0.437 | 0.590 | 0.299 | 0.84 / 0.81 / 0.88 / 0.40 |
-| original submission | steering only | 0 | 0.389 | 0.313 | 0.377 | 0.144 | 0.67 / 0.65 / 0.43 / 0.09 |
-| ours | z-only (α = 0) | 0 | 0.564 | 0.487 | 0.629 | 0.454 | 0.91 / 0.88 / 0.95 / 0.89 |
-| | **CASS** | **0** | **0.576** | **0.502** | **0.655** | **0.469** | **0.94 / 0.97 / 0.97 / 0.92** |
-| | CASS + routing (ρ > 0.7) | mixed | 0.605 | 0.508 | 0.788 | 0.477 | ICL share 0.25 / 0.15 / 0.60 / 0.20 |
-| reference | own-task oracle | 0 | 0.655 | 0.592 | 0.671 | 0.534 | 1 |
+### Can the four examples choose a better update?
 
-<p align="center">
-  <img src="figures/fig4_results.png" width="55%"
-       alt="Per-task accuracy between zero-shot and ICL-4, and suite means">
-</p>
+Yes. The [steering command](scripts/27_contextual_steer.py) now defaults to
+`--variant auto`. Each example takes a turn as the validation case. CASS uses
+the other three to build the update and scores the omitted answer. It selects
+the gain, reference and shared coordinate once, then rebuilds the update on all
+four examples. Queries still contain no demonstrations.
 
-<sub><b>Figure 4.</b> (a) Per-task accuracy: the blue segment joins zero-shot and
-ICL-4, pink dots are CASS, open circles are the original steering method.
-(b) Suite means for the tuned dictionary-free baseline, z-only, and CASS,
-alongside zero-shot and prompting references.</sub>
+| Model | Fixed CASS | Calibrated z-only | Calibrated CASS | Gain over fixed CASS in points [95% CI] |
+|:--|--:|--:|--:|--:|
+| Llama-3.1-8B-Instruct | 56.75% | 55.43% | **58.31%** | +1.57 [0.12, 3.04] |
+| Qwen2.5-7B (base) | 41.66% | 45.68% | **46.20%** | +4.54 [2.36, 6.98] |
+| Mistral-7B-Instruct-v0.3 | 36.96% | 45.59% | **47.03%** | +10.07 [6.43, 14.15] |
 
-**Highlights**
+This [follow-up](optimization/2026-12-operator/README.md) reuses the 45 tasks and
+queries above with new demonstration seeds 51–53. Every arm steers every query.
+The three-model mean gain is **5.39 points [3.74, 7.18]** over the fixed update and
+**1.61 [0.91, 2.36]** over independently calibrated z-only. Task bootstrap samples
+are shared across models. Differences use unrounded scores.
 
-- **Oracle-level steering without demonstrations in the prompt:** median
-  recovery 0.92–0.97 across suites; 18.7–32.6 points above the original
-  submission's steering.
-- **The correction is measured, not assumed:** with extraction and scaling
-  fixed, the dictionary correction adds +1.23 / +1.50 / +2.65 / +1.50 points
-  (LOTO32 / LOTO20 / Novel15 / Compound10). All paired 95% intervals exclude
-  zero in confirmation. CASS is +5.72 (LOTO32) and +17.09 (Compound10) points
-  over the independently tuned dictionary-free baseline.
-- **Shared-direction removal matters most:** r₀ = 0 costs 0.083 on LOTO32,
-  a random rank-1 direction is equally bad, and r₀ ≥ 4 hurts.
-- **The dictionary keeps multi-layer injection coherent:** its gain is 0 at a
-  single layer, +0.014–0.024 at {12, 16}, and +0.034–0.048 at three layers.
-- **The selected skills matter:** on compounds, swapping the support for
-  wrong skills matched in rank, size, and coherence costs 2.9 points
-  (95% CI [1.4, 4.3]). Constituent recall stays at 0.883 with 224 added
-  distractor skills.
-- **Cost:** adaptation is about 2,022 prompt tokens once per task, and
-  serving uses 9.2 instead of 52.1 prompt tokens per query, so CASS breaks
-  even after about **47 queries per task**. One-time adaptation takes
-  0.17–0.41 s on an RTX 5090.
+On these 45 Llama tasks, calibration raises setup from 1,014 to 2,198 input tokens.
+The prompt averages 9.0 tokens against 51.2 for ICL-4. About 52 steered queries cover
+the calibrated setup, compared with about 24 for `--variant cass`. The fixed update
+is still used for the main results and routing experiments.
 
-<p align="center">
-  <img src="figures/fig5_compound.png" width="100%"
-       alt="Compound-task skill selection and accuracy with 32 vs 256 skills">
-</p>
+### When does steering save prompt tokens?
 
-<sub><b>Figure 5.</b> (a) For each compound task, the skills selected across seeds.
-Pink links go to true constituents and blue links to other skills; bubble
-area is constituent recall. (b) Per-task accuracy with the 32-skill bank vs a
-256-skill bank. Points near the diagonal mean bank size barely matters.</sub>
+A steered query averages **9.2 prompt tokens**, compared with **52.1** for ICL-4.
+Four-example adaptation uses 24 prompted inputs and four bare queries, about 1,029
+input tokens once per task. The cached check adds 202 tokens.
 
-<p align="center">
-  <img src="figures/fig6_hidden_states.png" width="55%"
-       alt="Layer-24 hidden states: CASS moves zero-shot states toward ICL-4">
-</p>
+| Serving policy | Approximate queries per task to break even against ICL-4 |
+|:--|--:|
+| Always steer | 24 |
+| Use the cached check and steer this task | 29 |
+| Rebuild signatures for a strict check and steer this task | 46 |
+| Cached check across LOTO32, including tasks routed to ICL-4 | 47 |
+| Strict check across LOTO32, including tasks routed to ICL-4 | 89 |
 
-<sub><b>Figure 6.</b> Hidden-state effect at layer 24, eight layers past the last
-injection, on the 25 novel and compound tasks. (a) CASS moves each task's
-zero-shot states toward its own ICL-4 position. (b) Per-task progress along
-the zero-shot → ICL-4 shift: CASS gets closer than the original steering on
-almost every task.</sub>
+The first three rows use average prompt lengths across all 57 tasks. The last two
+sum the setup cost of every LOTO32 task and count savings only on steered queries.
+On LOTO32, rebuilding signatures changes accuracy from 0.676 to 0.703 and the
+share of tasks sent to ICL-4 from 36% to 44%.
+These are [input-token estimates](optimization/2026-11-v2/token_costs.json). With prefix caching, measured latency was comparable
+to ICL-4. The best-supported use case is a repeated short mapping such as inflection,
+label translation or entity lookup.
 
-### Ablations, sensitivity and transfer
+## Check the numbers
 
-| ablation (LOTO32 / Novel15) | accuracy |
-|---|---|
-| CASS (ablation run) | 0.575 / 0.655 |
-| projection only (γ = 0) | 0.092 / 0.061 |
-| no shared-direction removal (r₀ = 0) | 0.492 / 0.535 |
-| random rank-1 removal | 0.491 / 0.536 |
-| r₀ = 8 | 0.354 / 0.326 |
-| OMP / simplex / least-squares solver | 0.574 / 0.575 / 0.567 (LOTO32) |
-
-| k (demonstrations) | 1 | 2 | 4 | 8 |
-|---|---|---|---|---|
-| CASS, LOTO32 | 0.279 | 0.457 | **0.576** | 0.621 |
-| ICL-k, LOTO32 | 0.553 | 0.650 | 0.726 | 0.752 |
-| prompt tokens to break even | 23 | 23 | 47 | 95 |
-
-**Cross-model.** With only a per-model layer-pair choice, CASS reaches 0.376
-on Qwen3-4B (oracle 0.405), 0.436 on Qwen3-8B (0.416) and 0.381 on
-Llama-3.2-3B (0.431). On high-headroom tasks the mean correction gain is
-+1.5 points over 52 model–task pairs (95% CI [−0.2, 3.0]).
-
-<p align="center">
-  <img src="figures/figA_cross_model.png" width="48%" alt="Cross-model transfer">
-  <img src="figures/figA_ablation_intervals.png" width="48%" alt="Paired ablation intervals">
-</p>
-
-<sub><b>Left:</b> each row spans zero-shot to ICL-4. Open circles are z-only,
-pink dots CASS, and diamonds the own-task oracle. <b>Right:</b> paired accuracy
-differences of every ablation against CASS (bar: mean over tasks, line: 95%
-bootstrap interval).</sub>
-
-## Limitations
-
-Best supported for recurring **short mappings** (translation, inflection,
-entity lookup, formatting). On six multi-word tasks, CASS and the oracle both
-reach 0.108 exact match vs 0.722 for ICL-4. The layer pair and gain are chosen
-once per model on development tasks. The residual measures dictionary
-coverage, and its value for routing depends on the task distribution.
-Absolute accuracy trails ICL-4 by 8.8–19.3 points: CASS is a cost–quality tier
-below prompting, not a replacement.
-
-## Repository layout
-
-```
-figures/      README figures, rendered from the paper's vector figures
-assets/       README banner; cass-overview/ sources for Figure 1
-src/cass/     library: tasks, models (hooked LM), extract, dictionary,
-              solver (group LASSO), steer, pipeline, compound, zcache, evaluate
-scripts/      original-submission pipeline 01–20 and the figure scripts 22–25
-optimization/ revised-method experiments (dated; see optimization/README.md)
-  2026-09-27-night/       frozen operator code and confirmation ledgers
-  2026-10-09-*/           confirmation, layer controls, neural-basis ablations
-  2026-11-v2/             main table, ablations, k / layer sweeps, Qwen3-4B
-  2026-11-round2/         library-size sweep, Qwen3-8B, Llama-3.2-3B, multi-token
-rebuttal/     evidence reports from the first review cycle
-results/      per-model CSVs/JSON of the original pipeline
-third_party/  Todd et al. function_vectors task data (not versioned)
-```
-
-## Reproducing
-
-**Setup.** Python 3.10, PyTorch ≥ 2.8, transformers 4.57, one 24–32 GB GPU.
-Model weights are loaded locally (`src/cass/config.py`, `CASS_MODELS_DIR`,
-`HF_HUB_OFFLINE=1`). Task data comes from the Todd et al. `function_vectors`
-repository in `third_party/`. An OpenAI-compatible endpoint in `.env` (see
-`.env.example`) is needed **only** to synthesize the novel tasks and for the
-failure judge. The method itself never calls an API.
-
-**1. Data, activations and original pipeline** (`scripts/01`–`20`, each step
-resumable and reading `results/<model>/`):
+From a fresh checkout, the following commands reproduce the table statistics and the
+compound support comparison on CPU. They use the included
+[per-seed scores](optimization/2026-11-round4/scores.csv) and
+[support scores](optimization/2026-11-round5/support_scores.csv).
+You can run these checks without model weights, task downloads or API credentials.
 
 ```bash
-python scripts/01_extract_and_baselines.py llama31-8b   # activations + ZS/ICL baselines
-python scripts/03_build_dictionary.py      llama31-8b   # dictionary + diagnostics
-python scripts/07_synthesize_tasks.py                   # Novel15 task data (API, data only)
-# 04–17: experiments of the original submission (kept for the comparison rows)
+python -m pip install numpy pandas
+python scripts/26_report.py
+python optimization/2026-11-round5/round5_analyze.py support_snapshot
+python optimization/2026-12-cycle2/analyze.py
+python optimization/2026-12-operator/evaluate_calibration.py
 ```
 
-**2. Revised method (paper tables)**, run from the dated directories. Each
-group writes a resumable JSONL ledger:
+The first command after installation prints suite means, routing shares, oracle recovery
+and paired intervals. The second checks how the choice of skills affects compound tasks.
+The third checks the new draws, strict routing, extra tasks and model comparisons.
+The fourth verifies per-task choices and recomputes paired intervals for calibration.
+The [experiment guide](optimization/README.md) maps each score to its source and explains
+how to rebuild the summaries from local predictions.
+
+## How CASS works
+
+### 1. Mine skills once per model
+
+For each known task, compare 100 pairs of prompts. Each pair asks the same question
+with ten demonstrations and with none. All 496 pairs of task anchors initially have
+positive cosine similarity. Removing one shared direction at each layer reveals
+which tasks are related. Median similarity falls from 0.64 to 0.25 within families
+and from 0.46 to −0.17 across families.
+
+<p align="center">
+  <img src="figures/fig2_skills.png" width="100%" alt="Map of mined vectors with unseen tasks beside related skills, similarity of each vector to its own and the nearest other skill, and pairwise skill similarity before and after removing the shared direction.">
+</p>
+
+Diamonds in panel (a) are four-example signatures of the 25 novel and compound tasks.
+Many land beside related skills.
+
+Each dictionary entry stores a low-rank basis, a mean contrast (the anchor), and a
+reference state from prompts with demonstrations. We keep the fewest singular
+directions needed to capture 90% of the contrast energy, capped at 16 per layer.
+
+### 2. Identify the relevant skills from four examples
+
+Take each input in turn and compare its hidden state with and without the other three
+examples. Average over six shuffled orders, remove the shared direction and stack
+the layer signatures into $z$. A [rank-weighted group LASSO](optimization/2026-09-27-night/fast_solver.py)
+selects up to five skills. Their bases define a joint projector $P$, and their weights
+give a reference state $\mu^+$ and an anchor $\mu^\Delta$.
+
+### 3. Apply the correction at prefill
+
+The fixed update rescales $z$ to the weighted mean anchor norm to obtain $d$. On Llama-3.1-8B,
+it updates the last prompt token at layers 12 and 16.
+
+$$
+b = h + 1.5d, \qquad
+h' = b + \alpha P(\mu^+ - b), \qquad
+\alpha = \max(0, \cos(z, \mu^\Delta)).
+$$
+
+The first step carries the new task's direction. The second moves the state toward
+the reference within the selected span. Components outside that span stay intact.
+
+<p align="center">
+  <img src="figures/fig5_hidden_states.png" width="100%" alt="Hidden states of all tasks, one compound task inside and outside the selected span, and progress and drift relative to four-shot prompting.">
+</p>
+
+Eight layers after the last edit, CASS drifts less than matched z-only (median 0.54
+against 0.67) and makes slightly less progress toward ICL-4 (0.66 against 0.74).
+The net effect brings states closer to ICL-4 on 55 of 57 tasks.
+
+The [operator](optimization/2026-11-round4/round4_gpu.py) runs during prompt processing,
+and decoding proceeds without further injections.
+
+The [calibrated update](src/cass/self_calibration.py) selects a step multiplier of
+1, 1.5 or 2. It can replace the reference by $\mu^+-\mu^\Delta+d$ and restore
+the shared coordinate to the mean observed on the prompted examples. This last
+operation can change a coordinate outside the skill span. All selection happens
+before the first serving query.
+
+### 4. Optionally check whether to use prompting
+
+For each demonstration, CASS compares steering with three-shot prompting on that input.
+It reuses the other three cached signatures for the steering check. If prompting answers
+more of the four examples correctly, all queries for that task use ICL-4. Ties go to steering.
+Each cached signature was computed with the example being scored in its context.
+The [strict check](optimization/2026-12-cycle2/strict_check.py) rebuilds all three signatures
+without that pair. Both policies keep test queries separate.
+
+## What does the dictionary contribute?
+
+| Question | Evidence on Llama-3.1-8B |
+|:--|:--|
+| Does removing the shared direction help? | Novel15 accuracy rises from 0.630 to **0.683**. Removing a random direction gives 0.628. |
+| Can the dictionary supply the whole steering direction? | On LOTO32, reconstruction alone scores 0.264, the matched demonstration direction scores 0.563, and CASS scores **0.584**. |
+| Does skill selection affect the output? | On the eight compounds with matched controls, accuracy is **0.600** with inferred skills and **0.161** with incorrect skills matched for rank, count and coherence. |
+
+The sparse code selects both known constituents in **23 of 30** compound task and seed
+combinations. Across all ten tasks, inferred support scores 0.497, forcing the two named
+constituents scores 0.461, and random pairs score 0.446. The eight-task intervention
+changes only the reference term, holding the projected demonstration step and gate
+fixed. The ten-task comparison against z-only measures
+the added value of the correction.
+
+<details>
+<summary><strong>Per-task results, ablations and model transfer</strong></summary>
+
+<p align="center">
+  <img src="figures/fig3_results.png" width="48%" alt="CASS against matched z-only on each task, followed by suite averages.">
+  <img src="figures/fig4_compound.png" width="48%" alt="Share of code weight on the base, modifier and other skills for compound tasks, and accuracy as the library grows to 256 skills.">
+</p>
+
+<p align="center">
+  <img src="figures/figA_ablation_intervals.png" width="48%" alt="Accuracy change for each ablation relative to CASS.">
+  <img src="figures/figA_cross_model.png" width="48%" alt="Fixed and calibrated updates with and without the dictionary correction across language models.">
+</p>
+
+The demonstration direction transfers to Qwen3-4B, Qwen3-8B and Llama-3.2-3B.
+With the correction scale chosen on development tasks, the additional gains on their
+held-out suites are about one point or less. See the
+[per-model results](optimization/2026-11-round5/xmodel_final.json).
+
+Two [additional checkpoints](optimization/2026-12-cycle2/README.md) use the same
+45 non-development tasks. Changing the layer pair raises Qwen2.5-7B's z-only
+accuracy from 0.115 to 0.401. The calibrated correction adds 0.52 points and 0.84
+on new draws. On Mistral-7B-Instruct-v0.3 the changes are 0.00 and 0.20 points.
+The 12 [additional tasks](optimization/2026-12-cycle2/applications.csv) use separate
+metrics for short mappings, classification and entity extraction.
+
+On [six multi-word tasks](optimization/2026-11-round2/multitoken.csv), the first-round
+operator scores 0.108 exact match and ICL-4 scores 0.722.
+
+</details>
+
+## Run the experiments
+
+Run these commands from the repository root in a Python 3.10 environment.
+Generation uses a CUDA GPU with BF16 support and a local copy of Llama-3.1-8B-Instruct.
+The [model configuration](src/cass/config.py) looks for
+`$CASS_MODELS_DIR/Llama-3.1-8B-Instruct/`. The default parent directory is `~/models`.
 
 ```bash
-cd optimization/2026-11-v2
-python mine_llama.py                          # null-contrast activations, k ∈ {1,2,4,8} signatures
-python run_llama.py e1                        # Table 2 rows (baselines, z-only, CASS, oracle)
-for g in e2misc shared layers kcurve; do python run_llama.py $g; done   # Tables 3–4
-python e3_models.py qwen3-4b                  # cross-model (layer pair chosen on dev tasks)
-python token_costs.py                         # prompt-token accounting
-python analyze_v2.py                          # -> analysis_v2.json, RESULTS_tables.md
-
-cd ../2026-11-round2
-python e3_round2.py qwen3-8b                  # also: llama32-3b-it
-python libsize.py                             # library-size sweep
-python make_multitoken_data.py && python multitoken.py
-python analyze_round2.py
+python -m pip install "torch==2.8.*" "transformers==4.57.*" numpy pandas scipy
+export CASS_MODELS_DIR="$HOME/models"
+export HF_HUB_OFFLINE=1
 ```
 
-**3. Figures** (CPU only; `paper/` is a local, unversioned directory):
+The 32 library tasks use the dataset from Todd et al.'s
+[Function Vectors](https://github.com/ericwtodd/function_vectors).
+For a new checkout, place the dataset at the revision used in our experiments.
 
 ```bash
-python scripts/22_fig_cache.py && python scripts/24_geometry_cache.py   # figure caches
-python scripts/23_figs.py                  # paper/figures/*.pdf (all, or by name)
-python scripts/25_readme_figures.py        # README PNGs in figures/
+git clone https://github.com/ericwtodd/function_vectors.git third_party/function_vectors
+git -C third_party/function_vectors checkout fb9eac7b6dc707ea1475a717379916007fe448d5
 ```
 
-Accuracies are task means over seeds 20/21/22. Intervals are paired task
-bootstraps with 50,000 draws. Raw generation ledgers (`*.jsonl`) and activation
-caches are kept in the artifact archive rather than in Git, so every number can
-be re-scored offline.
+The [15 novel tasks](data/synthetic/) are included. The
+[10 compound tasks](src/cass/compound.py) are built from the library data.
+No synthesis API is needed to run the evaluation.
+
+```bash
+# Mine the activation dictionary inputs and cache demonstration signatures.
+python optimization/2026-11-v2/mine_llama.py
+
+# Select one update from four examples and reuse it for these queries.
+python scripts/27_contextual_steer.py --task country-capital --query France --query Japan
+
+# Evaluate CASS and its matched control, then run the self-check and ICL-4.
+python optimization/2026-11-round4/round4_gpu.py confirm
+python optimization/2026-11-round4/round4_gpu.py route
+python scripts/26_report.py --from-ledgers
+```
+
+The runners resume by task, seed and configuration. A new run writes local predictions
+and leaves the published scores intact. To rerun the compound intervention, layer sweeps
+or other model families, follow the [experiment guide](optimization/README.md).
+
+## Repository map
+
+| Path | Contents |
+|:--|:--|
+| [src/cass/](src/cass/) | Task splits, model hooks, dictionaries, sparse solvers and answer scoring |
+| [optimization/](optimization/) | Experiment drivers, paired analyses and per-task scores for the revised method |
+| [scripts/](scripts/) | Original pipeline (01–20), figure tools (22–25) and the results report (26) |
+| [assets/cass-overview/](assets/cass-overview/) | Editable diagram source, measured anchor similarities and the worked example |
+| [figures/](figures/) | Figures rendered from the paper |
+| [results/](results/) | Archived results from the original pipeline |
+
+The manuscript and response letter are kept outside the public repository during double-blind review.

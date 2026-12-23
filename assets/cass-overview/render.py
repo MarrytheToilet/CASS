@@ -2,7 +2,7 @@
 
 anchor-cosines.csv contains the 496 Llama-3.1-8B task pairs at layers 12 and
 16 (scripts/24_geometry_cache.py). compound-case.json records the archived
-four-demonstration fit and the two factors of its gate.
+four-demonstration fit. The current operator uses its anchor alignment as the gate.
 """
 import argparse
 import csv
@@ -120,7 +120,7 @@ def render_panels(out):
 
     case = json.loads((SOURCE / "compound-case.json").read_text())
     weights = case["weights"]
-    alpha = case["disagreement"] * case["alignment"]
+    alpha = case["alignment"]
     assert np.isclose(sum(weights.values()), 1)
     support_figure(order, families, weights, out / "support.pdf")
     for prefix, task in (("past", "present-past"), ("cap", "capitalize")):

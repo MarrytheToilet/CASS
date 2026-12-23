@@ -1,37 +1,47 @@
 {
  "1": {
-  "icl_prompt_tokens": 19.99619883040936,
-  "zero_shot_prompt_tokens": 9.200877192982455,
-  "extra_tokens_per_query_icl": 10.795321637426904,
-  "cass_one_time_extraction_tokens": 246.21637426900585,
-  "break_even_queries": 22.807692307692303
+  "icl_prompt_tokens": 19.996198830409355,
+  "zero_shot_prompt_tokens": 9.20087719298245,
+  "extra_tokens_per_query_icl": 10.795321637426905,
+  "cass_one_time_extraction_tokens": 129.4093567251462,
+  "break_even_queries": 11.987540628385695
  },
  "2": {
-  "icl_prompt_tokens": 30.75058479532164,
-  "zero_shot_prompt_tokens": 9.200877192982455,
-  "extra_tokens_per_query_icl": 21.549707602339183,
-  "cass_one_time_extraction_tokens": 492.63157894736844,
-  "break_even_queries": 22.860244233378562
+  "icl_prompt_tokens": 30.750584795321643,
+  "zero_shot_prompt_tokens": 9.20087719298245,
+  "extra_tokens_per_query_icl": 21.549707602339193,
+  "cass_one_time_extraction_tokens": 258.7368421052632,
+  "break_even_queries": 12.006512890094974
  },
  "4": {
-  "icl_prompt_tokens": 52.09561403508772,
-  "zero_shot_prompt_tokens": 9.200877192982455,
-  "extra_tokens_per_query_icl": 42.89473684210527,
-  "cass_one_time_extraction_tokens": 2021.9415204678362,
-  "break_even_queries": 47.13728698023176
+  "icl_prompt_tokens": 52.095614035087756,
+  "zero_shot_prompt_tokens": 9.20087719298245,
+  "extra_tokens_per_query_icl": 42.8947368421053,
+  "cass_one_time_extraction_tokens": 1029.345029239766,
+  "break_even_queries": 23.997000681663234,
+  "cached_check_tokens": 202.1812865497076,
+  "strict_additional_tokens": 735.2280701754386,
+  "with_cached_check": 28.710429447852736,
+  "with_strict_check": 45.85071574642122,
+  "loto32_routed_setup": 1383.0625,
+  "loto32_routed_saving": 29.322916666666668,
+  "loto32_routed_break_even": 47.16660746003552,
+  "loto32_strict_setup": 2209.25,
+  "loto32_strict_saving": 24.729166666666668,
+  "loto32_strict_break_even": 89.33782645324347
  },
  "8": {
-  "icl_prompt_tokens": 95.24181286549707,
-  "zero_shot_prompt_tokens": 9.200877192982455,
-  "extra_tokens_per_query_icl": 86.0409356725146,
-  "cass_one_time_extraction_tokens": 8185.713450292397,
-  "break_even_queries": 95.1374294841297
+  "icl_prompt_tokens": 95.2418128654971,
+  "zero_shot_prompt_tokens": 9.20087719298245,
+  "extra_tokens_per_query_icl": 86.04093567251465,
+  "cass_one_time_extraction_tokens": 4129.713450292397,
+  "break_even_queries": 47.99707741453135
  },
  "10": {
-  "icl_prompt_tokens": 116.75058479532163,
-  "zero_shot_prompt_tokens": 9.200877192982455,
+  "icl_prompt_tokens": 116.75058479532161,
+  "zero_shot_prompt_tokens": 9.20087719298245,
   "extra_tokens_per_query_icl": 107.54970760233917,
-  "cass_one_time_extraction_tokens": 12812.43274853801,
-  "break_even_queries": 119.13033549018542
+  "cass_one_time_extraction_tokens": 6452.25730994152,
+  "break_even_queries": 59.99325757163831
  }
 }

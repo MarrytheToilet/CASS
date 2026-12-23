@@ -1,6 +1,6 @@
 """Export the paper figures (paper/figures/*.pdf) as README PNGs in figures/.
 
-    python scripts/25_readme_figures.py
+    python scripts/25_readme_figures.py [cass-overview skills results ...]
 
 Rasterizes each vector figure with pdftocairo so the README always shows exactly
 what the paper shows. Full-width figures are rendered 2400 px wide, single-column
@@ -18,13 +18,12 @@ DST = ROOT / "figures"
 # paper figure -> (README file name, width in px)
 FIGURES = {
     "cass-overview": ("fig1_overview", 2400),
-    "discovery": ("fig2_shared_direction", 1400),
-    "atlas": ("fig3_skill_atlas", 2400),
-    "results": ("fig4_results", 1400),
-    "compound": ("fig5_compound", 2400),
-    "steering": ("fig6_hidden_states", 1400),
+    "skills": ("fig2_skills", 2400),
+    "results": ("fig3_results", 1400),
+    "compound": ("fig4_compound", 1400),
+    "states": ("fig5_hidden_states", 2400),
     "ablation": ("figA_ablation_intervals", 1400),
-    "xmodel": ("figA_cross_model", 1400),
+    "models": ("figA_cross_model", 1400),
 }
 
 
@@ -32,7 +31,12 @@ def main():
     if shutil.which("pdftocairo") is None:
         sys.exit("pdftocairo (poppler-utils) is required")
     DST.mkdir(exist_ok=True)
-    for src, (dst, width) in FIGURES.items():
+    selected = sys.argv[1:] or list(FIGURES)
+    unknown = set(selected) - FIGURES.keys()
+    if unknown:
+        sys.exit(f"Unknown figures {sorted(unknown)}. Choose from {list(FIGURES)}")
+    for src in selected:
+        dst, width = FIGURES[src]
         pdf = SRC / f"{src}.pdf"
         subprocess.run(["pdftocairo", "-q", "-png", "-singlefile", "-scale-to-x", str(width),
                         "-scale-to-y", "-1", str(pdf), str(DST / dst)], check=True)

@@ -1,0 +1,139 @@
+{
+ "per_task": {
+  "country-capital": {
+   "mine_seconds": 1.5066895484924316,
+   "mine_prompt_tokens": 11518
+  },
+  "country-currency": {
+   "mine_seconds": 1.2840116024017334,
+   "mine_prompt_tokens": 14013
+  },
+  "landmark-country": {
+   "mine_seconds": 1.216364860534668,
+   "mine_prompt_tokens": 13021
+  },
+  "park-country": {
+   "mine_seconds": 1.3388917446136475,
+   "mine_prompt_tokens": 15403
+  },
+  "person-occupation": {
+   "mine_seconds": 1.2188794612884521,
+   "mine_prompt_tokens": 12893
+  },
+  "person-sport": {
+   "mine_seconds": 1.1442594528198242,
+   "mine_prompt_tokens": 12242
+  },
+  "person-instrument": {
+   "mine_seconds": 1.1566753387451172,
+   "mine_prompt_tokens": 12452
+  },
+  "product-company": {
+   "mine_seconds": 1.1542766094207764,
+   "mine_prompt_tokens": 12140
+  },
+  "antonym": {
+   "mine_seconds": 0.8998575210571289,
+   "mine_prompt_tokens": 9632
+  },
+  "synonym": {
+   "mine_seconds": 0.8867955207824707,
+   "mine_prompt_tokens": 9593
+  },
+  "present-past": {
+   "mine_seconds": 0.8667552471160889,
+   "mine_prompt_tokens": 9428
+  },
+  "singular-plural": {
+   "mine_seconds": 0.9283576011657715,
+   "mine_prompt_tokens": 10052
+  },
+  "capitalize": {
+   "mine_seconds": 0.9679019451141357,
+   "mine_prompt_tokens": 10270
+  },
+  "capitalize-first-letter": {
+   "mine_seconds": 0.9073324203491211,
+   "mine_prompt_tokens": 9726
+  },
+  "capitalize-last-letter": {
+   "mine_seconds": 0.9046282768249512,
+   "mine_prompt_tokens": 9787
+  },
+  "lowercase-first-letter": {
+   "mine_seconds": 1.0643155574798584,
+   "mine_prompt_tokens": 11113
+  },
+  "english-french": {
+   "mine_seconds": 1.0463275909423828,
+   "mine_prompt_tokens": 10722
+  },
+  "english-german": {
+   "mine_seconds": 1.0749366283416748,
+   "mine_prompt_tokens": 11009
+  },
+  "english-spanish": {
+   "mine_seconds": 1.0511360168457031,
+   "mine_prompt_tokens": 10656
+  },
+  "next-item": {
+   "mine_seconds": 0.91524338722229,
+   "mine_prompt_tokens": 9912
+  },
+  "prev-item": {
+   "mine_seconds": 0.9122326374053955,
+   "mine_prompt_tokens": 9926
+  },
+  "next-capital-letter": {
+   "mine_seconds": 0.9093225002288818,
+   "mine_prompt_tokens": 9787
+  },
+  "word-length": {
+   "mine_seconds": 1.0069620609283447,
+   "mine_prompt_tokens": 10743
+  },
+  "alphabetically-first": {
+   "mine_seconds": 1.7911226749420166,
+   "mine_prompt_tokens": 21319
+  },
+  "alphabetically-last": {
+   "mine_seconds": 1.7656750679016113,
+   "mine_prompt_tokens": 21147
+  },
+  "choose-first-of-list": {
+   "mine_seconds": 1.7770404815673828,
+   "mine_prompt_tokens": 21330
+  },
+  "choose-last-of-list": {
+   "mine_seconds": 1.7779338359832764,
+   "mine_prompt_tokens": 21252
+  },
+  "choose-middle-of-list": {
+   "mine_seconds": 1.784947395324707,
+   "mine_prompt_tokens": 21223
+  },
+  "animal-from-list": {
+   "mine_seconds": 1.8335247039794922,
+   "mine_prompt_tokens": 21832
+  },
+  "color-from-list": {
+   "mine_seconds": 1.9838404655456543,
+   "mine_prompt_tokens": 22882
+  },
+  "fruit-from-list": {
+   "mine_seconds": 2.093825578689575,
+   "mine_prompt_tokens": 24597
+  },
+  "verb-from-list": {
+   "mine_seconds": 1.725982427597046,
+   "mine_prompt_tokens": 20601
+  }
+ },
+ "build_seconds": 8.62380838394165,
+ "dictionary_fp16_bytes": 8617984,
+ "total_rank": {
+  "12": 489,
+  "16": 499
+ },
+ "gpu": "NVIDIA A800-SXM4-80GB"
+}
