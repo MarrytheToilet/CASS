@@ -1,4 +1,4 @@
-"""Recompute Llama table entries from per-seed scores or local prediction ledgers."""
+"""Legacy two-layer experiments. Use scripts/28_paper.py for ordered CASS."""
 import argparse
 import json
 from pathlib import Path
@@ -97,11 +97,13 @@ def report(df):
     other = tasks[grouped.dev.first() == 0]
     assert len(other) == 45
     d = other.cass - other.z_only
-    print("\nSupplementary pooled comparison (45 non-development tasks, routing off)")
+    print("\nPooled comparison (45 non-development tasks, routing off)")
     print(f"z-only {other.z_only.mean():.4f}, CASS {other.cass.mean():.4f}", bootstrap(d))
     print(f"wins {(d>1e-10).sum()} ties {(d.abs()<=1e-10).sum()} losses {(d< -1e-10).sum()}")
     omit = 100 * (d.sum() - d) / (len(d) - 1)
     print(f"leave-one-task-out means: {omit.min():+.2f} to {omit.max():+.2f} points")
+    if "icv_pc1" in other:
+        print(f"vs ICV top-PC ({other.icv_pc1.mean():.4f})", bootstrap(other.cass - other.icv_pc1))
     if "replace_prefill" in other:
         print("vs replacement", bootstrap(other.cass - other.replace_prefill))
     if "first" in other:

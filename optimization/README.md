@@ -3,11 +3,20 @@
 Start with the [main README](../README.md) for model and data setup.
 All paths and commands below assume the repository root is the working directory.
 
-## Which files reproduce each result?
+The current paper uses [ordered CASS](2026-12-skill-to/paper.md). Start with
+`python scripts/28_paper.py` to regenerate the paired comparisons, manuscript table
+bodies and result figures. See the [score ledger](2026-12-skill-to/paper_stats.json)
+and the [baseline setup](2026-12-baselines/README.md).
+
+## Historical two-layer experiments
+
+The following sections document the previous residual intervention and its figure numbers.
+They do not describe the ordered execution results.
 
 | Result | Experiment | Published data |
 |:--|:--|:--|
 | Main accuracy, matched correction and self-check | [Round 4](2026-11-round4/round4_gpu.py) | [Scores for 57 tasks × 3 seeds](2026-11-round4/scores.csv) |
+| Four-example steering and retrieval baselines | [Protocols and rerun instructions](2026-12-baselines/README.md) | [45 tasks × 3 seeds](2026-12-baselines/scores.csv) and [paired inference times](2026-12-baselines/timings.csv) |
 | Compound support intervention | [Round 5](2026-11-round5/round5_gpu.py) | [Support scores](2026-11-round5/support_scores.csv) and [matching details](2026-11-round5/compsupp_matching.json) |
 | Other models and correction strengths | [Round 5 analysis](2026-11-round5/round5_analyze.py) | [Four models × four suites](2026-11-round5/xmodel_final.json) |
 | Single-layer controls, geometry and mining cost | [Round 3](2026-11-round3/round3_offline.py) | [Analysis](2026-11-round3/round3_results.json) and [timings](2026-11-round3/cost.json) |
@@ -16,10 +25,11 @@ All paths and commands below assume the repository root is the working directory
 | Prompt-token accounting | [Token counter](2026-11-v2/token_costs.py) | [Token counts](2026-11-v2/token_costs.json) |
 | First-round operator, library size and multi-word tasks | [November v2](2026-11-v2/RESULTS_tables.md) and [Round 2](2026-11-round2/RESULTS_tables.md) | [Library size](2026-11-round2/libsize_curve.csv) and [multi-word scores](2026-11-round2/multitoken.csv) |
 
-### Check the published results on CPU
+### Check the earlier results on CPU
 
 ```bash
 python scripts/26_report.py
+python optimization/2026-12-baselines/report.py --timing
 python optimization/2026-12-operator/evaluate_calibration.py
 python optimization/2026-11-round5/round5_analyze.py support_snapshot
 python optimization/2026-12-cycle2/analyze.py
@@ -170,5 +180,5 @@ diff -u optimization/2026-11-round4/scores.csv /tmp/cass-scores.csv
 
 The export refuses to overwrite an existing file. To refresh the tracked support scores
 from a complete Round 5 intervention ledger, run `round5_analyze.py export_support`
-in the Round 5 directory. The [September notes](../rebuttal/2026-09-27-optimized/reproduction_notes.md)
-describe the earlier experiments. Historical server launchers depend on that environment.
+in the Round 5 directory. Historical server launchers depend on the original
+compute environment. For the current study, use the [experiment guide](2026-12-skill-to/paper.md).

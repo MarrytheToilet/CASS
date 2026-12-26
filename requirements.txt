@@ -1,0 +1,5 @@
+# CPU reproduction, including plots (Python 3.10–3.12)
+numpy>=1.26,<3
+pandas>=2.0,<3
+scipy>=1.11,<2
+matplotlib>=3.9,<4

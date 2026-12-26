@@ -11,7 +11,7 @@ HERE=Path(__file__).resolve().parent
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--backup-root',type=Path,default=Path('/home/hanyu/research/CASS-artifacts/2026-10-09/server'))
+    ap.add_argument('--backup-root',type=Path,default=Path(__file__).resolve().parents[3] / Path('CASS-artifacts/2026-10-09/server'))
     ap.add_argument('--available',action='store_true',help='Audit completed downloads while remaining checkpoints transfer.')
     a=ap.parse_args()
     torch.set_num_threads(1)

@@ -1,0 +1,17 @@
+% Variant 1. Unroll the winning pair on the four actual demonstrations.
+\node[sub] at (149.4,12.48){Path selection};
+\node[aux,endtxt] at (223.06,12.63){5 final skills $\times$ 32 = 160 paths};
+\def\toprow{17.31}
+\def\rowstep{5.98}
+\input{pathrows.tex}
+\draw[skill!60,line width=.51pt] (153.4,38.06)--(153.4,39.54)--(219.16,39.54)--(219.16,38.06);
+\foreach \xx/\country/\cty/\initial in {158.1/Mali/Bamako/b,176.81/Benin/Porto-Novo/p,195.52/UK/London/l,214.23/Tajikistan/Dushanbe/d}{
+  \node[sm] at (\xx,42.83){\country};
+  \draw[conn,skill] (\xx,44.56)--(\xx,47.56);
+  \filldraw[card,fill=paperblue,draw=sky] (\xx-8.67,48.01) rectangle ++(17.34,5.56);
+  \node[sm,text=skill] at (\xx,50.74){\cty};
+  \draw[conn,demo] (\xx,53.96)--(\xx,57.05);
+  \filldraw[fill=rose,draw=pink,line width=.52pt] (\xx,60.23) circle (2.71mm);
+  \node[strong,text=demo] at (\xx,60.05){\initial};
+  \pass{\xx+4.61}{60.24}
+}

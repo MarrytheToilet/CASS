@@ -1,0 +1,32 @@
+% Reuse the program on fresh inputs. Both calls use the same frozen model.
+\begin{scope}[shift={(149.38,0)}]
+\divider{0}{73.68}{65.32}
+\node[sub] at (0,69.21){Reuse on new inputs};
+\node[aux,endtxt] at (73.68,69.38){Same frozen model};
+% The two identical stacks share the frozen weights. Only the steering operator changes.
+\newcommand\modelcall[3]{%
+ \begin{scope}[shift={(#1,82.63)}]
+  \node[labeltxt,text=#2] at (0,-7.82){#3};
+  \draw[conn,#2,line width=.8pt,-{Latex[length=1.52mm,width=1.35mm]}] (0,-5.87)--(0,-3.44);
+  \foreach \i in {2,1,0}{
+   \filldraw[fill=cloud,draw=muted!85,rounded corners=.81mm,line width=.5pt]
+      (-5.87,-3.10+.89*\i) rectangle ++(11.74,5.72);}
+  \node[labeltxt] at (1.95,-.20){LLM};
+  \begin{scope}[shift={(-3.53,-.19)}]
+    \foreach \a in {0,60,...,300}{
+      \begin{scope}[rotate=\a]
+        \draw[line cap=round,line join=round,line width=.61pt,draw=skill]
+           (0,0)--(0,1.84) (-.46,1.12)--(0,1.49)--(.46,1.12);
+      \end{scope}}
+  \end{scope}
+ \end{scope}}
+\node[strong,txt] at (0,82.59){\target};
+\draw[flow,skill] (14.25,82.63)--(18.88,82.63);
+\modelcall{25.02}{skill}{Capital city}
+\draw[flow,skill] (31.06,82.63)--(35.08,82.63);
+\node[strong,text=skill] at (41.94,82.6){\capitalAnswer};
+\draw[flow,demo] (48.9,82.63)--(52.81,82.63);
+\modelcall{58.99}{demo}{Lowercase initial}
+\draw[flow,demo] (65.04,82.63)--(69.41,82.63);
+\node[font=\sffamily\bfseries\sizeat{10.25},text=demo] at (71.79,82.25){\finalAnswer};
+\end{scope}

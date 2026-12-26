@@ -1,0 +1,71 @@
+% (b) Show one fold. The other three rotate through the same prediction test.
+\begin{scope}[shift={(70,0)}]
+\node[sub] at (0,13.35){Check direct steering};
+\draw[conn,muted,line width=.59pt,-{Latex[length=1.14mm,width=1.04mm]}]
+ (54.58,12.48) arc[start angle=41,end angle=344,radius=1.31mm];
+\node[endtxt,aux] at (69.1,13.4){Four folds};
+% Prompt pairs from the logged task.
+\filldraw[card,fill=rose,draw=pink] (0,17.33) rectangle (30.67,23.53);
+\filldraw[card,fill=ice,draw=sky] (0,24.82) rectangle (30.67,42.4);
+\foreach \yy in {30.68,36.53}{\draw[cut,draw=sky!55] (1.21,\yy)--(29.44,\yy);}
+\newcommand\example[4]{%
+  \pgfmathsetmacro\ey{#1==1?20.43:27.74+(#1-2)*5.86}
+  \ifnum#1=1\def\ec{demo}\else\def\ec{skill}\fi
+  \node[txt,sm] at (1.15,\ey){#2};
+  \draw[soft,draw=\ec!78] (22.35,\ey)--(25.97,\ey);
+  \node[strong,text=\ec] at (28.01,\ey){#3};}
+\exampleRows
+% Three examples estimate the operator. Only the held-out example checks it.
+\draw[conn,skill] (30.78,33.65)--(34.77,33.65);
+\draw[flow,demo,rounded corners=1.6mm] (30.75,20.43)--(60.47,20.43)--(60.47,26.66);
+\node[sm,text=demo] at (45.37,18.1){Test on one};
+\node[sm,text=muted] at (41.49,26.87){Use three};
+\headbank{41.56}{32.96}{\node[text=deep,tinylabel] at (-.61,.72){Operator};}
+\node[text=skill] at (41.52,39.86){$T_s(D_{-j})$};
+\draw[conn,skill] (47.9,33.65)--(51.42,33.65);
+\filldraw[card,draw=demo!50,fill=demo!4] (51.86,27.2) rectangle (69.13,40.17);
+\node[text=demo,labeltxt] at (60.48,31.05){Check};
+\node at (60.45,36.03){$\ell_j < \log 2$};
+\draw[conn,demo] (60.5,40.32)--(60.5,44.05);
+% A confident operator is used directly. Otherwise we search.
+\fill[cloud,rounded corners=1.2mm] (0,44.33) rectangle (69.15,51.52);
+\node[sm,txt] at (1.45,47.86){$\geq 3$ passes};
+\draw[conn,muted] (15.42,47.92)--(19.61,47.92);
+\node[txt,labeltxt] at (20.81,47.86){Direct};
+\draw[grid,line width=.57pt] (33.3,45.58)--(33.3,50.28);
+\node[sm,txt] at (35.6,47.86){Otherwise};
+\draw[flow,demo] (50.0,47.92)--(54.81,47.92);
+\node[endtxt,labeltxt,text=demo] at (67.31,47.86){Search};
+\draw[flow,demo] (60.56,51.68)--(60.56,54.98);
+\divider{0}{54.8}{53.82}
+\node[sub] at (0,57.73){Retrieve candidates};
+\node[endtxt,sm,text=demo] at (69.16,57.98){Weighted group LASSO};
+% Schematic block dictionary, z approx U*c. Cells denote coefficient groups.
+\begin{scope}[shift={(0,66.7)}]
+  \foreach \i/\v in {0/40,1/70,2/33,3/95,4/61}{
+    \filldraw[fill=demo!\v,draw=white,line width=.15pt] (4.3,-4.61+\i*1.86) rectangle ++(2.22,1.86);}
+  \node[font=\sffamily\sizeat{10.5}] at (10.77,0){$\simeq$};
+  \foreach \i/\x/\ww in {1/15.9/8.63,2/25.55/9.75,N/42.35/8.42}{
+    \filldraw[fill=ice,draw=sky,line width=.39pt,rounded corners=.38mm] (\x,-4.58) rectangle ++(\ww,9.15);
+    \foreach \l in {1,2,3,4,5}{\draw[skill!28,line width=.46pt] (\x+\ww*\l/6,-4.5)--++(0,9.00);}
+    \node[fill=ice,inner xsep=.12mm,inner ysep=.24mm,text=skill] at (\x+.5*\ww,0){$U_{\i}$};
+  }
+  \draw[trace,muted] (15.78,-4.94)--(14.72,-4.94)--(14.72,4.94)--(15.78,4.94) (50.97,-4.94)--(52,-4.94)--(52,4.94)--(50.97,4.94);
+  \node[text=skill] at (38.82,0){$\cdots$};
+  \node at (55.3,0){$\times$};
+  \foreach \i/\co in {0/demo,1/demo!64,2/cloud,3/cloud,4/demo!64,5/demo,6/demo!64,7/cloud}{
+    \filldraw[fill=\co,draw=muted!50,line width=.25pt] (60.1,-4.76+1.2*\i) rectangle ++(3.83,1.02);}
+  \node[sm,txt,text=muted] at (0,7.56){Signature $z$};
+  \node[sm,text=muted] at (33.31,7.56){Skill dictionary};
+  \node[sm,text=muted] at (61.48,7.56){Code $\hat c$};
+\end{scope}
+\foreach \j in {0,...,31}{
+ \filldraw[fill=cloud,draw=grid,line width=.39pt,rounded corners=.18mm]
+    (.02+2.168*\j,78.1) rectangle ++(1.76,3.52);
+}
+\newcommand\activeSkill[2]{\fill[demo,rounded corners=.18mm] (.02+2.168*#1,78.1) rectangle ++(1.76,3.52);}
+\support
+\node[sm,text=muted] at (34.57,85.63){Candidate last steps\quad $\textcolor{demo}{S=\{t:\|\hat c_t\|_2>0\}}$};
+\end{scope}
+\draw[flow,skill,rounded corners=1mm] (58.65,67.32)--(65.07,67.32)--(65.07,57.93)--(69.4,57.93);
+\draw[flow,demo,rounded corners=1.1mm] (139.4,79.94)--(144.19,79.94)--(144.19,13.45)--(148.83,13.45);

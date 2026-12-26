@@ -1,0 +1,23 @@
+{
+  "primary": "skill/wide",
+  "threshold": 3,
+  "compare": ["adaptive", "nodict", "to", "skill/single", "skill/narrow", "cosine/wide", "wrong/wide"],
+  "sensitivity": "skill/loss",
+  "clean_library": {"k": [3,10], "samples_per_skill": 48, "blocked": "casefolded evaluation and fewshot inputs from all suites"},
+  "analysis": "task macro mean over draws; paired task bootstrap, 50000 draws, seed 124",
+  "extra_draws": [71, 72, 73],
+  "extra_tasks": {
+    "landmark-country": "lowercase-first-letter",
+    "park-country": "word-length",
+    "product-company": "capitalize-last-letter",
+    "person-occupation": "capitalize",
+    "person-sport": "word-length",
+    "person-instrument": "capitalize-first-letter",
+    "english-german": "capitalize-last-letter",
+    "english-spanish": "capitalize",
+    "animal-from-list": "capitalize-first-letter",
+    "color-from-list": "capitalize",
+    "fruit-from-list": "word-length",
+    "verb-from-list": "lowercase-first-letter"
+  }
+}

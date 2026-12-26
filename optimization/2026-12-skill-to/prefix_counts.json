@@ -1,0 +1,26 @@
+{
+  "dev": {
+    "cells": 24,
+    "reusable": 24,
+    "original": 45780,
+    "reuse": 26160
+  },
+  "test": {
+    "cells": 135,
+    "reusable": 132,
+    "original": 238068,
+    "reuse": 138762
+  },
+  "fresh": {
+    "cells": 135,
+    "reusable": 132,
+    "original": 239220,
+    "reuse": 139446
+  },
+  "applications": {
+    "cells": 36,
+    "reusable": 36,
+    "original": 140616,
+    "reuse": 80352
+  }
+}

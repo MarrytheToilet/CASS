@@ -1,0 +1,161 @@
+% XeLaTeX, from this directory. Define \showmatrix for the full score-grid alternative.
+\documentclass[tikz,border=1.5mm]{standalone}
+\usepackage{fontspec,unicode-math}
+\usetikzlibrary{arrows.meta,calc}
+\IfFileExists{/mnt/c/Windows/Fonts/georgia.ttf}{
+  \setsansfont[Path=/mnt/c/Windows/Fonts/,BoldFont=georgiab.ttf,ItalicFont=georgiai.ttf,BoldItalicFont=georgiaz.ttf]{georgia.ttf}
+}{\IfFontExistsTF{Georgia}{\setsansfont{Georgia}}{\setsansfont{TeX Gyre Pagella}}}
+\IfFileExists{/mnt/c/Windows/Fonts/comicbd.ttf}{
+  \newfontfamily\display[Path=/mnt/c/Windows/Fonts/,BoldFont=comicbd.ttf]{comic.ttf}
+}{\IfFontExistsTF{Comic Sans MS}{\newfontfamily\display{Comic Sans MS}}{\IfFontExistsTF{Comic Neue}{\newfontfamily\display{Comic Neue}}{\newcommand\display{\sffamily}}}}
+\IfFontExistsTF{TeX Gyre Pagella Math}{\setmathfont{TeX Gyre Pagella Math}}{\setmathfont{Latin Modern Math}}
+\definecolor{ink}{HTML}{182637}
+\definecolor{muted}{HTML}{3B5168}
+\definecolor{line}{HTML}{BCBFC7}
+\definecolor{grid}{HTML}{D6E0EC}
+\definecolor{cloud}{HTML}{F1F5FA}
+\definecolor{skill}{HTML}{0758BF}
+\definecolor{sky}{HTML}{83B6F1}
+\definecolor{ice}{HTML}{EAF4FF}
+\definecolor{paperblue}{HTML}{EFF6FF}
+\definecolor{demo}{HTML}{BB285F}
+\definecolor{pink}{HTML}{F48CB5}
+\definecolor{rose}{HTML}{FFEDF4}
+\definecolor{deep}{HTML}{0A407E}
+\definecolor{pos}{HTML}{2C7CC4}
+\definecolor{neg}{HTML}{D95385}
+\definecolor{cold}{HTML}{1756A7}
+\definecolor{warm}{HTML}{E3668D}
+\definecolor{teal}{HTML}{097468}
+\definecolor{mint}{HTML}{E4F6F1}
+\input{measurements.tex}
+\newcommand\sizeat[1]{\fontsize{#1}{#1}\selectfont}
+\newcommand\basefont{\sffamily\sizeat{8.15}}
+\newcommand\smallfont{\sffamily\sizeat{7.65}}
+\newcommand\microfont{\sffamily\sizeat{7.1}}
+\tikzset{
+  every node/.style={inner sep=0pt,outer sep=0pt,font=\basefont,text=ink},
+  txt/.style={anchor=west},endtxt/.style={anchor=east},
+  top/.style={anchor=west,font=\display\bfseries\sizeat{12.1}},
+  sub/.style={anchor=west,font=\display\bfseries\sizeat{9.55}},
+  sm/.style={font=\smallfont},tinylabel/.style={font=\microfont},
+  aux/.style={font=\smallfont,text=muted},strong/.style={font=\basefont\bfseries},
+  conn/.style={line cap=round,line join=round,line width=.68pt,draw=muted,-{Latex[length=1.95mm,width=1.73mm]}},
+  flow/.style={conn,line width=1.02pt,-{Latex[length=2.24mm,width=1.96mm]}},
+  border/.style={rounded corners=1.9mm,line width=.59pt},
+  card/.style={rounded corners=.68mm,line width=.45pt},
+  pin/.style={circle,minimum size=3.9mm,text=white,font=\sffamily\bfseries\sizeat{6.95}},
+  tick/.style={line width=.9pt,line join=round,line cap=round,draw=teal},
+  reject/.style={line width=.8pt,line cap=round,draw=demo},
+}
+\newcommand\panel[6]{% left, right, letter, title, color, tab width
+ \draw[border,draw=#5!50] (#1,4.8) rectangle (#2,89.55);
+ \pgfmathsetmacro\px{(#1+#2-#6)/2}
+ \filldraw[fill=#5!5,draw=#5!50,rounded corners=1.4mm,line width=.65pt]
+    (\px,0) rectangle ++(#6,8.45);
+ \fill[#5] (\px+4.64,4.225) circle (3.0mm);
+ \node[font=\display\bfseries\sizeat{11.5},text=white] at (\px+4.64,4.02){#3};
+ \node[top] at (\px+9.35,3.96){#4};
+}
+\tikzset{
+ soft/.style={conn,line width=.60pt,draw=muted!70,-{Latex[length=1.55mm,width=1.3mm]}},
+ trace/.style={line cap=round,line join=round,line width=.59pt},
+ cut/.style={line cap=round,draw=grid,line width=.5pt},
+ labeltxt/.style={font=\smallfont\bfseries},
+ }
+\newcommand\divider[3]{\draw[grid,line width=.55pt] (#1,#3)--(#2,#3);}
+\newcommand\pass[2]{\draw[tick] (#1-1.04,#2)--(#1-.28,#2+.73)--(#1+1.17,#2-.99);}
+\newcommand\fail[2]{\draw[reject] (#1-.73,#2-.73)--(#1+.73,#2+.73) (#1-.73,#2+.73)--(#1+.73,#2-.73);}
+\newcommand\coscell[3]{\fill[#3] (#1,#2) rectangle ++(1.012,1.012);}
+\newcommand\matrixplot[2]{%
+ \begin{scope}[shift={(#1,19.6)},x=.788mm,y=-.788mm]
+ #2
+ \draw[muted,line width=.4pt] (0,0) rectangle (32,32);
+ \foreach \i/\j in {0/8,8/16,16/19,19/28,28/32}{
+   \draw[ink!76,line width=.43pt] (\i,\i) rectangle (\j,\j);
+ }
+ \end{scope}
+}
+% Three-dimensional paired representations, using the same two hues as the flow.
+\newcommand\plane[2]{%
+\begin{scope}[shift={(#1,#2)}]
+  \filldraw[fill=sky!30,draw=skill!68,line width=.42pt] (-6.35,.8)--(-1.15,3.1)--(6.1,-.95)--(.9,-3.25)--cycle;
+  \foreach \t in {.25,.50,.75}{
+   \draw[skill!34,line width=.3pt] (-6.35+5.2*\t,.8+2.3*\t)--++(7.25,-4.05);
+   \draw[skill!34,line width=.3pt] (-6.35+7.25*\t,.8-4.05*\t)--++(5.2,2.3);
+  }
+  \draw[conn,skill,line width=.8pt,-{Latex[length=1.4mm,width=1.05mm]}] (-1.35,.85)--(.5,-3.97);
+  \draw[conn,skill,line width=.8pt,-{Latex[length=1.4mm,width=1.05mm]}] (-1.35,.85)--(4.45,-1.1);
+  \fill[deep] (-1.35,.85) circle (.39mm);
+\end{scope}}
+% A stack represents attention layers. The front face names its contents.
+\newcommand\headbank[3]{%
+ \begin{scope}[shift={(#1,#2)}]
+ \foreach \i in {2,1,0}{
+  \filldraw[card,fill=ice,draw=skill!62,line width=.43pt] (-6.38+.61*\i,-1.79-.73*\i) rectangle ++(11.54,5.04);}
+ #3
+ \end{scope}}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=-1mm]
+\path[use as bounding box] (0,0) rectangle (226,90);
+\panel{0}{62.75}{a}{Build the library}{skill}{46.45}
+\panel{67.4}{141.8}{b}{Propose the last step}{demo}{56.87}
+\panel{146.5}{226}{c}{Find the first step}{ink}{51.07}
+
+% (a) Cross-task interference and the two components stored for each historical task.
+\node[sub] at (2.6,13.29){Task similarity};
+\node[aux,endtxt] at (60.2,13.4){32 tasks};
+\node[sm] at (15.25,17.25){Before projection};
+\node[sm] at (47.5,17.25){After projection};
+\matrixplot{2.62}{\matrixOriginal}
+\matrixplot{34.89}{\matrixProjected}
+\draw[flow,muted] (28.35,32.1)--(34.35,32.1);
+\node[font=\sffamily\sizeat{8.95},text=deep] at (31.3,29.2){$\Pi_\ell$};
+\node[aux,txt] at (2.6,48.61){Cosine};
+\node[sm,endtxt,text=muted] at (16.9,48.61){$-1$};
+\foreach \n in {0,...,29}{
+ \pgfmathtruncatemacro\per{abs((\n-14.5)*100/14.5)}
+ \ifnum\n<15\def\col{neg}\else\def\col{pos}\fi
+ \fill[\col!\per] (17.55+.677*\n,47.72) rectangle ++(.69,1.79);
+}
+\node[sm,txt,text=muted] at (38.6,48.61){$1$};
+\draw[muted,line width=.53pt] (43.2,47.61) rectangle ++(2.02,2.02);
+\node[aux,txt] at (46.65,48.61){Family};
+\node[aux] at (31.3,53.06){Remove shared direction\quad $\Pi_\ell=I-u_\ell u_\ell^{\mathsf T}$};
+\divider{2.5}{60.25}{56.12}
+\node[sub] at (2.6,59.95){Two views of a skill};
+\node[endtxt,aux] at (60.1,60.1){$(U_t,B_t)$};
+% 3-shot / bare contrast projected at two layers.
+\foreach \i in {0,1,2}{
+  \filldraw[fill=paperblue,draw=sky,rounded corners=.42mm,line width=.4pt] (2.65+4.65*\i,64.6) rectangle ++(4.03,5.42);
+  \node[sm,text=skill] at (4.66+4.65*\i,67.3){$D_{\the\numexpr\i+1\relax}$};
+}
+\foreach \x in {16.6,25.8}{
+ \filldraw[fill=rose,draw=pink,rounded corners=.4mm,line width=.4pt] (\x,64.6) rectangle ++(3.86,5.42);
+ \node[text=demo] at (\x+1.93,67.3){$q$};
+}
+\node at (23.1,67.2){$-$};
+\draw[conn,skill] (30.42,67.3)--(39.7,67.3);
+\node[tinylabel,text=deep] at (35.1,65.05){SVD};
+\plane{46.5}{67.35}
+\node[txt,text=skill,font=\sffamily\sizeat{9.6}] at (54.4,67.29){$U_t$};
+\node[aux,txt] at (2.66,73.08){$\Pi_\ell\!\left[h_\ell(D_{1:3},q)-h_\ell(q)\right]$};
+\node[aux,endtxt] at (60.12,73.08){Retrieval};
+\divider{2.5}{60.25}{75.77}
+\headbank{8.98}{80.32}{%
+  \foreach \x/\headlabel/\headink in {-4.35/Q/skill,-.61/K/skill,3.13/V/demo}{
+    \node[sm,text=\headink] at (\x,.65){$\headlabel$};}
+  \foreach \x in {-2.48,1.26}{\draw[skill!42,line width=.38pt] (\x,-1.11)--(\x,2.55);}
+}
+\node[txt,sm] at (16.2,80.96){$x\mapsto wx+b$};
+\draw[conn,skill] (31.9,81.02)--(39.8,81.02);
+\node[text=skill,font=\sffamily\sizeat{8.9}] at (50.16,80.86){$B_t^{(3)},\ B_t^{(10)}$};
+\node[aux,txt] at (2.67,86.4){Attention heads};
+\node[aux,endtxt] at (60.15,86.4){Execution};
+\input{encoding.tex}
+\ifdefined\showpaths\input{paths.tex}\else
+  \ifdefined\showmatrix\input{matrix.tex}\else\input{graph.tex}\fi
+\fi
+\input{inference.tex}
+\end{tikzpicture}
+\end{document}

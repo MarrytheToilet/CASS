@@ -1,0 +1,6 @@
+[
+  {"input": "France", "output": "Paris"},
+  {"input": "Japan", "output": "Tokyo"},
+  {"input": "Egypt", "output": "Cairo"},
+  {"input": "Italy", "output": "Rome"}
+]

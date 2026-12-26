@@ -1,0 +1,6 @@
+# Install a CUDA build of PyTorch before this file.
+-r requirements.txt
+transformers==4.57.1
+accelerate>=1.0
+scikit-learn>=1.4,<1.8
+task_operator @ git+https://github.com/gzxiong/task_operator.git@590464fdb62c5de6b93760cd3aa65a4f95070bb6

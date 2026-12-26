@@ -151,8 +151,20 @@ def compsupp(df):
     w['normed'] = w.config.str.contains('norm')
     w = w[w.rank_coherence_matched.eq(True)]
     inf = df[df.config == 'inferred'].set_index(['task', 'seed']).acc
+    # Use exactly the task and seed pairs for which a matched substitution exists.
+    scores = pd.read_csv(OPT / '2026-11-round4' / 'scores.csv', float_precision='round_trip')
+    controls = scores.set_index(['task', 'seed'], verify_integrity=True).loc[inf.index]
+    if controls.z_only.isna().any() or not np.allclose(controls.cass, inf, rtol=0, atol=1e-10):
+        raise ValueError('Compound runs do not match the fixed-operator controls')
     for normed in [False, True]:
         x = w[w.normed == normed].groupby(['task', 'seed']).acc.mean()
+        if not normed:
+            z = controls.loc[x.index, 'z_only']
+            gain = (inf.loc[x.index] - z).groupby('task').mean()
+            mean, lo, hi, _ = boot(gain)
+            print(f'Matched z-only ({len(gain)} tasks, {len(z)} cells): '
+                  f'{z.groupby("task").mean().mean():.3f}, '
+                  f'inferred gain {100*mean:+.2f} [{100*lo:.2f},{100*hi:.2f}] pp')
         d = (inf.reindex(x.index) - x).groupby('task').mean()
         print('wrong', 'norm' if normed else 'raw', 'tasks', list(d.index), 'mean wrong acc',
               round(x.groupby('task').mean().mean(), 3), 'inferred on same',

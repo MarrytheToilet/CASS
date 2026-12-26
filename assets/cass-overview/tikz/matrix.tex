@@ -1,0 +1,36 @@
+% Variant 2. Every combination tested for the five shortlisted final skills.
+\node[sub] at (149.4,12.48){Path selection};
+\node[aux,endtxt] at (223.06,12.61){5 final skills $\times$ 32 = 160 paths};
+\node[aux,txt] at (149.36,17.03){Final};
+\node[aux,txt] at (157.49,17.03){Capital};
+\draw[conn,skill,line width=.59pt] (158.47,18.35)--(158.47,20);
+\node[aux] at (189.3,17.03){First step};
+\draw[conn,line width=.55pt] (197.01,17.04)--(204.39,17.04);
+\node[aux,endtxt] at (223.06,17.03){32 skills};
+\begin{scope}[shift={(157.45,20.39)},x=2.05mm,y=-3.92mm]
+\newcommand\scorecell[4]{%
+  \filldraw[fill=#3,draw=grid!63,line width=.21pt] (#1,#2) rectangle ++(.921,.882);
+  \ifnum#4=1\fill[ink] (#1+.46,#2+.44) circle (.47mm);\fi}
+\scoreGrid
+\draw[teal,line width=.85pt] (-.08,-.052) rectangle (1.005,.94);
+\foreach \i in {8,16,19,28}{\draw[muted,line width=.34pt] (\i-.04,0)--(\i-.04,4.88);}
+\end{scope}
+\foreach \i/\c in {1/demo,2/muted,3/muted,4/muted,5/skill}{
+   \node[pin,minimum size=3.28mm,fill=\c,font=\sffamily\bfseries\sizeat{6.25}] at (151.43,22.11+3.92*\i-3.92){\i};
+}
+\node[aux,txt] at (149.49,42.66){Loss};
+\node[aux] at (157.97,42.66){0};
+\foreach \n in {0,...,31}{
+ \pgfmathtruncatemacro\per{abs((\n-15.5)*100/15.5)}
+ \ifnum\n<16\def\col{cold}\else\def\col{warm}\fi
+ \fill[\col!\per] (159.8+.7*\n,41.75) rectangle ++(.72,1.82);
+}
+\node[aux] at (184.99,42.66){19};
+\fill[ink] (191,42.63) circle (.5mm);
+\node[aux,txt] at (192.65,42.66){Single};
+\draw[teal,line width=.8pt] (204,41.68) rectangle ++(2,1.86);
+\node[aux,txt] at (207.33,42.66){Selected};
+\divider{149}{223.43}{45.26}
+\def\toprow{47.78}
+\def\rowstep{4.92}
+\input{pathrows.tex}

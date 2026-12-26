@@ -1,18 +1,57 @@
 {
-  "model": "Llama-3.1-8B",
-  "layers": [
-    12,
-    16
-  ],
-  "task": "present-past+capitalize",
+  "task": "country-capital+lowercase-first-letter",
   "seed": 20,
-  "ledger": "optimization/2026-11-v2/llama_e1.jsonl",
-  "configuration": "v2",
+  "examples": [
+    [
+      "Mali",
+      "b"
+    ],
+    [
+      "Benin",
+      "p"
+    ],
+    [
+      "United Kingdom",
+      "l"
+    ],
+    [
+      "Tajikistan",
+      "d"
+    ]
+  ],
   "weights": {
-    "present-past": 0.8362407788476534,
-    "capitalize": 0.1637592211523466
+    "country-capital": 0.036174350856371114,
+    "country-currency": 0.09494436084077293,
+    "capitalize-last-letter": 0.28102835741283416,
+    "lowercase-first-letter": 0.3565522475056261,
+    "next-capital-letter": 0.23130068338439577
   },
-  "residual": 0.5703210056145872,
-  "disagreement": 0.26187615709834644,
-  "alignment": 0.8146682176214721
+  "paths": {
+    "country-currency|lowercase-first-letter": [
+      8.80108642578125,
+      0
+    ],
+    "lowercase-first-letter|country-capital": [
+      8.773959159851074,
+      0
+    ],
+    "country-capital|lowercase-first-letter": [
+      0.04322682321071625,
+      4
+    ]
+  },
+  "predictions": {
+    "country-capital": "Yerevan",
+    "country-capital|lowercase-first-letter": "y",
+    "adaptive": "m"
+  },
+  "query": "Armenia",
+  "folds": [
+    4.430455684661865,
+    4.6810712814331055,
+    4.611031532287598,
+    3.2628653049468994
+  ],
+  "mode": "content",
+  "loss": 4.246355950832367
 }

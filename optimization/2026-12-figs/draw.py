@@ -31,9 +31,14 @@ J = json.loads((HERE / 'fig_data.json').read_text())
 BLUE, BLUE_D, BLUE_L = S.SKY, S.SKY_DARK, '#A9D3F3'
 PINK, PINK_D, PINK_L = S.ROSE, S.ROSE_DARK, '#F9BDD0'
 DIVERGE = LinearSegmentedColormap.from_list('bp', [BLUE_D, BLUE, '#D9E4F2', PINK_L, PINK, PINK_D])
-FAMILIES = [('knowledge', 'Knowledge', BLUE_D), ('translation', 'Translation', BLUE),
-            ('selection', 'Selection', BLUE_L), ('linguistic', 'Linguistic', PINK),
-            ('algorithmic', 'Algorithmic', PINK_D)]
+# Distinct hues for the five families in Fig. 2a, shared by the map and its legend.
+FAMILIES = [
+    ('knowledge', 'Knowledge', '#257DCA'),
+    ('translation', 'Translation', '#8B53C9'),
+    ('selection', 'Selection', '#E79318'),
+    ('linguistic', 'Linguistic', '#DF407A'),
+    ('algorithmic', 'Algorithmic', '#0C9A7A'),
+]
 SUITES = [('loto', 'LOTO32'), ('novel', 'Novel15'), ('compound', 'Compound10')]
 COL, TEXT = 3.33, 7.0
 
@@ -395,27 +400,45 @@ def fig_compound():
 
 # ------------------------------------------------------------------ other models
 def fig_models():
-    fig, (a, b) = row(COL, 2, 0.32, 0.03, 0.40, 0.19, 0.30)
-    F = json.loads((OPT / '2026-11-round5' / 'xmodel_final.json').read_text())
-    names = [('llama31-8b', 'Llama\n3.1-8B'), ('llama32-3b-it', 'Llama\n3.2-3B'), ('qwen3-4b', 'Qwen3\n4B'), ('qwen3-8b', 'Qwen3\n8B')]
-    pool = lambda m, f: sum(f(F[f'{m}_{s}']) * n for s, n in (('loto20', 20), ('novel15', 15), ('compound10', 10))) / 45  # noqa: E731
-    bars(a, [n for _, n in names], [([pool(m, lambda r: r['zonly']) for m, _ in names], BLUE_L, 'none'),
-                                    ([pool(m, lambda r: r['cass']['acc']) for m, _ in names], PINK_L, 'none')], 0.36, '{:.2f}')
-    a.set_ylabel('Accuracy'); title(a, 'a', 'Fixed update')
-    vals = defaultdict(list)
-    models = [('llama31-8b', 'Llama\n3.1-8B'), ('qwen25-base', 'Qwen\n2.5-7B'), ('mistral-it', 'Mistral\n7B')]
-    for m, _ in models:
-        with open(OPT / '2026-12-operator' / f'{m}-auto.csv', newline='') as fh:
+    """Compare fixed and calibrated steering on the same 45 tasks and three draws."""
+    models = [('llama31-8b', 'Llama\n3.1-8B'), ('qwen25-base', 'Qwen2.5\n7B'), ('mistral-it', 'Mistral\n7B')]
+    names = [label for _, label in models]
+    means = defaultdict(list)
+    reference = None
+    for model, _ in models:
+        with open(OPT / '2026-12-operator' / f'{model}-auto.csv', newline='') as fh:
             rows = list(csv.DictReader(fh))
-        for k in ('cass', 'auto_z', 'auto'):
-            vals[k].append(np.mean([float(r[k]) for r in rows]))
-    bars(b, [n for _, n in models], [(vals['cass'], PINK_L, 'none'), (vals['auto_z'], BLUE, 'none'), (vals['auto'], PINK, 'none')], 0.28, '{:.2f}')
-    title(b, 'b', 'Calibrated update')
-    items = [(r'Fixed $z$-only', BLUE_L), ('Fixed CASS', PINK_L), (r'Calibrated $z$-only', BLUE), ('Calibrated CASS', PINK)]
-    hs = [Line2D([], [], marker='s', ls='', ms=4, mfc=c, mec='none', label=n) for n, c in items]
-    fig.legend(handles=hs, loc='lower center', ncol=4, fontsize=5.4, handletextpad=0.1, columnspacing=0.8, borderpad=0, bbox_to_anchor=(0.53, 0.01))
-    for ax in (a, b):
-        ax.set_ylim(0, 0.75); ax.set_yticks([0, .25, .5, .75]); ax.tick_params(axis='x', labelsize=4.9)
+        keys = {(r['suite'], r['task'], int(r['seed'])) for r in rows}
+        tasks = {(suite, task) for suite, task, _ in keys}
+        expected = {(suite, task, seed) for suite, task in tasks for seed in (51, 52, 53)}
+        if len(tasks) != 45 or keys != expected or len(rows) != len(keys):
+            raise ValueError(f'Incomplete or duplicated task draws for {model}')
+        if reference is not None and keys != reference:
+            raise ValueError(f'Task draws differ for {model}')
+        reference = keys
+        for k in ('z_only', 'cass', 'auto_z', 'auto'):
+            means[k].append(np.mean([float(r[k]) for r in rows]))
+
+    fig, (a, b) = row(COL, 2, 0.32, 0.03, 0.40, 0.19, 0.28)
+    for ax, letter, heading, baseline, method in [
+        (a, 'a', 'Fixed update', 'z_only', 'cass'),
+        (b, 'b', 'Per-task calibration', 'auto_z', 'auto'),
+    ]:
+        bars(ax, names, [(means[baseline], BLUE, 'none'), (means[method], PINK, 'none')], width=0.41)
+        for i, values in enumerate((means[baseline], means[method])):
+            for j, value in enumerate(values):
+                ax.text(j + (i - .5) * .435, value + .012, f'{value * 100:.1f}',
+                        ha='center', va='bottom', fontsize=4.65, color=S.INK)
+        ax.set_ylim(0, .70)
+        ax.set_yticks([0, .2, .4, .6], ['0', '20', '40', '60'])
+        ax.tick_params(axis='x', labelsize=5.5)
+        ax.grid(axis='y', color=S.GRID, lw=.4)
+        title(ax, letter, heading)
+    a.set_ylabel('Accuracy (%)')
+    handles = [Line2D([], [], marker='s', ls='', ms=4.7, mfc=c, mec='none', label=n)
+               for n, c in [(r'$z$-only', BLUE), ('CASS', PINK)]]
+    fig.legend(handles=handles, loc='lower center', ncol=2, fontsize=6.0, handletextpad=.1,
+               columnspacing=1.5, borderpad=0, bbox_to_anchor=(.53, .0))
     S.save(fig, 'models')
 
 

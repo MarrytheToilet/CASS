@@ -1,0 +1,16 @@
+{
+  "chain_confirm.jsonl": "66e9e5807a956a8d206aed127a7de4f4e2402a58b2c8a0e680892273f6a510be",
+  "paper_82.jsonl": "ecf137a80c925e3937d12a78450a5df6077b0e59ec329764de3db3a49d022c11",
+  "paper_83.jsonl": "85b2bc54e4aaa251c6ef52adff086c50ea93d6c8fb8ab7ab67961b49dc8753ae",
+  "paper_llama32-3b-it.jsonl": "66e9d6148363a1f5dea4d5616cb0d8809c640d3643da7b51ad9d98025ba4ef6d",
+  "paper_qwen3-4b.jsonl": "776e9bb3360fd8ab20eab66f331d5402fe699f091e18257a7da43d8a86c89623",
+  "paper_apps.jsonl": "7f0aba109d8ecda32849cbd049eb95c62895fd2fd60a9853ecd5b0fb1e910e56",
+  "paper_direct.jsonl": "499259227c3c47b6b999155ebe8c7f36c554dbfbede58c1940f2cd0f8210d022",
+  "paper_paths.jsonl": "186e0af9f5d2a3f361188e05fc939c67ac07b2e9b1537c09f269b43d346b8359",
+  "paper_restrict.jsonl": "33c41adee3455b9047226f733c30d248a48a59407799cf615a91ef09b0e84d20",
+  "paper_full.jsonl": "6c66d395957961f846f386426c23569cd035e11e1bfca4623b33a280e45186d1",
+  "paper_vectors.jsonl": "868ea0f3a1d04854d914a5c3f91b83f1e5abde4e1c9d8b410bbbc76c56363f49",
+  "paper_layers.json": "587a839a6a448f1e2d73fbb6c9b6f96f3546cb622bb493e0f7480bdeb6e497f8",
+  "paper_geometry.json": "183240ab683b3b9e36dba03cc8551557d91084d25cd795ae34aa30c0c821714c",
+  "paper_cost.json": "092304de8d87f4f8bb6672b0fa412f7136d12814823144c1f185745ef2b65572"
+}

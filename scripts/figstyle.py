@@ -7,6 +7,7 @@ from pathlib import Path
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 import numpy as np
 from matplotlib.collections import LineCollection
 from matplotlib.colors import LinearSegmentedColormap, to_rgb
@@ -36,8 +37,9 @@ SUITE_NAME = {"loto": "LOTO-32", "novel": "Novel-15", "compound": "Compound-10"}
 
 
 def setup():
+    font = "Inter" if any(f.name == "Inter" for f in font_manager.fontManager.ttflist) else "DejaVu Sans"
     mpl.rcParams.update({
-        "font.family": "Inter", "font.size": 6.6,
+        "font.family": font, "font.size": 6.6,
         "axes.titlesize": 7.0, "axes.labelsize": 6.6,
         "xtick.labelsize": 5.8, "ytick.labelsize": 5.8,
         "legend.fontsize": 5.9, "text.color": INK,
@@ -52,8 +54,8 @@ def setup():
         "axes.grid": False, "grid.color": GRID, "grid.linewidth": 0.5,
         "axes.axisbelow": True, "legend.frameon": False,
         "pdf.fonttype": 42, "ps.fonttype": 42, "savefig.dpi": 400,
-        "mathtext.fontset": "custom", "mathtext.rm": "Inter",
-        "mathtext.it": "Inter:italic", "mathtext.bf": "Inter:bold",
+        "mathtext.fontset": "custom", "mathtext.rm": font,
+        "mathtext.it": font + ":italic", "mathtext.bf": font + ":bold",
     })
 
 

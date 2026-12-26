@@ -63,7 +63,7 @@ def synthetic_tasks():
     meta_path = _SYNTH_DIR / "_meta.json"
     if not meta_path.exists():
         return {}
-    return json.load(open(meta_path))  # name -> family
+    return json.loads(Path(meta_path).read_text(encoding="utf-8"))  # name -> family
 
 N_EVAL = 50
 
@@ -87,10 +87,10 @@ class TaskData:
 def load_task(name: str, seed: int = 0) -> TaskData:
     if name in TASK_REGISTRY:
         rel, family = TASK_REGISTRY[name]
-        items = json.load(open(Path(DATA_DIR) / rel))
+        items = json.loads((Path(DATA_DIR) / rel).read_text(encoding="utf-8"))
     else:
         family = synthetic_tasks()[name]
-        items = json.load(open(_SYNTH_DIR / f"{name}.json"))
+        items = json.loads((_SYNTH_DIR / f"{name}.json").read_text(encoding="utf-8"))
     # dedupe by input, keep string pairs only
     seen, pairs = set(), []
     for it in items:

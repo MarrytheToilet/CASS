@@ -1,0 +1,24 @@
+% A single shared legend for the highlighted candidates in both designs.
+\node[aux,txt] at (149.35,\toprow){First step};
+\node[aux,txt] at (177.08,\toprow){Final step};
+\node[aux,endtxt] at (211.20,\toprow){Hits};
+\node[aux,endtxt] at (223.02,\toprow){Loss};
+\newcommand\pathrow[5]{%
+  \pgfmathsetmacro\py{\toprow+#1*\rowstep}
+  \ifnum#1=3
+    \fill[ice,rounded corners=.55mm] (148.59,\py-2.63) rectangle (224,\py+2.63);
+    \def\first{skill}\def\last{demo}\def\numcol{deep}
+    \pass{203.61}{\py}
+  \else
+    \def\first{ink}\def\last{ink}\def\numcol{muted}
+    \fail{203.61}{\py}
+  \fi
+  \node[txt,sm,text=\first] at (149.44,\py){#2};
+  \draw[conn,draw=\numcol] (171.26,\py)--(175.88,\py);
+  \node[txt,sm,text=\last] at (177.08,\py){#3};
+  \node[endtxt,sm,text=\numcol] at (211.17,\py){#4};
+  \node[endtxt,sm,text=\numcol] at (223.03,\py){#5};
+}
+\pathrow{1}{Currency}{Lowercase initial}{\altHits}{\altLoss}
+\pathrow{2}{Lowercase initial}{Capital city}{\revHits}{\revLoss}
+\pathrow{3}{\textbf{Capital city}}{\textbf{Lowercase initial}}{\textbf{\goodHits}}{\textbf{\goodLoss}}

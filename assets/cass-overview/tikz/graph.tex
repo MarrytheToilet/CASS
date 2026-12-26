@@ -1,0 +1,45 @@
+% (c) One ending, many possible prefixes. Solid arrows trace the selected pair.
+\begin{scope}[shift={(149.38,0)}]
+\node[sub] at (0,13.32){Test on four examples};
+\node[aux,endtxt] at (73.63,13.46){$\textcolor{demo}{f_b}(\textcolor{skill}{f_a}(x))$};
+\node[sm,text=muted] at (23.46,18.6){Any other skill $a$};
+\node[sm,text=muted] at (56.91,18.6){Each final skill $b\in S$};
+% An input may also go straight to the chosen last step.
+\draw[soft,draw=muted!78,rounded corners=1.9mm,dash pattern=on 2pt off 1.36pt]
+ (9.12,32.96)--(9.12,23.5)--(56.91,23.5)--(56.91,27.77);
+\node[sm,text=muted,fill=white,inner xsep=1.28mm] at (32.85,23.5){Single skill};
+% Other possible first skills enter the same operation separately.
+\draw[soft,rounded corners=1.68mm,dash pattern=on 2pt off 1.36pt] (9.12,32.96)--(9.12,44.02)--(13.15,44.02);
+\draw[soft,rounded corners=1.68mm,dash pattern=on 2pt off 1.36pt] (34.17,44.02)--(56.91,44.02)--(56.91,38.54);
+\filldraw[card,fill=cloud,draw=muted!45] (13.46,40.42) rectangle (34.07,47.59);
+\foreach \y in {1.05,.25,-.55}{
+ \filldraw[fill=white,draw=muted!85,line width=.45pt] (17.06,43.78+\y) ellipse (1.93mm and .68mm);}
+\node[txt,sm,text=muted] at (20.24,44.00){Currency};
+% Worked example.
+\node[txt,strong] at (0,32.95){Mali};
+\fill[skill] (9.12,32.96) circle (.57mm);
+\draw[flow,skill] (8.89,32.96)--(13.15,32.96);
+\filldraw[card,draw=skill!62,fill=ice,line width=.54pt] (13.46,28.43) rectangle (34.07,37.51);
+\begin{scope}[shift={(17.14,32.96)}]
+  \filldraw[fill=skill,draw=skill,line width=.35pt,line join=round] (-2.28,-.88)--(0,-2.12)--(2.28,-.88)--cycle;
+  \foreach \x in {-1.5,-.5,.5,1.5}{\draw[skill,line width=.98pt] (\x,-.49)--(\x,1.15);}
+  \draw[trace,skill,line width=.72pt] (-1.94,1.49)--(1.94,1.49) (-2.34,2.06)--(2.34,2.06);
+\end{scope}
+\node[labeltxt,text=skill] at (26.46,31.18){Capital};
+\node[labeltxt,text=skill] at (26.46,34.82){city};
+\draw[flow,skill] (34.16,32.96)--(48.45,32.96);
+\node[labeltxt,text=skill] at (41.28,30.14){Bamako};
+\filldraw[card,draw=demo!65,fill=rose,line width=.55pt] (48.79,28.43) rectangle (65.03,37.51);
+\node[labeltxt,text=demo] at (56.91,31.18){Lowercase};
+\node[labeltxt,text=demo] at (56.91,34.82){initial};
+\draw[flow,demo] (65.15,32.96)--(69.52,32.96);
+\node[font=\sffamily\bfseries\sizeat{10.25},text=demo] at (71.79,32.92){b};
+% Acceptance rule.
+\divider{0}{73.68}{50.52}
+\node[sub] at (0,54.9){Pick the lowest loss};
+\node[aux,endtxt] at (73.64,55.02){Keep Direct if none qualify};
+\pass{1.37}{61.16}
+\node[sm,txt] at (4.22,61.03){Match $\geq 3$ of 4 answers};
+\pass{36.58}{61.16}
+\node[sm,txt] at (39.44,61.03){Lower loss than Direct};
+\end{scope}

@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-BASE=Path('/home/hanyu/research/CASS-artifacts/2026-10-09')
+BASE=Path(__file__).resolve().parents[3] / Path('CASS-artifacts/2026-10-09')
 
 
 def main():

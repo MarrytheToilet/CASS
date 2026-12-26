@@ -28,7 +28,7 @@ _STR_OPS = {
 
 def _load_pairs(name):
     rel, _ = TASK_REGISTRY[name]
-    items = json.load(open(Path(DATA_DIR) / rel))
+    items = json.loads((Path(DATA_DIR) / rel).read_text(encoding="utf-8"))
     return {str(it["input"]).strip(): str(it["output"]).strip() for it in items}
 
 # compound registry: name -> (base_task, second_stage) where second_stage is

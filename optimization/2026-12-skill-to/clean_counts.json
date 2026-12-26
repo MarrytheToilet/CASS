@@ -1,0 +1,130 @@
+{
+  "country-capital": [
+    124,
+    74
+  ],
+  "country-currency": [
+    124,
+    74
+  ],
+  "landmark-country": [
+    755,
+    755
+  ],
+  "park-country": [
+    668,
+    667
+  ],
+  "person-occupation": [
+    741,
+    740
+  ],
+  "person-sport": [
+    238,
+    238
+  ],
+  "person-instrument": [
+    425,
+    425
+  ],
+  "product-company": [
+    414,
+    412
+  ],
+  "antonym": [
+    2318,
+    2017
+  ],
+  "synonym": [
+    2800,
+    2391
+  ],
+  "present-past": [
+    213,
+    154
+  ],
+  "singular-plural": [
+    130,
+    92
+  ],
+  "capitalize": [
+    733,
+    315
+  ],
+  "capitalize-first-letter": [
+    733,
+    315
+  ],
+  "capitalize-last-letter": [
+    734,
+    315
+  ],
+  "lowercase-first-letter": [
+    734,
+    315
+  ],
+  "english-french": [
+    4618,
+    3900
+  ],
+  "english-german": [
+    5065,
+    4330
+  ],
+  "english-spanish": [
+    5119,
+    4364
+  ],
+  "next-item": [
+    140,
+    28
+  ],
+  "prev-item": [
+    140,
+    28
+  ],
+  "next-capital-letter": [
+    734,
+    315
+  ],
+  "word-length": [
+    734,
+    315
+  ],
+  "alphabetically-first": [
+    920,
+    920
+  ],
+  "alphabetically-last": [
+    920,
+    920
+  ],
+  "choose-first-of-list": [
+    920,
+    920
+  ],
+  "choose-last-of-list": [
+    920,
+    920
+  ],
+  "choose-middle-of-list": [
+    920,
+    920
+  ],
+  "animal-from-list": [
+    920,
+    920
+  ],
+  "color-from-list": [
+    920,
+    920
+  ],
+  "fruit-from-list": [
+    920,
+    920
+  ],
+  "verb-from-list": [
+    920,
+    920
+  ]
+}
