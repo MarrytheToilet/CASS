@@ -4,10 +4,6 @@
   <em>No Task Is an Island: Training-Free Steering of Unseen Tasks with a Dictionary of Mined Skills</em>
 </p>
 <p align="center">
-  <a href="#how-cass-works">Method</a> &nbsp;·&nbsp;
-  <a href="#results">Results</a> &nbsp;·&nbsp;
-  <a href="#rebuild-the-tables">Rebuild tables on CPU</a> &nbsp;·&nbsp;
-  <a href="#run-the-experiments">Run experiments on GPU</a> &nbsp;·&nbsp;
   <a href="optimization/2026-12-skill-to/paper.md">Experiment guide</a>
 </p>
 
