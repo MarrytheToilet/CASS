@@ -7,17 +7,21 @@
   <a href="optimization/2026-12-skill-to/paper.md">Experiment guide</a>
 </p>
 
-## Why does Armenia map to `y`?
+**CASS helps a language model reuse familiar skills on new tasks.** It builds a skill dictionary from the model's activations on past tasks. Given four examples of a new task, CASS uses the dictionary to choose how to steer the model. It makes that choice once, without training. Each new query then needs only the input.
 
-Imagine you are indexing countries by the first letter of their capital. You give a language model four examples.
+## From answering geography questions to building an index
+
+Ask for the capital of Armenia and the answer is **Yerevan**. Now suppose you want to file each country under the first letter of its capital. The same lookup still helps. This time, another skill reads the city name and returns its first letter.
+
+Here are the four examples CASS receives and one new query.
 
 | Mali | Benin | United Kingdom | Tajikistan | Armenia |
 |:---:|:---:|:---:|:---:|:---:|
 | `b` | `p` | `l` | `d` | **?** |
 
-The missing piece is a city. None of the examples mentions Bamako, Porto-Novo, London or Dushanbe. Llama-3.1-8B can look up capitals and take initials separately, yet four-shot prompting gets only **20%** of this task right. A weighted sum of two steering vectors also leaves a question unanswered. Which operation runs first?
+Llama-3.1-8B names **96%** of capitals correctly and takes the right initial of every word we tested. Yet with four examples in the prompt, it files only **20%** of countries correctly. The order matters. Taking the initial of Armenia first would leave just `a` for the capital lookup.
 
-**CASS learns an order from the four final answers.** For Armenia, the first call produces `Yerevan`. The second reads that city and returns `y`. The model stays frozen. The same two calls work for new countries without putting the examples back in every prompt. Accuracy reaches **98%** on this task.
+CASS tests the stored skills on the four examples. Looking up each capital and then taking its initial reproduces all four letters, starting with `Mali → Bamako → b`. CASS reuses that sequence for new countries, so **`Armenia → Yerevan → y`**. Accuracy on this task reaches **98%**.
 
 <p align="center">
   <a href="figures/fig1_overview.png"><img src="figures/fig1_overview.png" width="100%" alt="CASS builds a skill library, checks direct steering on four examples, then tests candidate programs and reuses the capital lookup followed by initial extraction."></a>
@@ -29,7 +33,7 @@ The missing piece is a city. None of the examples mentions Bamako, Porto-Novo, L
 
 **1. Store a way to find each skill and a way to run it.** For each of 32 historical tasks, compare the model's hidden states with and without demonstrations. Remove the strongest shared direction at layers 12 and 16, then fit a small subspace to the remaining differences. Retrieval uses these subspaces. Execution uses attention operators mined from the same tasks across the model's layers. [Build the library](optimization/2026-12-skill-to/clean_bank.py)
 
-**2. Try one call first.** CASS holds out each of the four examples in turn and chooses among 12 settings for steering the prompt and the answer. If at least three held-out answers have mean token loss below `log(2)`, CASS keeps the calibrated direct operator and skips retrieval. [Calibration](optimization/2026-12-skill-to/adaptive.py) · [Confidence check](optimization/2026-12-skill-to/confidence.py)
+**2. Try one call first.** CASS uses the average effect of past examples in the dictionary to calibrate steering on the new task. It holds out each example in turn, predicts its answer from the other three and chooses among 12 calibration settings. If at least three held-out answers have mean token loss below `log(2)`, CASS keeps this direct approach and skips the search for individual skills. [Calibration](optimization/2026-12-skill-to/adaptive.py) · [Confidence check](optimization/2026-12-skill-to/confidence.py)
 
 **3. Retrieve the last step. Find the first by execution.** Sparse coding proposes up to five final skills. For each, CASS tests the skill alone and after every other eligible skill. A program must match at least three demonstrations and beat the direct operator's loss. CASS picks the lowest-loss qualifying program or keeps the direct operator if none qualifies. The choice is made once per task. [Search and execution](optimization/2026-12-skill-to/chain.py) · [Inference API](optimization/2026-12-skill-to/chain_steer.py)
 
