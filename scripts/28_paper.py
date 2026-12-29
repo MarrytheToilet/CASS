@@ -24,7 +24,7 @@ def summary():
         "# CASS results",
         "",
         "Mean accuracy (%) over three draws per task. The final column reports",
-        "CASS minus Task Operator in percentage points with a paired 95% interval.",
+        "CASS minus Task Operator in percentage points.",
         "",
         "| Model | Tasks | TO | Direct | CASS | ICL-4 | Gain over TO |",
         "|---|---|---:|---:|---:|---:|---:|",
@@ -33,11 +33,11 @@ def summary():
     for key, name in models.items():
         for split, label in [("all", "All 45"), ("compound", "Compound10")]:
             row = stats[key][split]
-            gain, lo, hi = row["delta"]["to"][:3]
+            gain = row["delta"]["to"][0]
             scores = " | ".join(
                 f"{row['scores'][arm]:.2f}" for arm in ("to", "adaptive", "chain", "icl4")
             )
-            lines.append(f"| {name} | {label} | {scores} | {gain:+.2f} [{lo:.2f}, {hi:.2f}] |")
+            lines.append(f"| {name} | {label} | {scores} | {gain:+.2f} |")
     report = "\n".join(lines) + "\n"
     (ROOT / "paper/results.md").write_text(report, encoding="utf-8")
     print(report)

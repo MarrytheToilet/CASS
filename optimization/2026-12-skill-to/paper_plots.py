@@ -488,22 +488,24 @@ def fig_states():
 
 
 # ------------------------------------------------------------------ accuracy
-def bars(ax, groups, series, width=0.2, fmt=None):
+def bars(ax, groups, series, width=0.2):
+    """Plot accuracies as fractions and label each bar with its percentage."""
     n = len(series)
     for i, (vals, col, edge) in enumerate(series):
         x = np.arange(len(groups)) + (i - (n - 1) / 2) * width
         ax.bar(x, vals, width * 0.86, color=col, edgecolor=edge, lw=0.6, zorder=3)
-        if fmt:
-            for xx, v in zip(x, vals):
-                ax.text(
-                    xx,
-                    v + 0.012,
-                    fmt.format(v).lstrip("0"),
-                    ha="center",
-                    va="bottom",
-                    fontsize=4.6,
-                    color=S.SUBINK,
-                )
+        for xx, v in zip(x, vals):
+            ax.text(
+                xx,
+                v - 0.025,
+                f"{v * 100:.1f}",
+                rotation=90,
+                ha="center",
+                va="top",
+                fontsize=5.05,
+                color="#203550",
+                zorder=4,
+            )
     ax.set_xticks(range(len(groups)))
     ax.set_xticklabels(groups)
     ax.tick_params(axis="x", length=0)
@@ -594,8 +596,8 @@ def fig_results():
     ]
     bars(b, ["LOTO", "Novel", "Comp."], series, 0.21)
     b.set_ylim(0, 1)
-    b.set_yticks([0, 0.5, 1])
-    b.set_ylabel("Accuracy")
+    b.set_yticks([0, 0.5, 1], ["0", "50", "100"])
+    b.set_ylabel("Accuracy (%)")
     title(b, "b", "Suite means")
     handles(
         b,
@@ -880,21 +882,7 @@ def fig_models():
         keys = [m[0] for m in methods]
         means = [d.groupby("task")[keys].mean().mean() for d in subsets]
         values = [([d[k] for d in means], fill, edge) for k, _, fill, edge in methods]
-        width = 0.213
-        bars(ax, names, values, width=width)
-        for i, (scores, _, _) in enumerate(values):
-            for j, v in enumerate(scores):
-                ax.text(
-                    j + (i - 1.5) * width,
-                    v - 0.025,
-                    f"{v * 100:.1f}",
-                    rotation=90,
-                    ha="center",
-                    va="top",
-                    fontsize=5.05,
-                    color="#203550",
-                    zorder=4,
-                )
+        bars(ax, names, values, width=0.213)
         ax.set_ylim(0, 0.82)
         ax.set_xlim(-0.50, 2.50)
         ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8], ["0", "20", "40", "60", "80"])

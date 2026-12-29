@@ -4,7 +4,7 @@ import json
 import ast
 import pandas as pd
 import numpy as np
-from paper_results import HOME, ROOT, SUITES, MODELS, ARMS, prior, interval
+from paper_results import HOME, ROOT, SUITES, MODELS, ARMS, prior
 
 T = ROOT / "paper/tables"
 T.mkdir(parents=True, exist_ok=True)
@@ -163,14 +163,11 @@ def main_comparison():
         ("adaptive", "Direct"),
         ("icl4", "Four-shot ICL"),
     ]:
-        controls.append(
-            [
-                n,
-                sc(d, k),
-                gain(d, "chain", k),
-                gain(d[d.suite == "compound"], "chain", k),
-            ]
-        )
+        diff = (d.chain - d[k]).groupby(d.task).mean()
+        controls.append([
+            n, gain(d, "chain", k), gain(d[d.suite == "compound"], "chain", k),
+            (diff > 1e-8).sum(), (diff.abs() <= 1e-8).sum(), (diff < -1e-8).sum(),
+        ])
     save("paired", controls)
     routes = []
     for s, n in [
@@ -200,26 +197,14 @@ def sc(d, k):
     return f"{100 * d[k].mean():.2f}"
 
 
-def gain(d, k, ref, with_ci=True):
+def gain(d, k, ref):
     """Subtract paired unrounded task scores before formatting point differences."""
     delta = 100 * (d[k] - d[ref]).groupby(d.task).mean().mean()
-    cell = rf"\gain{{{delta:+.2f}}}"
-    if with_ci:
-        m, lo, hi = interval(d, k, ref)[:3]
-        assert abs(m - delta) < 1e-5
-        cell += rf" [\({lo:.2f}, {hi:.2f}\)]"
-    return cell
+    return rf"\gain{{{delta:+.2f}}}"
 
 
 def by(d, k):
     return [sc(d, k)] + [sc(d[d.suite == s], k) for s in SUITES]
-
-
-def ci(d, k, r):
-    if k == r:
-        return "--"
-    m, a, b = interval(d, k, r)[:3]
-    return f"\u0024{m:+.2f}\u0024 [\u0024{a:.2f}, {b:.2f}\u0024]"
 
 
 def frame(k):
@@ -452,12 +437,50 @@ def path_table():
                     pairs,
                     sc(d, k),
                     sc(compound, k),
-                    gain(d, k, "adaptive", False)
+                    gain(d, k, "adaptive")
                     if k == "chain"
                     else rf"\({100 * (d[k] - d.adaptive).mean():+.2f}\)",
                 ]
             )
     save("direct", rows)
+
+
+def policy_rows(f):
+    """Count candidate programs per policy on the six analysis draws."""
+    rows = []
+    assert (f.search_skill == f["size"] * f.eligible).all()
+    assert (f.restricted_skill == f["size"] ** 2).all()
+    for k, (name, limit) in ablation_rows.items():
+        if k.startswith("guard_"):
+            searches = f.search.sum()
+            paths = (f.search * f.search_skill).sum()
+        elif "/" in k:
+            searches = len(f)
+            col = {"single": "size", "narrow": "restricted_skill", "wide": "search_skill"}
+            paths = f[col[k.split("/")[1]]].sum()
+        else:
+            searches = paths = 0
+        change = 100 * (f[k] - f.adaptive).groupby(f.task).mean().mean()
+        delta = "--" if k == "adaptive" else rf"\({change:+.2f}\)"
+        if k == "guard_skill":
+            delta = gain(f, k, "adaptive")
+        rows.append([label(cited(k, name), k == "guard_skill"), limit, *by(f, k),
+                     searches, f"{paths:,}", delta])
+    return rows
+
+
+def seed_rows(model, frame):
+    """Compare against the strongest baseline mean on the same ten tasks per draw."""
+    rows = []
+    for seed, draw in frame.groupby("seed"):
+        compound = draw[draw.suite == "compound"]
+        assert len(draw) == 45 and compound.task.nunique() == len(compound) == 10
+        best = compound[["to", "adaptive", "icl4"]].mean().idxmax()
+        rows.append([
+            model, seed, *[sc(draw, c) for c in ARMS],
+            gain(compound, "chain", best), draw.search.sum(), draw.two.sum(),
+        ])
+    return rows
 
 
 def main():
@@ -513,23 +536,12 @@ def main():
             ],
         )
     f = pd.concat([pd.read_csv(HOME / f"chain_{s}.csv") for s in ["test", "fresh"]])
-    save(
-        "ablation",
-        [
-            [
-                label(cited(k, n), k == "guard_skill"),
-                limit,
-                *by(f, k),
-                gain(f, k, "adaptive") if k == "guard_skill" else ci(f, k, "adaptive"),
-            ]
-            for k, (n, limit) in ablation_rows.items()
-        ],
-    )
+    save("ablation", policy_rows(f))
     z = prior()
     save(
         "baselines",
         [
-            [label(cited(k, n), k == "guard_skill"), *by(z, k), ci(z, k, "to_loo")]
+            [label(cited(k, n), k == "guard_skill"), *by(z, k), "--" if k == "to_loo" else gain(z, k, "to_loo")]
             for k, n in bas.items()
         ],
     )
@@ -545,17 +557,12 @@ def main():
             [
                 name,
                 *[sc(base, k) for k in ("to", "adaptive", arm, "icl4")],
+                gain(base, arm, "to"),
+                gain(base, arm, "adaptive"),
                 sc(o[o.suite == s], "ordered"),
                 sc(o[o.suite == s], "reverse"),
             ]
             for name, s, base, arm in pairs
-        ],
-    )
-    save(
-        "pair_gains",
-        [
-            [name, gain(base, arm, "to"), gain(base, arm, "adaptive")]
-            for name, _, base, arm in pairs
         ],
     )
     for s, g in o.groupby("suite"):
@@ -604,21 +611,17 @@ def main():
                     n,
                     *[sc(g, c) for c in ARMS],
                     gain(g, "chain", "to"),
+                    gain(g[g.suite == "loto"], "chain", "to"),
+                    gain(g[g.suite == "novel"], "chain", "to"),
                     *[
-                        gain(compound, "chain", ref, False)
+                        gain(compound, "chain", ref)
                         for ref in ("to", "adaptive", "icl4")
                     ],
                     g.search.sum(),
                     g.two.sum(),
                 ]
             )
-            save(
-                "seed_" + k,
-                [
-                    [n, i, *[sc(h, c) for c in ARMS], h.search.sum(), h.two.sum()]
-                    for i, h in g.groupby("seed")
-                ],
-            )
+            save("seed_" + k, seed_rows(n, g))
         save("models", rows)
     if (HOME / "paper_cost.json").exists():
         data = json.loads((HOME / "paper_cost.json").read_text())

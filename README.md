@@ -52,7 +52,7 @@ We hold the queries fixed and draw four new demonstrations per task three times 
 | [Qwen3-4B](optimization/2026-12-skill-to/paper_scores_qwen.csv) | All 45 | 57.22 | 59.98 | 62.09 | **62.90** |
 | | Compound10 | 49.14 | 51.59 | **62.12** | 54.63 |
 
-**Direct** calibrates with the library mean and never searches. Comparing it with CASS isolates the added search. On Llama-3.1-8B, three compound tasks account for the entire net gain of **18.22 points** on Compound10. Across all 45 tasks, CASS gains 5.66 points over Task Operator (paired 95% interval [1.48, 10.97]). Four-shot ICL leads overall on Qwen3. [Paired statistics](optimization/2026-12-skill-to/paper_stats.json)
+**Direct** calibrates with the library mean and never searches. Comparing it with CASS isolates the added search. On Llama-3.1-8B, three compound tasks account for the entire net gain of **18.22 points** on Compound10. Across all 45 tasks, CASS gains 5.66 points over Task Operator, with 25 wins, 11 ties and 9 losses. Four-shot ICL leads overall on Qwen3. [Paired statistics](optimization/2026-12-skill-to/paper_stats.json)
 
 <p align="center">
   <a href="figures/fig3_results.png"><img src="figures/fig3_results.png" width="48%" alt="Each dot compares CASS and Task Operator on one task. The grouped bars show where search helps."></a>
@@ -94,7 +94,7 @@ python -m pip install -r requirements.txt
 python scripts/28_paper.py --tables-only
 ```
 
-Open **`paper/results.md`** for the table above with confidence intervals. The script also writes the LaTeX rows for all 13 tables under `paper/tables/` and rebuilds [paper_stats.json](optimization/2026-12-skill-to/paper_stats.json). The [table index](optimization/2026-12-skill-to/paper.md#table-index) maps each table to its inputs and outputs.
+Open **`paper/results.md`** for the scores above and the gain over Task Operator in percentage points. The script also writes the LaTeX rows for all 13 tables under `paper/tables/` and rebuilds [paper_stats.json](optimization/2026-12-skill-to/paper_stats.json). The [table index](optimization/2026-12-skill-to/paper.md#table-index) maps each table to its inputs and outputs.
 
 ```bash
 # Rebuild tables and plots from the released measurements.

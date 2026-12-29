@@ -24,7 +24,7 @@ Each output name below is a `.tex` file in `paper/tables/`. The score files and 
 | 2 | What does the library add? | [Main](paper_scores_llama.csv), [target-only](paper_scores_direct.csv), [state edits](paper_scores_vectors.csv), [paths](paper_scores_paths.csv) | `main`, `paired`, `routes` |
 | 3 | When should CASS search? | [Seeds 20–22](chain_test.csv), [61–63](chain_fresh.csv) | `ablation` |
 | 4 | What fits in the same search budget? | [Paths](paper_scores_paths.csv), [restricted](paper_scores_restrict.csv), [full and uniform](paper_scores_full.csv) | `direct` |
-| 5 | How much does order matter? | [Main](paper_scores_llama.csv), [new pairs](chain_extra.csv), [ordered and reversed](chain_order.csv) | `pairs`, `pair_gains` |
+| 5 | How much do search and execution order contribute? | [Main](paper_scores_llama.csv), [new pairs](chain_extra.csv), [ordered and reversed](chain_order.csv) | `pairs` |
 | 6 | Do the results transfer across models? | [Llama 8B](paper_scores_llama.csv), [Llama 3B](paper_scores_small.csv), [Qwen 4B](paper_scores_qwen.csv) | `models` |
 | 7 | What does reuse cost? | [Timings and tokens](paper_cost.json), [decisions](paper_scores_llama.csv) | `cost`, `tokens` |
 | 8 | Which token roles receive steering? | [Gain schedules](adaptive.py) | `schedules` |
